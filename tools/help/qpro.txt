@@ -1,0 +1,46 @@
+TITLE: Quattro Pro 1.0 (1989)
+F1: yes
+
+Quattro Pro was Borland's spreadsheet for DOS, released in 1989 as a
+direct challenger to Lotus 1-2-3. It read 1-2-3 files and ran 1-2-3
+habits, but put the commands on a pull-down menu bar with a mouse, and
+added better graphics and multiple sheets. It was cheaper than 1-2-3 and
+won many converts.
+
+## In RetroWrite
+This look is a second face on the same worksheet as Lotus 1-2-3 and
+Symphony: switch looks and the cells, formulas and names are all still
+there. Type numbers, labels and formulas as in 1-2-3 (+A1*B1,
+@SUM(A1..A5)); the input line is at the top and the status line with the
+file name and mode is at the bottom. Press / to activate the menu bar
+(File Edit Style Graph Print Database Tools Options Window ?), then a
+highlighted letter or Enter pulls a menu down; the line under it
+describes the choice. File Open or Retrieve loads a worksheet and File
+Save or Save As writes it; Quattro reads and writes .WQ1 as well as
+.WK1, and saving with a .WK1 name gives a 1-2-3 file. Options Colors
+switches colour, monochrome and blue screens.
+
+## Keys
+/  activate the menu bar
+Left / Right  move along the bar (and between pull-downs)
+Up / Down, Enter  choose in a pull-down
+letter  pick the menu item with that highlighted letter
+Esc  close the menu one level, or cancel an entry
+/FS  File Save; /FA  File Save As
+/FO  File Open a worksheet
+/FX then Y  File Exit (closes RetroWrite)
+F1  Help screens
+F2  edit the current cell
+F3  list range names
+F4  make a reference absolute while typing a formula
+F5  go to a cell or range name
+F6  the other window when the screen is split
+F9  recalculate
+F10  view the current graph
+Home  go to A1
+Alt+F4 or Ctrl+Z  undo; Ctrl+Y  redo
+
+## Its own help
+F1 (or the ? menu) opens the help screens, the same topics as 1-2-3's;
+PgDn and PgUp step through them, Backspace returns to the index, Esc
+goes back to the sheet. Ctrl+Shift+F1 shows this RetroWrite help.

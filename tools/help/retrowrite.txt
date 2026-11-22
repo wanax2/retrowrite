@@ -1,0 +1,47 @@
+TITLE: RetroWrite - keys for every look
+F1: no
+
+RetroWrite is one program with many faces: each look recreates a DOS,
+GEM or OS/2 program of the 1980s and 1990s. The word-processing and
+editor looks all edit the same documents, so you can start a letter in
+WordStar and finish it in WordPerfect. Other looks (spreadsheets,
+databases, terminals, the bulletin board) keep their own files, most of
+them in %APPDATA%\RetroWrite.
+
+## Help
+Ctrl+Shift+F1 (or Ctrl+Shift+?) opens this help in every look. It starts
+at the topic for the look you are in; Tab shows the index of every
+topic. In looks that had no F1 key of their own, F1 opens it too. Each
+look also keeps its own help: its topic here says which key.
+
+## Keys in every look
+Ctrl+Shift+F1  RetroWrite help (this window)
+Ctrl+Shift+L  pick a look (a number or letter picks one)
+Ctrl+Shift+T  the next look
+Ctrl+Shift+O  RetroWrite settings: text size, font, colours, Windows
+Ctrl+Shift++ / -  text bigger / smaller (also Ctrl + mouse wheel)
+Ctrl+Shift+0  automatic text size
+Ctrl+Shift+F  find in files
+Ctrl+Shift+H  page setup: header, footer, page numbers
+Ctrl+Shift+J  outline of the document's headings
+Ctrl+Shift+M  mail merge
+Ctrl+Shift+D  revisions, compare, comments
+Ctrl+Shift+R  record a keystroke macro (again: stop)
+Ctrl+Shift+P  play a macro
+Ctrl+Shift+G  glossary
+Ctrl+Shift+W  word count and word goal
+Ctrl+Shift+B  compile or run the file, with its messages
+Ctrl+Shift+K  SideKick (or tap Ctrl+Alt): notepad, calculator, calendar
+Ctrl+Shift+E  E-MAIL: signatures, quick replies, drafts
+Alt+Enter  full screen
+
+## Files
+Drag files onto the window to open them. The command line takes a look
+and files: RetroWrite.exe /wp51 letter.txt. For another program (an
+Outlook macro): RetroWrite.exe /wait mail.txt edits the file in a window
+of its own and exits when closed (code 0 saved, 1 not); /clip edits the
+clipboard's text and puts it back when saved (/html adds HTML). There the
+look's exit key or Ctrl+Shift+Enter saves and closes (Ctrl+Shift+S: and
+sends it), and a reply's quoted thread is read-only. Ctrl+Shift+E opens the
+E-MAIL box: signatures, quick replies and drafts. Mail is written in the word processor or editor chosen last (switch with Ctrl+Shift+T or Ctrl+Shift+L, there or in RetroWrite). Settings are kept in
+%APPDATA%\RetroWrite\RetroWrite.ini.

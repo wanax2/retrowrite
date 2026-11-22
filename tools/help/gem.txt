@@ -1,0 +1,37 @@
+TITLE: GEM Desktop and GEM Write (1988)
+F1: no
+
+GEM, the Graphics Environment Manager from Digital Research, brought
+icons, windows and a mouse to ordinary DOS PCs in 1985. After Apple's
+lawsuit the PC version (GEM/2 and GEM/3) kept just two fixed windows
+on the desktop. Amstrad shipped it with its PCs, Ventura Publisher ran
+on it, and GEM Write was its word processor.
+
+## In RetroWrite
+The GEM Desktop shows your real disks: the disk icons down the right,
+and two windows, one above the other, each showing a folder as icons or
+as text. Click an icon to select it (Shift+click for more),
+double-click to open it: a folder opens in its window, a program runs,
+a document opens in GEM Write, and other files open in their Windows
+program. Drag icons to the other window, onto a folder or onto a disk
+icon to copy them. The close box (top left of a window) goes up a
+folder; the full box (top right) gives the window the whole desktop.
+GEM Write edits the RetroWrite document in GEM's system font, with
+bold, italic and underline as GEM showed them, alignment, Find and
+Replace and printing; Quit returns to the desktop. The Calculator and
+the Clock are on the Desk menu, and so is GEM Paint; double-clicking an
+.IMG picture opens it in GEM Paint, and a Ventura .CHP chapter in
+Ventura Publisher.
+
+## Keys
+F10 or Alt+letter  the menus
+Desktop: arrows  select      Enter  open      Backspace  up a folder
+Tab  the other window      Del  delete (to the Recycle Bin)
+a letter  the next item starting with it      F5  read the disks again
+GEM Write: Ctrl+B / Ctrl+I / Ctrl+U  bold / italic / underline
+Ctrl+N  normal      Ctrl+F  find      F3  find next      Ctrl+R  replace
+Ctrl+S  save      Ctrl+O  open      Ctrl+P  print      Ctrl+Q  quit
+Ctrl+Enter  page break      Ins  insert / overwrite
+
+## Its own help
+GEM had no help key; F1, or Ctrl+Shift+F1, shows this RetroWrite help.

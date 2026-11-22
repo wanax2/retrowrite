@@ -1,0 +1,46 @@
+TITLE: Lotus Symphony (1984)
+F1: yes
+
+Lotus Symphony was Lotus Development's integrated program of 1984: the
+1-2-3 spreadsheet plus word processing, graphs, a forms database and
+communications, all working on one shared worksheet. Each task lives in
+a named window whose type decides what you see and which menu F10 brings
+up. It was powerful but demanding, and many users stayed with plain
+1-2-3.
+
+## In RetroWrite
+This look shows the same worksheet as Lotus 1-2-3 and Quattro Pro
+through Symphony's windows. Each window has a name (bottom right) and a
+type (top right): SHEET for the worksheet with 1-2-3's keys, DOC for
+word processing (the text is stored one paragraph per cell in a column
+of the worksheet), GRAPH for the current graph, FORM for a data-entry
+form over a database range, and COMM for the terminal session of the
+communications looks. F9 SERVICES holds Window, File, Print,
+Configuration, New and Exit; File Save and File Retrieve work with .WK1
+files. Window definitions last for the session only. Every window is
+shown full screen.
+
+## Keys
+F9  SERVICES menu: Window, File, Print, Configuration, New, Exit
+F10  the menu of the current window's type
+/  the SHEET menu, in a SHEET window
+Alt+F10  TYPE: change the current window's type
+Alt+F9  SWITCH: back to the window's previous type
+F6  WINDOW: go to the next window
+F8  CALC: recalculate
+F9 File Save  save the worksheet (.WK1)
+F9 File Retrieve  open a worksheet
+F9 Exit Yes  end the session (closes RetroWrite)
+Esc  back out of a menu or cancel
+F1  Help screens
+F2  edit the current cell (SHEET window)
+F5  go to a cell (SHEET) or a line (DOC)
+PgUp / PgDn  previous / next record in a FORM window
+Ins  type over / insert in a DOC window
+Alt+F4 or Ctrl+Z  undo; Ctrl+Y  redo
+
+## Its own help
+F1 opens the help screens shared with 1-2-3 (moving around, entering
+data, function keys, @functions, commands, files, graphs); Backspace
+returns to the index and Esc goes back. Ctrl+Shift+F1 shows this RetroWrite
+help.

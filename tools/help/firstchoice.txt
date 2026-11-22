@@ -1,0 +1,42 @@
+TITLE: PFS:First Choice (1986)
+F1: yes
+
+PFS:First Choice was Software Publishing Corporation's integrated
+program of 1986, built from its popular PFS family (PFS:Write, PFS:File,
+PFS:Plan). From one numbered Main Menu it offered a word processor, a
+forms database, a spreadsheet, business graphs and communications. It
+was known for being simple and friendly, and was widely used in homes,
+schools and small offices.
+
+## In RetroWrite
+The Main Menu leads to Create a document, a database, a spreadsheet or a
+graph, Get a file, Access another computer, Remove a file and Exit. The
+database is the PFS forms kind: design the form by typing it, where
+every "Label:" starts a field, then add records on the form and search
+by typing what you want into the same form (Smith, ..ton.., Sm.., >100,
+1/1/26->6/30/26, /Smith). Documents use RetroWrite's editor and
+spreadsheets a 1-2-3 style worksheet (.WK1); highlight a range and graph
+it as a bar, line or pie. In documents, spreadsheets and graphs, F10
+opens the Features menu with Save, Print and the rest. Files live in
+%APPDATA%\RetroWrite\FirstChoice: databases are .FOL text files (a
+sample ADDRESS.FOL is there), and Get a file lists them by kind.
+
+## Keys
+1-8 or arrows + Enter  choose from a numbered menu
+F10  continue (in menus, forms and searches)
+Esc  go back a step
+F10 Features  save, print, search, graph (documents, sheets, graphs)
+Main Menu 5  Get a file: open a document, database or spreadsheet
+Main Menu 8  Exit First Choice (closes RetroWrite)
+F10 on a form  add the record / start the search / next match
+F9  previous matching record
+F7  remove the record shown
+Ctrl+B / Ctrl+U  bold, underline (documents)
+Ctrl+Z  undo (documents)
+Ctrl+C / Ctrl+X / Ctrl+V  copy, cut, paste (documents)
+F1  First Choice help
+
+## Its own help
+F1 shows First Choice's help screen, a page of the keys for menus,
+documents, databases and spreadsheets; any key returns. Ctrl+Shift+F1 shows
+this RetroWrite help.

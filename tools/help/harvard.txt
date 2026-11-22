@@ -1,0 +1,41 @@
+TITLE: Harvard Graphics (1986)
+F1: yes
+
+Harvard Graphics, from Software Publishing Corporation, was the leading
+presentation graphics program for DOS. From a numbered Main Menu you
+filled in simple data screens and it drew title charts, bullet lists,
+bar, line and pie charts, which you printed, plotted, turned into slides
+or ran as an on-screen slide show.
+
+## In RetroWrite
+This look keeps its own document: a presentation of charts, saved as a
+plain-text .HGP file, separate from the word processor's documents.
+Choose 1 to create a chart, fill in its data screen and press F2 to draw
+it on the screen. 4 Get/Save/Remove opens, saves, removes and reorders
+presentations and charts. 5 Import/Export reads chart data from a .CSV
+file, or copies all the charts' text into a new RetroWrite document;
+6 Produce output prints that text. 7 runs a slide show, by key or timed.
+Choose 9 to exit; you are asked to save unsaved changes.
+
+## Keys
+1-9  Choose from the Main Menu (or arrows and Enter)
+1  Create new chart
+2  Enter/Edit the current chart
+4  Get/Save/Remove presentations
+5  Import CSV data / export the text
+7  Slide show menu
+9  Exit
+F1  Help
+F2  Draw the chart on the screen
+Tab / Enter  Next field on a data screen
+Arrows  Move around the data table
+F7  Delete a table row or bullet
+F9  Change the chart type (bar, line, pie)
+F10 or Esc  Back to the Main Menu
+Space / Enter  Next slide in a slide show
+PgUp  Previous slide
+Esc  Stop the slide show
+
+## Its own help
+F1 shows Harvard Graphics' help screen; any key returns to where you
+were.

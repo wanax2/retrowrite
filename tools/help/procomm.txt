@@ -1,0 +1,43 @@
+TITLE: ProComm (1985)
+F1: yes
+
+ProComm, from Datastorm Technologies, was a shareware communications
+program that became the standard way to call bulletin boards in the late
+1980s. Its Alt-Z help menu, dialing directory and "ALT-Z FOR HELP" status
+line were familiar to almost every BBS user, and it later grew into the
+commercial ProComm Plus.
+
+## In RetroWrite
+This look is a working terminal with ProComm's status line (emulation,
+duplex, speed, LOG OPEN/CLOSED, ON-LINE/OFF-LINE). It connects by Telnet,
+raw TCP, a modem on a COM port or a direct serial line, with ANSI-BBS,
+VT100/102, Avatar and TTY emulation, file transfers (Xmodem, Ymodem,
+Zmodem, Kermit, ASCII), capture, scrollback, scripts and host mode. The
+dialing directory, settings, call log and scripts live in
+%APPDATA%\RetroWrite\Comm and are shared with the other communications
+looks. Alt+V opens the ProComm editor, which edits RetroWrite documents
+(Alt+W writes the file), and Alt+D there returns to the terminal. The
+call stays up when you switch looks.
+
+## Keys
+Alt+Z  PROCOMM COMMAND MENU
+Alt+D  dialing directory (Enter dials, Space tags, E edits, Ins adds)
+Alt+M  manual dial an address or number
+Alt+R  redial the last or tagged entries
+Alt+H  hang up
+PgUp / PgDn  upload / download files
+Alt+L or Alt+F1  log (capture) file on/off
+Alt+B or Shift+PgUp  scrollback
+Alt+T  switch terminal emulation
+Alt+E  local echo (half/full duplex)
+Alt+G  run a script
+Alt+S  setup menu
+Alt+V  editor; Alt+D in the editor returns to the terminal
+Alt+W / Alt+T  in the editor: write / write to another file
+Alt+K / Alt+L  in the editor: find / look again
+Alt+X  exit
+
+## Its own help
+Alt+Z shows the PROCOMM COMMAND MENU, on the terminal and in the editor
+(F1 also opens it in the editor); pressing a command's letter there runs
+it. Ctrl+Shift+F1 shows this RetroWrite help.

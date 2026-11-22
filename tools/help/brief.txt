@@ -1,0 +1,41 @@
+TITLE: Brief 3.1 (1991)
+F1: yes
+
+BRIEF (Basic Reconfigurable Interactive Editing Facility) was a
+programmer's editor from UnderWare, later sold by Solution Systems. It
+was loved for its tiled windows, unlimited undo, keystroke macros,
+regular-expression search and its own macro language, and many
+programmers kept its key layout for years afterwards.
+
+## In RetroWrite
+This look edits the shared RetroWrite documents as Brief buffers, shown
+in tiled windows with double-line borders; each window keeps its own
+cursor, even on the same buffer. There is no menu: commands are Alt
+keys, and F10 asks for a command by name (goto_line, edit_file, tabs,
+compile, track_changes, word_count and more). Alt+E opens a file into a
+new buffer and Alt+W writes the current one. Code files get syntax
+colours, and Alt+F10 compiles with errors stepped through by Ctrl+N.
+
+## Keys
+F10  Execute a command by name
+Alt+H  Help
+Alt+E  Edit (open) a file
+Alt+W  Write (save) the buffer
+Alt+X  Exit
+Alt+N / Alt+Minus  Next / previous buffer
+Alt+B  Buffer list
+F1  Change window (then an arrow key)
+F3  Split the window (then an arrow key)
+Alt+M / Alt+L / Alt+C  Mark / line mark / column mark
+Keypad + / -  Copy / cut to the scrap
+Ins  Paste the scrap
+Alt+D  Delete line
+Alt+U / Ctrl+U  Undo / redo
+F5 / Shift+F5  Search / search again
+F6  Translate (search and replace)
+Alt+G  Go to line
+F7 / F8  Record / play a keystroke macro
+Alt+F10  Compile
+
+## Its own help
+Alt+H opens Brief's help screen listing all its keys.

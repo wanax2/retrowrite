@@ -1,0 +1,45 @@
+TITLE: Telix (1986)
+F1: yes
+
+Telix, by Colin Sampaleanu and later deltaComm Development, was one of
+the most popular shareware terminal programs for DOS BBS callers. It was
+known for its fast Zmodem, its dialing directory, and SALT, a C-like
+script language for automatic log-ins and unattended calls.
+
+## In RetroWrite
+This look is a working terminal with Telix's status bar (Alt-Z for Help,
+emulation, speed and duplex, CP while capturing, SC while a script runs,
+Online and the time). It connects by Telnet, raw TCP, a modem on a COM
+port or a direct serial line, with ANSI-BBS, VT100/102, Avatar and TTY
+emulation, file transfers, capture and scrollback. Alt+G runs SALT
+scripts (.SLT) as well as .SCR scripts; LOGIN.SLT in
+%APPDATA%\RetroWrite\Comm is a sample log-in script, and a dialing
+directory entry's Script field runs one automatically. The dialing
+directory and settings are shared with the QModem, PC-Talk and ProComm
+looks. Alt+V opens the Telix editor, which edits RetroWrite documents
+(Alt+S saves), and Alt+D there returns to the terminal. The call stays
+up when you switch looks.
+
+## Keys
+Alt+Z  Telix command summary
+Alt+D  dialing directory (D or Enter dials, Space tags, E edits)
+Alt+M  manual dial an address or number
+Alt+R  redial the tagged entries
+Alt+H  hang up
+PgUp / PgDn  send (upload) / receive (download) files
+Alt+L  capture file on/off
+Alt+B or Shift+PgUp  scroll-back buffer
+Alt+T  switch terminal emulation
+Alt+E  local echo (half duplex)
+Alt+G  run a script (.SLT or .SCR)
+Alt+K  send break
+Alt+W  host mode (wait for a caller)
+Alt+O  configuration
+Alt+V  editor; Alt+D in the editor returns to the terminal
+F1  in the editor: command summary
+Alt+X or Alt+Q  exit Telix
+
+## Its own help
+Alt+Z shows the Telix Command Summary; pressing a command's letter there
+runs it. In the editor, Alt+Z or F1 shows the editor's commands. Ctrl+Shift+F1
+shows this RetroWrite help.

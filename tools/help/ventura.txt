@@ -1,0 +1,29 @@
+TITLE: Ventura Publisher 2 (1988)
+F1: no
+
+Ventura Publisher was a desktop publishing program from Ventura Software (sold by Xerox), running under Digital Research's GEM on the PC. It was built for long documents - books, manuals and newsletters - using chapters, style sheets and paragraph tags, and text files that stayed editable in any word processor. Version 2 (1988) was a standard in technical publishing.
+
+## In RetroWrite
+This look shows Ventura as it looked under GEM: the menu bar, the side-bar with the four mode icons, the addition button, the assignment list, the current selection box, rulers and the page set in real type. It opens on a sample newsletter, %APPDATA%\RetroWrite\Ventura\SAMPLE.CHP. A chapter (.CHP) lists its text files and pictures, the style sheet (.STY) holds the page layout and the tags, and text files are Ventura's (@TAG = at a paragraph's start, <B> <I> <U> codes). Load Text/Picture also takes WordPerfect, Word, WordStar, RTF and DOCX documents (kept as Ventura text) and BMP, PNG, JPEG and GIF pictures. Much of the work is done with the mouse: select frames, click paragraphs and tags, drag out new frames. File > Open Chapter opens, File > Save saves the chapter, File > To Print prints, and File > Quit leaves (asking to save).
+
+## Keys
+F10  open the menus (arrows move, Enter chooses, Esc closes)
+Ctrl+U  Frame mode
+Ctrl+I  Paragraph mode
+Ctrl+O  Text mode
+Ctrl+P  Graphic mode
+Ctrl+R / Ctrl+N / Ctrl+E  Reduced / Normal / Enlarged view
+PgUp / PgDn  turn pages
+Ctrl+G  go to a page
+Ctrl+W  hide or show the side-bar
+F2-F9  apply the first tags in the list (Paragraph mode)
+Ctrl+S  save the chapter
+Ctrl+L  load a text file or picture
+Del  cut (Ctrl+X)
+Shift+Del  copy (Ctrl+C)
+Ins  paste (Ctrl+V)
+Ctrl+Z  undo
+Esc  cancel adding a frame, or drop a text selection
+
+## Its own help
+Desk > Keys... lists Ventura's keys and Desk > Publisher Info describes the look; Ventura had no F1 key, so F1 (or Ctrl+Shift+F1) shows this RetroWrite help.

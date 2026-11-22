@@ -1,0 +1,31 @@
+TITLE: EPM, the OS/2 Enhanced Editor (1992)
+F1: yes
+
+EPM, the Enhanced Editor, was IBM's programmer's editor for OS/2, shipped from OS/2 2.0 through Warp 4. It grew out of IBM's E family of editors and kept their style: a "ring" of open files, marks that stay put while you move, and a command line for E commands. It was fully programmable in the E macro language and was a favourite of OS/2 developers.
+
+## In RetroWrite
+This look edits the shared RetroWrite documents in a Presentation Manager window with File, Edit, Search, Options, Command, Ring and Help menus, a status line (line, column, files in the ring, Insert/Replace, Modified, the kind of mark) and a message line. Every open document is a file in the ring; F11 and F12 (or the rotate buttons at the right of the status line) go round it, and Ring > List ring picks one. The E marks (character, line and block) let you copy or move text from one file of the ring into another. Esc or Ctrl+I opens the command dialog for E commands such as a line number, TOP, BOT, C /old/new/, SORT, DIR and OS2 (whose output becomes a new file in the ring). Options > Preferences sets tabs, margins and font size, and the status line, message line, scroll bars and rotate buttons can each be turned off.
+
+## Keys
+F10  go to the menu bar (or Alt+letter for a menu)
+F2  save
+F3  quit this file
+F4  save and quit this file
+F5  open a new .Untitled file
+F8  edit (open) another file into the ring
+F7  rename the file
+F11 / F12  previous / next file in the ring
+Esc or Ctrl+I  command dialog (type HELP for the command list)
+Alt+Z / Alt+L / Alt+B  character / line / block mark
+Alt+C / Alt+M  copy / move the mark to the cursor
+Alt+D / Alt+U  delete the mark / unmark
+Alt+P  reflow the paragraph to the margins
+Ctrl+S  search and replace dialog
+Ctrl+F / Ctrl+C  find next / change next
+Ctrl+U or F9  undo
+Ctrl+G  go to a line
+Ctrl+Ins / Shift+Del / Shift+Ins  clipboard copy / cut / paste
+F1  EPM's keys help
+
+## Its own help
+F1 (or Help > Help index or Keys help) shows EPM's keys, and Help > Commands help (or the HELP command) lists the E commands. Ctrl+Shift+F1 shows this RetroWrite help.

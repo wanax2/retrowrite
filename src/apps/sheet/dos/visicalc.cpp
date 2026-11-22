@@ -1,0 +1,1201 @@
+// visicalc.cpp - VisiCalc (Software Arts / VisiCorp, 1979; the IBM PC version of 1981): the
+// first electronic spreadsheet. Three lines at the top - the status line (the cell, its format
+// and contents, the recalculation order), the prompt line and the edit line - then the sheet
+// with the column letters and row numbers in inverse.
+//
+// Type a letter (or ") for a label, a digit or + - . ( @ for a value: +A1*2, @SUM(A1...A5).
+// While a value is being typed the arrow keys point at cells and put their coordinates in.
+// > goes to a cell, ! recalculates, ; jumps to the other window, and / gives the commands:
+//   B Blank  C Clear  D Delete (R/C)  E Edit  F Format (D G I L R $ *)  G Global (C width, O order,
+//   R recalc, F format)  I Insert (R/C)  M Move  P Print  R Replicate (asks N or R for each
+//   reference)  S Storage (L load, S save, D delete, Q quit)  T Titles (H V B N)  V Version
+//   W Window (H V 1 S U)  - repeating label
+// The worksheet is the 1-2-3 one (apps/sheet/core); files are VisiCalc's own .VC (a list of
+// >A1:... entries), in %APPDATA%\RetroWrite\VisiCalc.
+#include <windows.h>
+#include <shlobj.h>
+#include <cmath>
+#include <cstdio>
+#include <map>
+#include "look.h"
+#include "sheet.h"
+
+using namespace look;
+
+namespace {
+
+std::u32string U8(const std::string& s) { return fromUtf8(s); }
+std::string S8(const std::u32string& s) { return toUtf8(s); }
+std::string up(std::string s) {
+    for (auto& c : s) c = (char)toupper((unsigned char)c);
+    return s;
+}
+std::wstring vcDir() {
+    wchar_t buf[MAX_PATH];
+    std::wstring dir;
+    if (SUCCEEDED(SHGetFolderPathW(nullptr, CSIDL_APPDATA, nullptr, 0, buf))) dir = std::wstring(buf) + L"\\RetroWrite";
+    CreateDirectoryW(dir.c_str(), nullptr);
+    dir += L"\\VisiCalc";
+    CreateDirectoryW(dir.c_str(), nullptr);
+    return dir;
+}
+
+const int VC_COLS = 63, VC_ROWS = 254;   // A..BK, 1..254
+
+// VisiCalc's formula text <-> 1-2-3's: ranges A1...A5 <-> A1..A5, @AVERAGE <-> @AVG
+std::string toLotus(const std::string& t0) {
+    std::string t = t0, out;
+    bool q = false;
+    for (size_t i = 0; i < t.size(); ++i) {
+        char c = t[i];
+        if (c == '"') q = !q;
+        if (!q && c == '.' && i + 1 < t.size() && t[i + 1] == '.') {
+            // ... or .. -> ..
+            size_t j = i;
+            while (j < t.size() && t[j] == '.') ++j;
+            out += "..";
+            i = j - 1;
+            continue;
+        }
+        if (!q && c == '.' && i > 0 && std::isdigit((unsigned char)t[i - 1]) && i + 1 < t.size() && std::isalpha((unsigned char)t[i + 1])) {
+            // A1.B5 typed with one period
+            out += "..";
+            continue;
+        }
+        out += c;
+    }
+    std::string u = up(out);
+    for (auto rep : {std::pair<const char*, const char*>{"@AVERAGE(", "@AVG("}, {"@LOG10(", "@LOG("}})
+        for (size_t p = u.find(rep.first); p != std::string::npos; p = u.find(rep.first)) {
+            out.replace(p, std::strlen(rep.first), rep.second);
+            u.replace(p, std::strlen(rep.first), rep.second);
+        }
+    return out;
+}
+std::string fromLotus(const std::string& t) {
+    std::string out;
+    bool q = false;
+    for (size_t i = 0; i < t.size(); ++i) {
+        if (t[i] == '"') q = !q;
+        if (!q && t[i] == '.' && i + 1 < t.size() && t[i + 1] == '.') {
+            out += "...";
+            ++i;
+            continue;
+        }
+        out += t[i];
+    }
+    for (auto rep : {std::pair<const char*, const char*>{"@AVG(", "@AVERAGE("}, {"@LOG(", "@LOG10("}})
+        for (size_t p = out.find(rep.first); p != std::string::npos; p = out.find(rep.first, p + 1)) out.replace(p, std::strlen(rep.first), rep.second);
+    // VisiCalc shows a formula without 1-2-3's leading +  when it starts with a function
+    return out;
+}
+
+struct Win {
+    int cc = 0, cr = 0, top = 0, left = 0;
+    int tRows = 0, tCols = 0;      // titles: rows/columns fixed at the top/left
+    int tTop = 0, tLeft = 0;
+};
+
+struct State {
+    bool init = false;
+    sheet::Sheet sh;
+    std::map<uint32_t, char> fmt;   // VisiCalc formats per cell: G I L R $ * (absent = default)
+    char gfmt = 'G';                // /GF
+    bool rowOrder = false;          // /GO: R or C
+    std::wstring path;
+    bool dirty = false;
+    Win win[2];
+    int split = 0;                  // 0 one window, 1 horizontal, 2 vertical
+    int splitAt = 10;               // the row / column where the second window starts
+    int active = 0;
+    bool sync = false;
+};
+State& ST() {
+    static State s;
+    return s;
+}
+
+class VisiCalcTheme : public LookBase {
+public:
+    explicit VisiCalcTheme(App& a) : LookBase(a), S(ST()) {
+        if (!S.init) {
+            S.init = true;
+            makeSample();
+            S.sh.setWidth(0, 9);
+        }
+    }
+    const wchar_t* name() const override { return L"VisiCalc"; }
+    bool idle() const override { return mode == M_READY && ask.prompt.empty(); }
+    bool requestClose() override {
+        quitAsk();
+        return false;
+    }
+
+private:
+    State& S;
+    sheet::Sheet& sh() { return S.sh; }
+    Win& w() { return S.win[S.active]; }
+    enum Mode { M_READY, M_LABEL, M_VALUE };
+    int mode = M_READY;
+    std::u32string entry;          // the edit line
+    int pointFrom = -1;            // where pointing put a coordinate into the entry (-1: not pointing)
+    int pc = 0, pr_ = 0;           // the pointer while pointing
+    // a command's question on the prompt line
+    struct Ask {
+        std::string prompt;
+        bool text = false;          // typed text on the edit line (else one key)
+        bool point = false;         // arrows put coordinates in
+        bool fresh = true;          // the first character typed replaces the suggestion
+        std::u32string buf;
+        std::function<void(char32_t)> onKey;
+        std::function<void(const std::string&)> onText;
+    } ask;
+    std::string status2;           // a message on the prompt line
+
+    const uint8_t cTxt = AT(LIGHTGRAY, BLACK), cInv = AT(BLACK, LIGHTGRAY), cHi = AT(WHITE, BLACK);
+
+    // ============================================================ files
+    void makeSample() {
+        std::wstring p = vcDir() + L"\\BUDGET.VC";
+        if (!fileExists(p)) {
+            const char* text =
+                ">A1:\"HOUSEHOLD\n>B1:\"BUDGET\n>A3:\"ITEM\n>B3:\"^JAN\n>C3:\"^FEB\n>D3:\"^MAR\n>E3:\"^TOTAL\n"
+                ">A4:/-=\n>B4:/-=\n>C4:/-=\n>D4:/-=\n>E4:/-=\n"
+                ">A5:\"RENT\n>B5:/F$850\n>C5:/F$850\n>D5:/F$850\n>E5:/F$@SUM(B5...D5)\n"
+                ">A6:\"FOOD\n>B6:/F$320\n>C6:/F$295.5\n>D6:/F$340\n>E6:/F$@SUM(B6...D6)\n"
+                ">A7:\"PHONE\n>B7:/F$42.17\n>C7:/F$38.9\n>D7:/F$45\n>E7:/F$@SUM(B7...D7)\n"
+                ">A8:\"CAR\n>B8:/F$210\n>C8:/F$190\n>D8:/F$260\n>E8:/F$@SUM(B8...D8)\n"
+                ">A9:/--\n>B9:/--\n>C9:/--\n>D9:/--\n>E9:/--\n"
+                ">A10:\"TOTAL\n>B10:/F$@SUM(B5...B8)\n>C10:/F$@SUM(C5...C8)\n>D10:/F$@SUM(D5...D8)\n>E10:/F$@SUM(E5...E8)\n"
+                ">A12:\"FOOD %\n>B12:/FI+B6/B10*100\n>C12:/FI+C6/C10*100\n>D12:/FI+D6/D10*100\n"
+                ">A14:\"CHART\n>B14:/F*+B8/30\n>C14:/F*+C8/30\n>D14:/F*+D8/30\n"
+                "/W1\n/GOC\n/GRA\n/GC9\n/X>A1:>A1:\n";
+            FILE* f = _wfopen(p.c_str(), L"wb");
+            if (f) {
+                for (const char* c = text; *c; ++c) {
+                    if (*c == '\n') std::fputc('\r', f);
+                    std::fputc(*c, f);
+                }
+                std::fclose(f);
+            }
+        }
+    }
+    static std::string coord(int c, int r) { return sheet::colName(c) + std::to_string(r + 1); }
+    static bool parseCoord(const std::string& s0, int& c, int& r) {
+        std::string s = up(s0);
+        size_t i = 0;
+        while (i < s.size() && std::isalpha((unsigned char)s[i])) ++i;
+        if (i == 0 || i > 2 || i == s.size()) return false;
+        int col = 0;
+        for (size_t k = 0; k < i; ++k) col = col * 26 + (s[k] - 'A' + 1);
+        for (size_t k = i; k < s.size(); ++k)
+            if (!std::isdigit((unsigned char)s[k])) return false;
+        int row = std::atoi(s.c_str() + i);
+        if (col < 1 || col > VC_COLS || row < 1 || row > VC_ROWS) return false;
+        c = col - 1;
+        r = row - 1;
+        return true;
+    }
+    // "A1...C5", "A1.C5", "A1"
+    static bool parseRange(const std::string& s, sheet::Range& r) {
+        size_t d = s.find('.');
+        int c1, r1, c2, r2;
+        if (d == std::string::npos) {
+            if (!parseCoord(s, c1, r1)) return false;
+            r = sheet::Range(c1, r1, c1, r1);
+            return true;
+        }
+        size_t e = s.find_first_not_of('.', d);
+        if (e == std::string::npos || !parseCoord(s.substr(0, d), c1, r1) || !parseCoord(s.substr(e), c2, r2)) return false;
+        r = sheet::Range(c1, r1, c2, r2);
+        return true;
+    }
+    bool enterCell(int c, int r, const std::string& text, std::string& err) {
+        if (text.empty()) {
+            sh().erase(c, r);
+            return true;
+        }
+        std::string t = text;
+        if (t[0] == '"') return sh().enter(c, r, "'" + t.substr(1), err);
+        if (std::isalpha((unsigned char)t[0])) return sh().enter(c, r, "'" + t, err);
+        return sh().enter(c, r, toLotus(t), err);
+    }
+    bool load(const std::wstring& p) {
+        FILE* f = _wfopen(p.c_str(), L"rb");
+        if (!f) {
+            error("File not found");
+            return false;
+        }
+        std::string d;
+        char buf[8192];
+        size_t n;
+        while ((n = std::fread(buf, 1, sizeof buf, f)) > 0) d.append(buf, n);
+        std::fclose(f);
+        sh().clear();
+        S.fmt.clear();
+        S.gfmt = 'G';
+        std::string line;
+        std::string err;
+        for (size_t i = 0; i <= d.size(); ++i) {
+            if (i < d.size() && d[i] != '\n' && d[i] != '\r') {
+                line += d[i];
+                continue;
+            }
+            if (line.empty()) continue;
+            if (line[0] == '>') {
+                size_t colon = line.find(':');
+                int c, r;
+                if (colon != std::string::npos && parseCoord(line.substr(1, colon - 1), c, r)) {
+                    std::string rest = line.substr(colon + 1);
+                    // formats /FL /F$ ... and repeating labels /-x
+                    while (rest.size() >= 3 && rest[0] == '/' && rest[1] == 'F') {
+                        S.fmt[sheet::Sheet::key(c, r)] = rest[2];
+                        rest = rest.substr(3);
+                    }
+                    if (rest.size() >= 2 && rest[0] == '/' && rest[1] == '-') sh().enter(c, r, "\\" + rest.substr(2), err);
+                    else if (!rest.empty() && rest[0] == '"') {
+                        // VisiCalc labels: "TEXT; a ^ after the quote centred them in some versions
+                        std::string lab = rest.substr(1);
+                        if (!lab.empty() && lab[0] == '^') sh().enter(c, r, "^" + lab.substr(1), err);
+                        else sh().enter(c, r, "'" + lab, err);
+                    } else enterCell(c, r, rest, err);
+                }
+            } else if (line.compare(0, 3, "/GC") == 0) {
+                sh().globalWidth = std::clamp(std::atoi(line.c_str() + 3), 3, 77);
+            } else if (line.compare(0, 3, "/GO") == 0) {
+                S.rowOrder = line.size() > 3 && line[3] == 'R';
+            } else if (line.compare(0, 3, "/GF") == 0 && line.size() > 3) {
+                S.gfmt = line[3];
+            } else if (line.compare(0, 3, "/GR") == 0) {
+                sh().autoCalc = !(line.size() > 3 && line[3] == 'M');
+            }
+            line.clear();
+        }
+        sh().recalc();
+        S.path = p;
+        S.dirty = false;
+        for (auto& wv : S.win) wv = Win{};
+        S.split = 0;
+        S.active = 0;
+        return true;
+    }
+    bool save(const std::wstring& p) {
+        std::string o;
+        sheet::Range ext = sh().extent();
+        // bottom right to top left, as VisiCalc writes them
+        for (int r = ext.r2; r >= ext.r1; --r)
+            for (int c = ext.c2; c >= ext.c1; --c) {
+                const sheet::Cell* cl = sh().get(c, r);
+                if (!cl || cl->kind == sheet::C_EMPTY) continue;
+                std::string line = ">" + coord(c, r) + ":";
+                auto it = S.fmt.find(sheet::Sheet::key(c, r));
+                if (it != S.fmt.end()) line += std::string("/F") + it->second;
+                if (cl->kind == sheet::C_LABEL) {
+                    if (cl->prefix == '\\') line += "/-" + cl->text;
+                    else line += "\"" + std::string(cl->prefix == '^' ? "^" : "") + cl->text;
+                } else line += fromLotus(sh().contents(c, r));
+                o += line + "\r\n";
+            }
+        o += "/W1\r\n/GO" + std::string(S.rowOrder ? "R" : "C") + "\r\n/GR" + (sh().autoCalc ? "A" : "M") + "\r\n/GC" +
+             std::to_string(sh().globalWidth) + "\r\n";
+        if (S.gfmt != 'G') o += std::string("/GF") + S.gfmt + "\r\n";
+        o += "/X>A1:>A1:\r\n";
+        FILE* f = _wfopen(p.c_str(), L"wb");
+        if (!f) {
+            error("Disk error");
+            return false;
+        }
+        std::fwrite(o.data(), 1, o.size(), f);
+        std::fclose(f);
+        S.path = p;
+        S.dirty = false;
+        return true;
+    }
+
+    // ============================================================ display
+    char fmtOf(int c, int r) {
+        auto it = S.fmt.find(sheet::Sheet::key(c, r));
+        return it == S.fmt.end() ? S.gfmt : it->second;
+    }
+    // the cell as VisiCalc shows it, exactly w characters
+    std::string cellText(int c, int r, int w) {
+        const sheet::Cell* cl = sh().get(c, r);
+        if (!cl || cl->kind == sheet::C_EMPTY) return std::string(w, ' ');
+        char f = fmtOf(c, r);
+        auto fit = [&](std::string s, bool right) {
+            if ((int)s.size() > w) s.resize(w);
+            return right ? std::string(w - s.size(), ' ') + s : s + std::string(w - s.size(), ' ');
+        };
+        if (cl->kind == sheet::C_LABEL) {
+            if (cl->prefix == '\\') {
+                std::string s;
+                while ((int)s.size() < w && !cl->text.empty()) s += cl->text;
+                return fit(s, false);
+            }
+            if (cl->prefix == '^') {
+                std::string t = cl->text.substr(0, w);
+                int pad = (w - (int)t.size()) / 2;
+                return fit(std::string(pad, ' ') + t, false);
+            }
+            return fit(cl->text, f == 'R' || cl->prefix == '"');
+        }
+        sheet::Value v = sh().value(c, r);
+        if (v.t == sheet::V_ERR) return fit("ERROR", true);
+        if (v.t == sheet::V_NA) return fit("NA", true);
+        if (v.t == sheet::V_STR) return fit(v.s, false);
+        double x = v.n;
+        std::string s;
+        if (f == '*') {
+            int n = (int)std::floor(std::fabs(x));
+            s = std::string(std::min(n, w), '*');
+            if (n > w) s = std::string(w, '>');
+            return fit(s, false);
+        }
+        char b[64];
+        if (f == 'I') std::snprintf(b, sizeof b, "%.0f", std::round(x));
+        else if (f == '$') std::snprintf(b, sizeof b, "%.2f", x);
+        else {
+            // general: as many decimals as fit (one column for the sign's room)
+            std::snprintf(b, sizeof b, "%.10g", x);
+            s = b;
+            if ((int)s.size() > w - 1 && s.find('e') == std::string::npos) {
+                size_t dot = s.find('.');
+                if (dot != std::string::npos && (int)dot < w - 1) s.resize(std::max<size_t>(dot, w - 1));
+                if (!s.empty() && s.back() == '.') s.pop_back();
+            }
+            if ((int)s.size() > w - 1) {
+                std::snprintf(b, sizeof b, "%.*e", std::max(0, w - 7), x);
+                s = b;
+            }
+            if ((int)s.size() > w) return std::string(w, '>');
+            return fit(s, f != 'L');
+        }
+        s = b;
+        if ((int)s.size() > w) return std::string(w, '>');
+        return fit(s, f != 'L');
+    }
+    std::u32string statusContents(int c, int r) {
+        const sheet::Cell* cl = sh().get(c, r);
+        std::string t;
+        char f = 0;
+        auto it = S.fmt.find(sheet::Sheet::key(c, r));
+        if (it != S.fmt.end()) f = it->second;
+        std::string fpart = f ? std::string("/F") + f + " " : "";
+        if (!cl || cl->kind == sheet::C_EMPTY) t = "";
+        else if (cl->kind == sheet::C_LABEL) {
+            if (cl->prefix == '\\') t = "(L) /-" + cl->text;
+            else t = "(L) " + fpart + cl->text;
+        } else t = "(V) " + fpart + fromLotus(sh().contents(c, r));
+        return U8(coord(c, r) + " " + t);
+    }
+    int colW(int c) { return std::max(1, sh().colWidth(c) ? sh().colWidth(c) : sh().globalWidth); }
+
+public:
+    void draw(Screen& s) override {
+        W = s.w;
+        H = s.h;
+        takeNotice();
+        s.clear(cTxt);
+        s.curOn = false;
+        Win& a = w();
+        // status line: the cell and its contents; the order and memory on the right
+        s.text(0, 0, statusContents(a.cc, a.cr), cTxt, W - 8);
+        int used = (int)sh().cells.size();
+        std::string right = std::string(S.rowOrder ? "R" : "C") + " " + (S.split ? std::string(1, S.active ? '2' : '1') : std::string(" ")) + " " +
+                            std::to_string(std::max(1, 384 - used / 8));
+        s.text(W - (int)right.size() - 1, 0, U8(right), cTxt);
+        // the prompt line and the edit line
+        std::u32string p;
+        if (!ask.prompt.empty()) p = U8(ask.prompt);
+        else if (mode == M_LABEL) p = U"Label";
+        else if (mode == M_VALUE) p = U"Value";
+        else if (!status2.empty()) p = U8(status2);
+        else if (!msg.empty()) p = msg;
+        s.text(0, 1, p, cTxt, W);
+        std::u32string edit = !ask.prompt.empty() && ask.text ? ask.buf : mode != M_READY ? entry : U"";
+        s.text(0, 2, edit, cTxt, W - 1);
+        if ((!ask.prompt.empty() && ask.text) || mode != M_READY) {
+            s.curX = std::min((int)edit.size(), W - 1);
+            s.curY = 2;
+            s.curOn = true;
+            s.curBlock = true;
+        }
+        // the windows
+        int y0 = 3, h = H - y0;
+        if (S.split == 1) {
+            int h1 = std::clamp(S.splitAt, 3, h - 3);
+            drawWin(s, 0, 0, y0, W, h1);
+            drawWin(s, 1, 0, y0 + h1, W, h - h1);
+        } else if (S.split == 2) {
+            int w1 = std::clamp(S.splitAt, 12, W - 12);
+            drawWin(s, 0, 0, y0, w1, h);
+            drawWin(s, 1, w1, y0, W - w1, h);
+        } else drawWin(s, 0, 0, y0, W, h);
+    }
+
+private:
+    // one window: the column letters, row numbers and cells
+    void drawWin(Screen& s, int wi, int x0, int y0, int ww, int hh) {
+        Win& v = S.win[wi];
+        const int rn = 3;   // row number column
+        int rows = hh - 1;
+        bool pointing = wi == S.active && (pointFrom >= 0 || (ask.point && !ask.prompt.empty()));
+        int curC = pointing ? pc : v.cc, curR = pointing ? pr_ : v.cr;
+        // titles
+        int fr = v.tRows, fc = v.tCols;
+        // scroll the movable part
+        int bodyRows = rows - fr;
+        int firstR = std::max(v.top, v.tTop + fr);
+        if (curR >= v.tTop + fr) {
+            if (curR < firstR) firstR = curR;
+            if (curR >= firstR + bodyRows) firstR = curR - bodyRows + 1;
+        }
+        v.top = firstR;
+        // columns that fit
+        auto colsFrom = [&](int start, int room, std::vector<std::pair<int, int>>& out, int x) {
+            for (int c = start; c < VC_COLS && room > 0; ++c) {
+                int cw = colW(c);
+                if (cw > room && !out.empty()) break;
+                out.push_back({c, x});
+                x += cw;
+                room -= cw;
+            }
+            return x;
+        };
+        std::vector<std::pair<int, int>> cols;
+        int x = x0 + rn;
+        int room = ww - rn;
+        for (int c = v.tLeft; c < v.tLeft + fc && c < VC_COLS; ++c) {
+            cols.push_back({c, x});
+            x += colW(c);
+            room -= colW(c);
+        }
+        int firstC = std::max(v.left, v.tLeft + fc);
+        if (curC >= v.tLeft + fc) {
+            if (curC < firstC) firstC = curC;
+            for (;;) {
+                std::vector<std::pair<int, int>> t;
+                colsFrom(firstC, room, t, x);
+                bool vis = false;
+                for (auto& p : t) vis = vis || p.first == curC;
+                if (vis || firstC >= curC) break;
+                ++firstC;
+            }
+        }
+        v.left = firstC;
+        colsFrom(firstC, room, cols, x);
+        // the border in inverse
+        s.fill(x0, y0, ww, 1, U' ', cInv);
+        for (auto& p : cols) {
+            std::string l = sheet::colName(p.first);
+            int cw = std::min(colW(p.first), x0 + ww - p.second);
+            s.text(p.second + (cw - (int)l.size()) / 2, y0, U8(l), cInv, cw);
+        }
+        std::vector<int> rowList;
+        for (int r = v.tTop; r < v.tTop + fr && r < VC_ROWS; ++r) rowList.push_back(r);
+        for (int r = firstR; (int)rowList.size() < rows && r < VC_ROWS; ++r) rowList.push_back(r);
+        for (int i = 0; i < rows; ++i) {
+            int y = y0 + 1 + i;
+            s.fill(x0, y, rn, 1, U' ', cInv);
+            if (i >= (int)rowList.size()) continue;
+            int r = rowList[i];
+            std::string num = std::to_string(r + 1);
+            s.text(x0 + rn - (int)num.size(), y, U8(num), cInv);
+            for (auto& p : cols) {
+                int cw = std::min(colW(p.first), x0 + ww - p.second);
+                if (cw <= 0) continue;
+                std::string t = cellText(p.first, r, colW(p.first));
+                bool cur = p.first == curC && r == curR && wi == S.active;
+                s.text(p.second, y, U8(t), cur ? cInv : cTxt, cw);
+            }
+        }
+        if (S.split && wi == S.active) s.put(x0, y0, U'►', cInv);
+    }
+
+    // ============================================================ entry
+    void startEntry(char32_t c) {
+        mode = (std::isalpha((int)(c < 128 ? c : 'a')) || c == U'"') && c != U'@' ? M_LABEL : M_VALUE;
+        entry.clear();
+        if (c != U'"') entry += c;
+        else mode = M_LABEL;
+        pointFrom = -1;
+    }
+    bool pointable() {
+        if (mode != M_VALUE || entry.empty()) return false;
+        char32_t l = entry.back();
+        return l == U'+' || l == U'-' || l == U'*' || l == U'/' || l == U'^' || l == U'(' || l == U',' || l == U'.' || l == U'=' ||
+               l == U'<' || l == U'>';
+    }
+    void commitEntry() {
+        Win& v = w();
+        std::string t = S8(entry);
+        std::string err;
+        if (mode == M_LABEL) {
+            sh().enter(v.cc, v.cr, "'" + t, err);
+        } else if (!enterCell(v.cc, v.cr, t, err)) {
+            error("Error in value");
+            pointFrom = -1;
+            return;   // stays on the edit line
+        }
+        if (sh().autoCalc) sh().recalc();
+        S.dirty = true;
+        mode = M_READY;
+        entry.clear();
+        pointFrom = -1;
+    }
+    void move(int dc, int dr) {
+        Win& v = w();
+        v.cc = std::clamp(v.cc + dc, 0, VC_COLS - 1);
+        v.cr = std::clamp(v.cr + dr, 0, VC_ROWS - 1);
+        if (S.sync && S.split) {
+            Win& o = S.win[1 - S.active];
+            if (S.split == 1) o.cc = v.cc;
+            else o.cr = v.cr;
+        }
+    }
+    // pointing: the arrow keys write a coordinate into the entry (or the asked range)
+    void pointMove(int dc, int dr) {
+        if (pointFrom < 0) {
+            pointFrom = (int)entry.size();
+            pc = w().cc;
+            pr_ = w().cr;
+        }
+        pc = std::clamp(pc + dc, 0, VC_COLS - 1);
+        pr_ = std::clamp(pr_ + dr, 0, VC_ROWS - 1);
+        entry.resize(pointFrom);
+        entry += U8(coord(pc, pr_));
+    }
+
+    // ============================================================ commands
+    void setAsk(const std::string& prompt, std::function<void(char32_t)> onKey) {
+        ask = Ask{};
+        ask.prompt = prompt;
+        ask.onKey = std::move(onKey);
+    }
+    void askText(const std::string& prompt, const std::u32string& def, std::function<void(const std::string&)> onText, bool point = false) {
+        ask = Ask{};
+        ask.prompt = prompt;
+        ask.text = true;
+        ask.buf = def;
+        ask.point = point;
+        ask.onText = std::move(onText);
+        pc = w().cc;
+        pr_ = w().cr;
+        askPointFrom = -1;
+    }
+    int askPointFrom = -1;
+    void endAsk() { ask = Ask{}; }
+    void command() {
+        setAsk("Command: BCDEFGIMPRSTVW-", [this](char32_t c) {
+            switch (c) {
+                case U'B': {
+                    Win& v = w();
+                    sh().erase(v.cc, v.cr);
+                    S.fmt.erase(sheet::Sheet::key(v.cc, v.cr));
+                    if (sh().autoCalc) sh().recalc();
+                    S.dirty = true;
+                    break;
+                }
+                case U'C':
+                    setAsk("Clear: Type Y to confirm", [this](char32_t k) {
+                        if (k != U'Y') return;
+                        sh().clear();
+                        S.fmt.clear();
+                        S.gfmt = 'G';
+                        for (auto& wv : S.win) wv = Win{};
+                        S.split = 0;
+                        S.active = 0;
+                        S.path.clear();
+                        S.dirty = false;
+                    });
+                    return;
+                case U'D': setAsk("Delete: R C", [this](char32_t k) { insDel(false, k); }); return;
+                case U'I': setAsk("Insert: R C", [this](char32_t k) { insDel(true, k); }); return;
+                case U'E': {
+                    Win& v = w();
+                    const sheet::Cell* cl = sh().get(v.cc, v.cr);
+                    endAsk();
+                    if (!cl || cl->kind == sheet::C_EMPTY) return;
+                    if (cl->kind == sheet::C_LABEL) {
+                        mode = M_LABEL;
+                        entry = U8(cl->text);
+                    } else {
+                        mode = M_VALUE;
+                        entry = U8(fromLotus(sh().contents(v.cc, v.cr)));
+                    }
+                    pointFrom = -1;
+                    return;
+                }
+                case U'F':
+                    setAsk("Format: D G I L R $ *", [this](char32_t k) {
+                        if (std::u32string(U"DGILR$*").find(k) == std::u32string::npos) return;
+                        Win& v = w();
+                        if (k == U'D') S.fmt.erase(sheet::Sheet::key(v.cc, v.cr));
+                        else S.fmt[sheet::Sheet::key(v.cc, v.cr)] = (char)k;
+                        S.dirty = true;
+                    });
+                    return;
+                case U'G':
+                    setAsk("Global: C O R F", [this](char32_t k) {
+                        if (k == U'C')
+                            askText("Column width", U"", [this](const std::string& t) {
+                                int n = std::atoi(t.c_str());
+                                if (n < 3 || n > 77) {
+                                    error("Width 3 to 77");
+                                    return;
+                                }
+                                sh().globalWidth = n;
+                                for (int c = 0; c < VC_COLS; ++c) sh().setWidth(c, 0);
+                            });
+                        else if (k == U'O') setAsk("Recalc Order: R C", [this](char32_t o) {
+                            if (o == U'R' || o == U'C') S.rowOrder = o == U'R';
+                        });
+                        else if (k == U'R') setAsk("Recalc: A M", [this](char32_t o) {
+                            if (o == U'A') {
+                                sh().autoCalc = true;
+                                sh().recalc();
+                            } else if (o == U'M') sh().autoCalc = false;
+                        });
+                        else if (k == U'F') setAsk("Global Format: D G I L R $ *", [this](char32_t o) {
+                            if (std::u32string(U"DGILR$*").find(o) != std::u32string::npos) S.gfmt = o == U'D' ? 'G' : (char)o;
+                        });
+                    });
+                    return;
+                case U'M': moveCmd(); return;
+                case U'P': printCmd(); return;
+                case U'R': replicateCmd(); return;
+                case U'S':
+                    setAsk("Storage: L S D I Q #", [this](char32_t k) {
+                        if (k == U'L')
+                            askText("File for Loading", U"", [this](const std::string& t) {
+                                std::wstring p = filePath(t);
+                                load(p);
+                            });
+                        else if (k == U'S')
+                            askText("File for Saving", S.path.empty() ? U"" : fromW(fileNameOf(S.path)), [this](const std::string& t) {
+                                if (t.empty()) return;
+                                if (save(filePath(t))) status2 = "Saved " + up(wToUtf8(fileNameOf(S.path)));
+                            });
+                        else if (k == U'D')
+                            askText("File to Delete", U"", [this](const std::string& t) {
+                                std::wstring p = filePath(t);
+                                setAsk("Type Y to confirm", [this, p](char32_t y) {
+                                    if (y == U'Y' && !DeleteFileW(p.c_str())) error("File not found");
+                                });
+                            });
+                        else if (k == U'Q') quitAsk();
+                        else if (k == U'I') status2 = "Disk initialized (nothing to do - files are in " + wToUtf8(vcDir()) + ")";
+                        else if (k == U'#') status2 = "DIF files are not supported here";
+                    });
+                    return;
+                case U'T':
+                    setAsk("Titles: H V B N", [this](char32_t k) {
+                        Win& v = w();
+                        if (k == U'H' || k == U'B') {
+                            v.tTop = v.top;
+                            v.tRows = std::max(0, v.cr - v.top + 1);
+                        }
+                        if (k == U'V' || k == U'B') {
+                            v.tLeft = v.left;
+                            v.tCols = std::max(0, v.cc - v.left + 1);
+                        }
+                        if (k == U'N') v.tRows = v.tCols = 0;
+                        if (k == U'H' || k == U'B') move(0, 1);
+                        if (k == U'V' || k == U'B') move(1, 0);
+                    });
+                    return;
+                case U'V':
+                    status2 = "VisiCalc - Software Arts / VisiCorp (a RetroWrite look)";
+                    break;
+                case U'W':
+                    setAsk("Window: H V 1 S U", [this](char32_t k) {
+                        Win& v = w();
+                        if (k == U'H') {
+                            S.split = 1;
+                            S.splitAt = std::max(3, v.cr - v.top + 2);
+                            S.win[1] = v;
+                            S.active = 0;
+                        } else if (k == U'V') {
+                            S.split = 2;
+                            int x = 3;
+                            for (int c = v.left; c <= v.cc; ++c) x += colW(c);
+                            S.splitAt = x;
+                            S.win[1] = v;
+                            S.active = 0;
+                        } else if (k == U'1') {
+                            S.win[0] = S.win[S.active];
+                            S.split = 0;
+                            S.active = 0;
+                        } else if (k == U'S') S.sync = true;
+                        else if (k == U'U') S.sync = false;
+                    });
+                    return;
+                case U'-':
+                    endAsk();
+                    ask.prompt = "Label: Repeating";
+                    ask.text = true;
+                    ask.onText = [this](const std::string& t) {
+                        if (t.empty()) return;
+                        Win& v = w();
+                        std::string err;
+                        sh().enter(v.cc, v.cr, "\\" + t, err);
+                        S.dirty = true;
+                    };
+                    return;
+                default: return;
+            }
+            endAsk();
+        });
+    }
+    std::wstring filePath(const std::string& t) {
+        std::wstring p = utf8ToW(t);
+        if (p.find_first_of(L"\\/:") == std::wstring::npos) p = vcDir() + L"\\" + p;
+        if (extOf(p).empty()) p += L".VC";
+        return p;
+    }
+    void insDel(bool ins, char32_t k) {
+        Win& v = w();
+        if (k == U'R') {
+            if (ins) sh().insertRows(v.cr, 1);
+            else sh().deleteRows(v.cr, 1);
+            shiftFmt(true, v.cr, ins ? 1 : -1);
+        } else if (k == U'C') {
+            if (ins) sh().insertCols(v.cc, 1);
+            else sh().deleteCols(v.cc, 1);
+            shiftFmt(false, v.cc, ins ? 1 : -1);
+        } else return;
+        if (sh().autoCalc) sh().recalc();
+        S.dirty = true;
+    }
+    void shiftFmt(bool rows, int at, int d) {
+        std::map<uint32_t, char> n;
+        for (auto& kv : S.fmt) {
+            int c = (int)(kv.first >> 16), r = (int)(kv.first & 0xFFFF);
+            int& p = rows ? r : c;
+            if (d < 0 && p == at) continue;
+            if (p >= at + (d < 0 ? 1 : 0)) p += d;
+            n[sheet::Sheet::key(c, r)] = kv.second;
+        }
+        S.fmt = n;
+    }
+    // ranges typed or pointed at, "A1...B5"
+    void rangeAsk(const std::string& prompt, std::function<void(const sheet::Range&)> done) {
+        Win& v = w();
+        askText(prompt, U8(coord(v.cc, v.cr)), [this, done](const std::string& t) {
+            sheet::Range r;
+            if (!parseRange(t, r)) {
+                error("Not a range");
+                return;
+            }
+            done(r);
+        }, true);
+        askPointFrom = 0;
+    }
+    void moveCmd() {
+        Win& v = w();
+        int fc = v.cc, fr = v.cr;
+        askText("Move: From...To", U8(coord(fc, fr) + "..."), [this, fc, fr](const std::string& t) {
+            size_t d = t.find("...");
+            int tc, tr;
+            if (d == std::string::npos || !parseCoord(t.substr(d + 3), tc, tr)) {
+                error("Move: type the target coordinate");
+                return;
+            }
+            // a row (same column) or a column (same row) moves to the target's place
+            if (tc == fc && tr != fr) {
+                sheet::Range all(0, fr, VC_COLS - 1, fr);
+                sh().insertRows(tr > fr ? tr + 1 : tr, 1);
+                int src = tr < fr ? fr + 1 : fr;
+                sh().move(sheet::Range(0, src, VC_COLS - 1, src), 0, tr > fr ? tr + 1 : tr);
+                sh().deleteRows(src, 1);
+                (void)all;
+            } else if (tr == fr && tc != fc) {
+                sh().insertCols(tc > fc ? tc + 1 : tc, 1);
+                int src = tc < fc ? fc + 1 : fc;
+                sh().move(sheet::Range(src, 0, src, VC_ROWS - 1), tc > fc ? tc + 1 : tc, 0);
+                sh().deleteCols(src, 1);
+            } else {
+                error("Move a row (same column) or a column (same row)");
+                return;
+            }
+            if (sh().autoCalc) sh().recalc();
+            S.dirty = true;
+        }, true);
+        askPointFrom = (int)ask.buf.size();
+    }
+    // Replicate: source range, target range, then N or R for each reference
+    void replicateCmd() {
+        rangeAsk("Replicate: Source Range or ENTER", [this](const sheet::Range& src) {
+            Win& v = w();
+            askText("Replicate: Target Range", U8(coord(v.cc, v.cr)), [this, src](const std::string& t) {
+                sheet::Range dst;
+                if (!parseRange(t, dst)) {
+                    error("Not a range");
+                    return;
+                }
+                startReplicate(src, dst);
+            }, true);
+            askPointFrom = 0;
+        });
+    }
+    struct RefTok {
+        size_t pos, len;
+        int c, r;
+    };
+    std::vector<RefTok> refsIn(const std::string& f) {
+        std::vector<RefTok> v;
+        bool q = false;
+        for (size_t i = 0; i < f.size();) {
+            if (f[i] == '"') {
+                q = !q;
+                ++i;
+                continue;
+            }
+            if (!q && std::isalpha((unsigned char)f[i]) && (i == 0 || !std::isalnum((unsigned char)f[i - 1])) && (i == 0 || f[i - 1] != '@')) {
+                size_t j = i;
+                while (j < f.size() && std::isalpha((unsigned char)f[j])) ++j;
+                size_t k = j;
+                while (k < f.size() && std::isdigit((unsigned char)f[k])) ++k;
+                int c, r;
+                if (k > j && j - i <= 2 && parseCoord(f.substr(i, k - i), c, r)) v.push_back({i, k - i, c, r});
+                i = k > i ? k : i + 1;
+                continue;
+            }
+            ++i;
+        }
+        return v;
+    }
+    void startReplicate(const sheet::Range& src, const sheet::Range& dst) {
+        // the formulas of the source and their references
+        struct Item {
+            int c, r;
+            std::string f;
+            std::vector<RefTok> refs;
+            std::vector<bool> rel;
+        };
+        auto items = std::make_shared<std::vector<Item>>();
+        for (int r = src.r1; r <= src.r2; ++r)
+            for (int c = src.c1; c <= src.c2; ++c) {
+                const sheet::Cell* cl = sh().get(c, r);
+                Item it{c, r, "", {}, {}};
+                if (cl && cl->kind == sheet::C_FORMULA) {
+                    it.f = fromLotus(sh().contents(c, r));
+                    if (!it.f.empty() && it.f[0] == '+' && it.f.size() > 1 && it.f[1] == '@') it.f = it.f.substr(1);
+                    it.refs = refsIn(it.f);
+                    it.rel.assign(it.refs.size(), true);
+                }
+                items->push_back(it);
+            }
+        auto i = std::make_shared<size_t>(0), k = std::make_shared<size_t>(0);
+        auto step = std::make_shared<std::function<void()>>();
+        *step = [this, items, i, k, step, src, dst]() {
+            while (*i < items->size() && *k >= (*items)[*i].refs.size()) {
+                ++*i;
+                *k = 0;
+            }
+            if (*i >= items->size()) {
+                doReplicate(src, dst, *items);
+                return;
+            }
+            Item& it = (*items)[*i];
+            const RefTok& rt = it.refs[*k];
+            pc = it.c;
+            pr_ = it.r;
+            entry = U8(it.f);
+            status2.clear();
+            setAsk("N=No Change, R=Relative: " + it.f.substr(0, rt.pos) + "[" + it.f.substr(rt.pos, rt.len) + "]" + it.f.substr(rt.pos + rt.len),
+                   [this, items, i, k, step](char32_t c) {
+                       if (c != U'N' && c != U'R') {
+                           (*step)();
+                           return;
+                       }
+                       (*items)[*i].rel[*k] = c == U'R';
+                       ++*k;
+                       (*step)();
+                   });
+        };
+        (*step)();
+    }
+    template <class ItemT>
+    void doReplicate(const sheet::Range& src, const sheet::Range& dst, const std::vector<ItemT>& items) {
+        endAsk();
+        int sc = src.cols(), sr = src.rows();
+        // a single source cell fills the target; a row fills downward, a column rightward
+        std::string err;
+        for (int tr = dst.r1; tr <= dst.r2; tr += (sr == 1 ? 1 : sr))
+            for (int tc = dst.c1; tc <= dst.c2; tc += (sc == 1 ? 1 : sc))
+                for (auto& it : items) {
+                    int c = tc + (it.c - src.c1), r = tr + (it.r - src.r1);
+                    if (c == it.c && r == it.r) continue;
+                    if (c >= VC_COLS || r >= VC_ROWS) continue;
+                    int dc = c - it.c, dr = r - it.r;
+                    if (it.f.empty()) {
+                        const sheet::Cell* cl = sh().get(it.c, it.r);
+                        if (!cl) {
+                            sh().erase(c, r);
+                            continue;
+                        }
+                        sh().enter(c, r, sh().contents(it.c, it.r), err);
+                    } else {
+                        std::string f = it.f;
+                        for (int q = (int)it.refs.size() - 1; q >= 0; --q) {
+                            if (!it.rel[q]) continue;
+                            const auto& rt = it.refs[q];
+                            int nc = std::clamp(rt.c + dc, 0, VC_COLS - 1), nr = std::clamp(rt.r + dr, 0, VC_ROWS - 1);
+                            f.replace(rt.pos, rt.len, coord(nc, nr));
+                        }
+                        enterCell(c, r, f, err);
+                    }
+                    auto fi = S.fmt.find(sheet::Sheet::key(it.c, it.r));
+                    if (fi != S.fmt.end()) S.fmt[sheet::Sheet::key(c, r)] = fi->second;
+                }
+        entry.clear();
+        if (sh().autoCalc) sh().recalc();
+        S.dirty = true;
+    }
+    void printCmd() {
+        setAsk("Print: File, Printer", [this](char32_t k) {
+            if (k != U'F' && k != U'P') return;
+            Win& v = w();
+            int c0 = v.cc, r0 = v.cr;
+            sheet::Range e = sh().extent();
+            askText("Print: Lower Right", U8(coord(std::max(e.c2, c0), std::max(e.r2, r0))), [this, k, c0, r0](const std::string& t) {
+                int c1, r1;
+                if (!parseCoord(t, c1, r1)) {
+                    error("Not a coordinate");
+                    return;
+                }
+                std::string out;
+                for (int r = r0; r <= r1; ++r) {
+                    std::string line;
+                    for (int c = c0; c <= c1; ++c) line += cellText(c, r, colW(c));
+                    while (!line.empty() && line.back() == ' ') line.pop_back();
+                    out += line + "\n";
+                }
+                if (k == U'P') {
+                    Editor* e = A.newDoc();
+                    e->insertText(U8(out));
+                    e->doc->dirty = false;
+                    std::wstring err;
+                    if (!A.print(*e, 0, 0, true, err) && !err.empty()) error(err);
+                    A.closeDoc(A.curEd);
+                } else {
+                    askText("File for Printing", U"", [this, out](const std::string& fn) {
+                        std::wstring p = utf8ToW(fn);
+                        if (p.find_first_of(L"\\/:") == std::wstring::npos) p = vcDir() + L"\\" + p;
+                        if (extOf(p).empty()) p += L".PRF";
+                        FILE* f = _wfopen(p.c_str(), L"wb");
+                        if (!f) {
+                            error("Disk error");
+                            return;
+                        }
+                        for (char ch : out) {
+                            if (ch == '\n') std::fputc('\r', f);
+                            std::fputc(ch, f);
+                        }
+                        std::fclose(f);
+                        status2 = "Printed to " + up(wToUtf8(fileNameOf(p)));
+                    });
+                }
+            }, true);
+            askPointFrom = 0;
+        });
+    }
+    void quitAsk() {
+        setAsk("Quit: Type Y to confirm", [this](char32_t k) {
+            if (k == U'Y') exitCheck();
+        });
+    }
+
+    // ============================================================ keys
+public:
+    void onKey(const Key& k) override {
+        if (k.vk == VK_SHIFT || k.vk == VK_CONTROL || k.vk == VK_MENU || k.vk == VK_CAPITAL) return;
+        eatChar = false;
+        msg.clear();
+        int dc = 0, dr = 0;
+        switch (k.vk) {
+            case VK_LEFT: dc = -1; break;
+            case VK_RIGHT: dc = 1; break;
+            case VK_UP: dr = -1; break;
+            case VK_DOWN: dr = 1; break;
+            case VK_HOME: break;
+        }
+        // a question on the prompt line
+        if (!ask.prompt.empty()) {
+            if (k.vk == VK_ESCAPE || (k.ctrl && k.vk == 'C')) {
+                eatChar = true;
+                endAsk();
+                entry.clear();
+                return;
+            }
+            if (ask.text) {
+                if (k.vk == VK_RETURN) {
+                    eatChar = true;
+                    auto f = ask.onText;
+                    std::string t = S8(ask.buf);
+                    endAsk();
+                    if (f) f(t);
+                    return;
+                }
+                if (k.vk == VK_BACK) {
+                    eatChar = true;
+                    if (!ask.buf.empty()) ask.buf.pop_back();
+                    if (askPointFrom > (int)ask.buf.size()) askPointFrom = (int)ask.buf.size();
+                    return;
+                }
+                if ((dc || dr) && ask.point) {
+                    // point at the cell: the coordinate at the end of the text follows
+                    if (ask.fresh) {
+                        ask.buf.clear();
+                        askPointFrom = 0;
+                    }
+                    ask.fresh = false;
+                    if (askPointFrom < 0) askPointFrom = (int)ask.buf.size();
+                    pc = std::clamp(pc + dc, 0, VC_COLS - 1);
+                    pr_ = std::clamp(pr_ + dr, 0, VC_ROWS - 1);
+                    ask.buf.resize(std::min((size_t)askPointFrom, ask.buf.size()));
+                    ask.buf += U8(coord(pc, pr_));
+                    return;
+                }
+            }
+            return;
+        }
+        if (mode != M_READY) {
+            switch (k.vk) {
+                case VK_ESCAPE: eatChar = true; mode = M_READY; entry.clear(); pointFrom = -1; return;
+                case VK_RETURN: eatChar = true; commitEntry(); return;
+                case VK_BACK:
+                    eatChar = true;
+                    if (!entry.empty()) entry.pop_back();
+                    if (pointFrom > (int)entry.size()) pointFrom = -1;
+                    if (entry.empty()) mode = M_READY;
+                    return;
+            }
+            if (dc || dr) {
+                if (pointFrom >= 0 || pointable()) {
+                    pointMove(dc, dr);
+                    return;
+                }
+                commitEntry();
+                if (mode == M_READY) move(dc, dr);
+                return;
+            }
+            return;
+        }
+        if (dc || dr) {
+            move(dc, dr);
+            return;
+        }
+        if (k.vk == VK_HOME) {
+            w().cc = w().cr = 0;
+            return;
+        }
+        if (k.vk == VK_PRIOR) {
+            move(0, -(H - 5));
+            return;
+        }
+        if (k.vk == VK_NEXT) {
+            move(0, H - 5);
+            return;
+        }
+        if (k.vk == FK(1)) {
+            status2 = "/ commands  > go to  ! recalculate  ; other window  \" label  + @ value";
+            return;
+        }
+    }
+    void onChar(char32_t c) override {
+        if (eatChar) {
+            eatChar = false;
+            return;
+        }
+        if (c < 32) return;
+        if (!ask.prompt.empty()) {
+            if (ask.text) {
+                if (ask.fresh && c != U'.') {
+                    ask.buf.clear();
+                    askPointFrom = -1;
+                }
+                ask.fresh = false;
+                ask.buf += c;
+                if (c == U'.' && ask.point) askPointFrom = (int)ask.buf.size() + 2;   // after the ...
+                if (c == U'.' && ask.point) {
+                    ask.buf += U"..";
+                    pc = w().cc;
+                    pr_ = w().cr;
+                }
+                return;
+            }
+            auto f = ask.onKey;
+            endAsk();
+            if (f) f(upc(c));
+            return;
+        }
+        status2.clear();
+        if (mode != M_READY) {
+            if (mode == M_VALUE && c == U'.' && pointFrom >= 0) {
+                // a range: A1 then . then point at the other end
+                entry += U"...";
+                pointFrom = (int)entry.size();
+                return;
+            }
+            pointFrom = -1;
+            entry += c;
+            return;
+        }
+        switch (c) {
+            case U'/': command(); return;
+            case U'>':
+                askText("Go to: Coordinate", U"", [this](const std::string& t) {
+                    int cc, rr;
+                    if (!parseCoord(t, cc, rr)) {
+                        error("Not a coordinate");
+                        return;
+                    }
+                    w().cc = cc;
+                    w().cr = rr;
+                });
+                return;
+            case U'!': sh().recalc(); return;
+            case U';':
+                if (S.split) S.active = 1 - S.active;
+                return;
+        }
+        if (c == U'"' || std::isalpha((int)(c < 128 ? c : 'a')) || c >= 128) {
+            mode = M_LABEL;
+            entry.clear();
+            if (c != U'"') entry += c;
+            pointFrom = -1;
+            return;
+        }
+        if (std::u32string(U"0123456789+-.(@#").find(c) != std::u32string::npos) {
+            mode = M_VALUE;
+            entry = std::u32string(1, c);
+            pointFrom = -1;
+        }
+    }
+    void onMouse(int x, int y, MouseEv ev) override {
+        if (ev != ME_DOWN || mode != M_READY || !ask.prompt.empty() || S.split) return;
+        Win& v = w();
+        if (y < 4) return;
+        int r = v.top + (y - 4);
+        if (v.tRows) return;
+        int cx = 3;
+        for (int c = v.left; c < VC_COLS; ++c) {
+            if (x >= cx && x < cx + colW(c)) {
+                v.cc = c;
+                v.cr = std::clamp(r, 0, VC_ROWS - 1);
+                return;
+            }
+            cx += colW(c);
+            if (cx > W) return;
+        }
+    }
+    void onWheel(int lines) override {
+        if (mode == M_READY && ask.prompt.empty()) move(0, -lines * 3);
+    }
+};
+
+}  // namespace
+
+Theme* makeVisiCalcTheme(App& a) { return new VisiCalcTheme(a); }

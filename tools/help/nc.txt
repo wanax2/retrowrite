@@ -1,0 +1,45 @@
+TITLE: The Norton Commander 3.0 (1989)
+F1: yes
+
+The Norton Commander, from Peter Norton Computing (first released in
+1986), put two blue file panels over the DOS prompt with a function-key
+bar at the bottom. Version 3.0 (1989) was hugely popular for copying,
+moving and viewing files, and it inspired a long line of two-panel file
+managers.
+
+## In RetroWrite
+This look works on your real disks: two panels (Brief or Full), the
+command line under them, and the function-key bar. Enter goes into a
+directory, runs a program, or opens a document with its Windows program.
+Commands typed at the prompt run with cmd.exe in the panel's directory,
+and their output appears on the user screen (Ctrl+O). F4 edits a file
+with the Commander's own editor (F2 saves, Esc or F10 leaves it). The F2
+user menu can open a file in RetroWrite as a document, open Notepad or
+Explorer, or a command prompt for programs that need the keyboard.
+
+## Keys
+Tab  switch to the other panel
+Enter  go into a directory / open or run a file / run the command line
+Ins  select a file; gray + - *  select, unselect, invert a group
+F1  Norton Commander help
+F2  user menu (Notepad, Explorer, Command prompt, Open in RetroWrite)
+F3  view a file (F2 wrap, F4 hex, F7 search, Esc leaves)
+F4  edit a file (F2 saves)
+F5  copy
+F6  rename or move
+F7  make a directory
+F8  delete
+F9  pull-down menus (Left, Files, Commands, Options, Right)
+F10  quit
+Alt+F1 / Alt+F2  change the drive of the left / right panel
+Alt+F7  find files
+Alt+F8  command history
+Alt+F10  directory tree
+Ctrl+O  panels off (show the output of commands)
+Ctrl+U  swap the panels; Ctrl+P  other panel on/off
+Ctrl+Q  quick view; Ctrl+L  disk information; Ctrl+R  re-read
+Ctrl+F3..F7  sort by name, extension, time, size, unsorted
+
+## Its own help
+F1 (or Help in the F9 menus) shows the Commander's key summary; any key
+returns. Ctrl+Shift+F1 shows this RetroWrite help.

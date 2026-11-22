@@ -1,0 +1,44 @@
+TITLE: dBASE IV Control Center (1988)
+F1: yes
+
+dBASE IV was Ashton-Tate's 1988 successor to dBASE III PLUS. Its Control
+Center put the files of a catalog into panels - data, queries, forms,
+reports, labels and applications - so you could build a whole database
+without typing commands, and it introduced Query By Example. Early
+versions were buggy and slow, which helped rivals such as FoxPro and
+Paradox take its market.
+
+## In RetroWrite
+The Control Center shows the catalog's files in six panels - Data,
+Queries, Forms, Reports, Labels and Applications - each with <create> at
+the top; the file in use sits above the panel's line. Enter uses a file
+(or offers Close, Modify and Display data), F2 shows the records in
+Browse or Edit, and Shift+F2 opens the design screen: the database
+structure, a QBE query, a form layout, a report or labels. Applications
+are .PRG programs that run at the dot prompt. The catalog is
+%APPDATA%\RetroWrite\dBASEIV, with a sample customer file, query, form,
+report, labels and program; Catalog Use a different catalog picks
+another folder. The engine is the dBASE III PLUS look's, so Exit to dot
+prompt carries on with the same open files there.
+
+## Keys
+Arrows  move between panels and files
+Enter  use the highlighted file, or <create> a new one
+F2  show the data (Browse / Edit; F2 again switches)
+Shift+F2  design: structure, query, form, report or labels
+Shift+F9  Quick Report of the file in use
+F10  open the menus (Catalog, Tools, Exit)
+Alt+letter  open that menu (Alt+C, Alt+T, Alt+E)
+Exit Exit to dot prompt  go to the dBASE III PLUS dot prompt
+Exit Quit to DOS  leave (closes RetroWrite)
+Del  remove the highlighted file from the catalog
+Esc  leave a screen; in the Control Center, the dot prompt
+Ctrl+End  save and leave a design screen or Browse
+Ctrl+U  mark a record for deletion (Browse); delete a field
+F5  add a field to the view (query) or the form
+Ctrl+P  print a report preview
+F1  dBASE IV help
+
+## Its own help
+F1 shows the Control Center's help screen with the keys for the panels
+and design screens; a key returns. Ctrl+Shift+F1 shows this RetroWrite help.

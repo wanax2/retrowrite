@@ -1,0 +1,37 @@
+TITLE: GEM Paint (1986)
+F1: yes
+
+GEM Paint was Digital Research's painting program for GEM, the PC's
+answer to MacPaint: black and white, with a palette of tools down the
+left, line widths, fill patterns along the bottom, and Fat Bits for
+editing a picture pixel by pixel. Its pictures were GEM .IMG files, the
+same bit images Ventura Publisher and GEM Draw used.
+
+## In RetroWrite
+The tools, from the top: selection, grabber hand, text, paint bucket,
+spray can, brush, pencil, line, eraser, and the hollow and filled
+rectangles, rounded rectangles and ovals. Click a line width under them
+and a pattern at the bottom; brushes, sprays, fills and filled shapes
+paint with the pattern. Hold Shift for straight lines, squares and
+circles. The pencil draws black, or white when you start on a black
+pixel. Drag a selection, then drag it to move it (Ctrl-drag copies it);
+Edit cuts, copies (to the Windows clipboard as a picture, too), pastes,
+inverts and flips it, or the whole picture. Text is typed where you
+click, in the Style menu's normal, bold, italic, underlined or outlined
+type. Fat Bits (Options, Ctrl+F or double-clicking the pencil) shows the
+pixels eight times as large. Double-clicking the eraser clears the
+picture. Pictures open and save as GEM .IMG or Windows .BMP (colour
+BMPs are dithered to black and white); Options > Picture Size changes
+the size. From the GEM Desktop, double-click an .IMG or choose
+Desk > GEM Paint; Quit goes back to the desktop.
+
+## Keys
+Ctrl+N new   Ctrl+O open   Ctrl+S save   Ctrl+Q quit
+Ctrl+Z undo (again: redo)   Ctrl+X / C / V  cut, copy, paste   Del clear
+Ctrl+A select all   Ctrl+I invert   Ctrl+H / Ctrl+J flip
+Ctrl+F  Fat Bits   Esc  leave Fat Bits, or drop the selection
+Arrows  scroll, or move a selection a pixel   PgUp / PgDn  scroll
+F10 or Alt  the menus
+
+## Its own help
+Desk > Keys lists the keys. Ctrl+Shift+F1 shows this RetroWrite help.

@@ -1,0 +1,44 @@
+TITLE: Q&A 4 (1991)
+F1: yes
+
+Q&A from Symantec (first released in 1985; version 4 in 1991) combined a
+forms database, a report writer and a word processor with mail merge.
+Its Intelligent Assistant let you ask the database questions in plain
+English, such as "How many customers are in Ohio?", which was remarkable
+for a DOS program. It was popular with small businesses for mailing
+lists, customer files and form letters.
+
+## In RetroWrite
+The Main Menu (File, Report, Write, Assistant, Utilities, Exit) opens on
+a sample CUSTOMER file; type the highlighted letter or use the arrows
+and Enter. In File you design a form by typing it, where every word
+ending in a colon is a field, then Add data and Search/Update by typing
+a retrieve spec into the form (Smith, ..ton.., Sm.., >100,
+1/1/89->6/30/89, /Smith). Report takes a retrieve spec and a column/sort
+spec (1, 2, 3 for columns, AS/DS to sort, T total, A average, C count);
+reports are kept by name beside the file. Write edits a letter with
+*Name* style fields, and Print merges it with a file, one letter per
+form. The Assistant answers questions in English, says back what it will
+do first, and Teach adds your own words. Files live in
+%APPDATA%\RetroWrite\QA: databases as .DTF (RetroWrite's text form) and
+letters as .RTF.
+
+## Keys
+letter or arrows + Enter  choose from a menu
+Esc  go back a menu; leave a form
+X  Exit Q&A from the Main Menu (closes RetroWrite)
+F10  continue: add the next form, search, next match
+Shift+F10  save the form and leave
+F9  previous form (Search/Update)
+F3  delete the form shown (Search/Update)
+Alt+F6  table view of the matching forms
+Ctrl+F4  clear the current field
+Tab / Enter  next field
+Shift+F8  save the letter (Write)
+F2  print (Write and the table view)
+Ctrl+B / Ctrl+U / Ctrl+I  bold, underline, italic (Write)
+F1  Q&A help
+
+## Its own help
+F1 shows Q&A's help screen for the main menus and keys; any key returns.
+Ctrl+Shift+F1 shows this RetroWrite help.

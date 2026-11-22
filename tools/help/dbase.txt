@@ -1,0 +1,46 @@
+TITLE: dBASE III PLUS (1986)
+F1: yes
+
+dBASE III PLUS from Ashton-Tate was the best-selling PC database of the
+1980s. You worked at the dot prompt, typing commands such as USE, LIST
+and BROWSE, or wrote whole business applications in its programming
+language; the menu-driven ASSIST helped beginners. Its .DBF file format
+is still read by spreadsheets and databases today.
+
+## In RetroWrite
+This look is a working dBASE: the dot prompt with the status bar and
+message line, real .DBF tables with .DBT memo files and .NDX indexes, up
+to ten work areas, and most of the dBASE III PLUS commands, functions
+and programming language. Files are read and written in RetroWrite's
+current folder (SET DEFAULT TO changes it); a .DBF opened from Explorer
+or with RetroWrite.exe /dbase people.dbf is opened with USE. Programs
+are .PRG files written with MODIFY COMMAND and run with DO. The engine
+stays alive for the whole session and is shared with the dBASE IV
+Control Center look, so files you have open stay open when you switch.
+Report and label generators, the screen painter, views and SET RELATION
+are not in this version.
+
+## Keys
+type a command, Enter  run it at the dot prompt (USE, LIST, BROWSE ...)
+Up / Down  previous / next command from the history
+Esc  clear the command line; stop a running program
+F1  HELP
+F2  ASSIST, the menu system that builds commands for you
+F3  LIST
+F4  DIR
+F5  DISPLAY STRUCTURE
+F6  DISPLAY STATUS
+F7  DISPLAY MEMORY
+F8  DISPLAY
+F9  APPEND
+F10  EDIT
+USE name  open a table; CLOSE ALL closes them
+QUIT  close all files and leave (closes RetroWrite)
+Ctrl+End  save and leave BROWSE, EDIT or a full-screen editor
+Ctrl+U  mark a record for deletion (BROWSE, EDIT)
+F10 in BROWSE  the BROWSE menu (Top, Bottom, Record No.)
+
+## Its own help
+F1 types HELP, which opens dBASE's help: a list of commands and
+functions with the syntax and a description of each (HELP name goes
+straight to one). Ctrl+Shift+F1 shows this RetroWrite help.

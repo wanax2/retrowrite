@@ -1,0 +1,29 @@
+TITLE: WWIV 4.12 (1990)
+F1: yes
+
+WWIV was a bulletin board system written by Wayne Bell and sold as shareware from the late 1980s. Hobbyist sysops ran it on a PC with a modem: callers dialed in to read and post messages on subs, send E-mail, trade files with Xmodem, Ymodem or Zmodem, vote and chat with the sysop. WWIV's own network, WWIVnet, linked thousands of boards.
+
+## In RetroWrite
+This look is the sysop's PC running WWIV v4.12, rebuilt from WWIV's own source. It starts at the blank WFC ("waiting for caller") screen: press ? to list the WFC commands. The board lives in %APPDATA%\RetroWrite\WWIV with subs, file areas, G-files, a voting question and you as user #1 (password SYSOP; passwords are stored in plain text as WWIV did, so don't reuse a real one). Space then Y logs on at the keyboard through the NN: prompt, or Space then F is a fast logon as #1. A at the WFC answers callers over Telnet or a modem, set up with C. With RetroWrite documents: O at the WFC edits the open document in the full-screen editor, P posts it on a sub, and //LOAD with no file name brings it into a message. Scroll Lock means "sysop available for chat".
+
+## Keys
+?  list the WFC commands (at a prompt: that menu)
+Space  log on (then Y for NN:, F for a fast logon as #1)
+A  answer callers (Telnet or modem)
+C  the INITIALIZATION screen (port, speed, levels ...)
+B / D / G  edit boards / directories / G-files
+U  edit users     S  status     L / Y  today's / yesterday's log
+O  edit the open RetroWrite document
+P  post the open RetroWrite document on a sub
+M / R / W  sysop mail: read all / read yours / write
+E  edit a text file     F  a command prompt
+T  the Telix look       Q  the look picker
+At [Main]: N new-scan, P post, E E-mail, T transfers, O log off
+Ctrl+O  help for the current prompt     Ctrl+T  time left
+F1  edit the logged-on caller's account
+F2  cycle the top screen
+F5  hang up     F7 / F8  take away / give five minutes
+F10  chat with the caller
+
+## Its own help
+At the WFC, ? lists the commands; once logged on, ? shows each menu and Ctrl+O gives WWIV's help for the prompt you are at (from HELP.MSG). Ctrl+Shift+F1 shows this RetroWrite help.

@@ -1,0 +1,44 @@
+TITLE: Microsoft Word 5 (1989)
+F1: yes
+
+Microsoft Word 5.0 for DOS was Microsoft's character-mode word processor,
+the ancestor of Word for Windows. Instead of function-key templates it
+used a two-line COMMAND menu at the bottom of the screen, reached with
+Esc, plus style sheets, a glossary, outlining and mouse support. It was
+popular with writers and in academic and business offices.
+
+## In RetroWrite
+This look edits the shared RetroWrite document, the same text every
+other look shows. Press Esc for the COMMAND menu, then type the capital
+letter of a command (T for Transfer, F for Format ...) or move with the
+arrows and press Enter. Commands open fields at the bottom such as
+"TRANSFER SAVE filename:"; Tab moves between fields, F1 lists files and
+Up/Down brings back recent files. Transfer Load opens a file and
+Transfer Save saves it; the format "Word" saves .DOCX, and Text-only and
+RTF are also offered. Del deletes to the scrap shown as {...} on the
+status line, and Ins puts it back. Print File writes a PDF.
+
+## Keys
+Esc  COMMAND menu (Esc again goes back to the text)
+Esc T L  Transfer Load: open a document
+Esc T S  Transfer Save (also Ctrl-F10 or Ctrl-S)
+Esc Q  Quit Word
+Ctrl-F7  Load a document
+Esc P  Print (Printer, File = PDF, preView)
+Ctrl-F9  Print preview
+Shift-F1  Undo (again = redo)
+Del / Ins  Delete to the scrap / insert the scrap
+Alt-F3  Copy the selection to the scrap
+F6  Extend the selection on or off
+F7 / F8  Select previous / next word
+F9 / F10  Select previous / next paragraph
+Alt-B / Alt-I / Alt-U  Bold / italic / underline
+Alt-C / Alt-J  Centre / justify paragraph
+Shift-F4  Search again
+Alt-F6 / Ctrl-F6  Spelling / thesaurus
+F1  Next window (text and footnote windows)
+Alt-H  Help
+
+## Its own help
+Press Alt-H (or Esc H, or F1 while the COMMAND menu is showing) for
+Word's help screens. Ctrl+Shift+F1 shows this RetroWrite help.

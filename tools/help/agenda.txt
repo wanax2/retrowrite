@@ -1,0 +1,43 @@
+TITLE: Lotus Agenda 2.0 (1989)
+F1: yes
+
+Lotus Agenda was a personal information manager for DOS designed by
+Mitch Kapor, Jerry Kaplan and Ed Belove. You typed free-form items such
+as "Call Sarah about the budget tomorrow at 10am", and Agenda filed them
+into categories and dates by what they said. It had a devoted following
+and is still remembered as one of the most original PC programs.
+
+## In RetroWrite
+This look keeps its own data, not the word processor's documents:
+items, categories and views in RetroWrite's .AGX text format (real
+Agenda .AG files are not read). The first start creates a sample file,
+PERSONAL.AGX, in %APPDATA%\RetroWrite\Agenda. Agenda saves after every
+change; File Retrieve, As and New work with other files, and File
+Transfer exports the view as text or the items as CSV and imports text.
+Views show items in sections, one category each, with columns of
+categories or dates to the right. F10 opens the 1-2-3 style menu.
+
+## Keys
+F10  Menu (View Item Category Print File Utilities Quit)
+F1  Help
+Enter  Add a new item (on a column: edit the entry)
+Ins  Add an item
+F2  Edit the item or column entry
+F3  Choices: category list or pop-up calendar
+F4  Mark the item done
+F5  The item's note
+F6  Properties
+F7  Mark the item
+F8  View manager
+F9  Category manager
+Alt+F4  Discard the item
+Alt+F10  Move the item to another section
+Alt+U / Alt+D  Add a section above / below
+Alt+L / Alt+R  Add a column left / right
+Ctrl+F  Find
+Del  Break an assignment
+Alt+K  Hide or show the key map
+
+## Its own help
+F1 opens Agenda's help screens; F1 also works in the view and category
+managers.

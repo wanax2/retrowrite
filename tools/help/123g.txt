@@ -1,0 +1,30 @@
+TITLE: Lotus 1-2-3/G (1991)
+F1: yes
+
+Lotus 1-2-3/G was the Presentation Manager version of Lotus 1-2-3, released for OS/2 1.2 in 1990-91. It kept the familiar 1-2-3 menu and keys but put them in a graphical desktop of worksheet and graph windows, with 3-D worksheets and dialog boxes where the DOS version had prompted on the control panel. It was one of the first major spreadsheets written for OS/2.
+
+## In RetroWrite
+This look works with spreadsheets rather than the text document. One frame holds a desktop of worksheet windows, each a file of its own, plus graph windows; Window Tile, Cascade and Next window arrange them. The 1-2-3 menu is the menu bar (Worksheet Range Copy Move File Print Graph Data Utility Quit), and where 1-2-3 prompted, 1-2-3/G asks in a dialog with the selected range filled in. The worksheets are the same as the 1-2-3, Quattro Pro and Symphony looks' - formulas, @functions, formats, names, sort and fill. Files open and save as .WG1 (1-2-3/G's name; inside they are .WK1 records), .WK1, .WKS, .WQ1 and .CSV. Quit closes RetroWrite, asking first about any worksheet with unsaved changes.
+
+## Keys
+/ or F10  open the menu bar (in Ready mode)
+Alt+letter  go straight to a menu
+Ctrl+N  new worksheet
+Ctrl+O  open a worksheet
+Ctrl+S  save
+Ctrl+P  print
+F2  edit the current cell
+F3  range names
+F4  cycle $ references while typing a formula
+F5  go to a cell
+F9  calculate
+F11  graph view of the graph ranges or the selection
+End then an arrow  to the edge of the data
+Shift+arrows  select a range
+Del  erase the selected range
+Ctrl+Ins / Shift+Del / Shift+Ins  clipboard copy / cut / paste
+Ctrl+F6  next window
+F1  1-2-3/G keys help
+
+## Its own help
+F1 (or Help > Keys help) shows a box of 1-2-3/G's keys; Help > Product information names the look. Ctrl+Shift+F1 shows this RetroWrite help.

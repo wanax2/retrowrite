@@ -1,0 +1,46 @@
+TITLE: PC-Write 3 (1988)
+F1: yes
+
+PC-Write was Bob Wallace's Quicksoft word processor and one of the
+pioneers of shareware: you could copy it freely and register if you
+liked it. It was fast, small and full-featured, with a ruler line you
+edited directly and a status line across the top, and it was a favourite
+on budget PCs and in schools.
+
+## In RetroWrite
+This look edits the shared RetroWrite document, the same text every
+other look shows. The status line sits on top ("Push Wrap Page Line
+Col") with the ruler under it; press F2 to edit the ruler (L and R set
+the margins, T sets tabs). F9 opens the file menu on the status line:
+S or Enter saves, N saves under a new name, L loads another file, C starts
+a new one, P prints, F makes a PDF and X exits. Several files can be open
+at once; Ctrl-PgUp/PgDn switch between them. Esc gives a short command
+line (Goto, Spell, Thesaurus, Undo, Redo, Wrap, Colors, DOS, Exit), and
+F10 opens the format menu (centre, right, justify, indent, page break,
+footnote, header/footer and styles).
+
+## Keys
+F1  Help
+F9  File menu (save, load, print, PDF, exit)
+F9 S  Save (or F9 then Enter)
+F9 L  Load a file
+Alt-X  Exit
+Esc  Command line (goto, spell, undo, colours ...)
+F2  Edit the ruler (margins and tabs)
+Alt-F2  Wrap / nowrap
+F7 / F8  Mark characters / mark lines
+Alt-F7  Unmark
+F3 / F4  Copy / move the marked text to the cursor
+Grey- / Grey+  Delete to the stack / bring it back
+F5 / Shift-F5  Find forward / backward
+Ctrl-F5  Find again
+F6  Replace
+Alt-B / Alt-U / Alt-I / Alt-N  Bold / underline / italic / normal
+Alt-G  Go to
+Ins  Push (insert) or over (typeover)
+Alt-F9 / Alt-F10  Spelling / thesaurus
+F10  Format menu (alignment, header, style)
+
+## Its own help
+Press F1 for PC-Write's help screens, which list all its keys; PgDn or
+F1 again pages through them. Ctrl+Shift+F1 shows this RetroWrite help.

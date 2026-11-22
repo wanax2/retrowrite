@@ -1,0 +1,34 @@
+TITLE: WordPerfect 5.2 for OS/2 (1992)
+F1: yes
+
+WordPerfect Corporation brought its word processor to OS/2's
+Presentation Manager in 1992: the WordPerfect for Windows 5.x program
+with its WYSIWYG editing screen, the Button Bar, the ruler with its Font,
+Size, Styles and Justification buttons, and WordPerfect's CUA keyboard.
+
+## In RetroWrite
+This look edits the open RetroWrite document - any file the suite opens,
+including Word .DOC, RTF and DOCX - on real pages in proportional type,
+with the title "WordPerfect - [file]". The Button Bar under the menus has
+Close, Open, Save, Print, Cut, Copy, Paste, Search, Font, Bold, Italic,
+Indent, Styles, Center and Count; the ruler shows the margins and has
+buttons for the font, the paragraph style and the justification (click
+it to step through Left, Center, Right and Full). The status line shows
+the font and "Pg 1 Ln 1.00" Pos 1.00"". The font and size are a setting
+of the view (F9), as RetroWrite's documents keep no fonts. View turns the
+ruler and the Button Bar off and sets the zoom.
+
+## Keys
+F2  search      Shift+F2  search next      Ctrl+F2  replace
+F3  save as     Shift+F3  save     F4  open     Ctrl+F4  close
+F5  print       F7  indent the paragraph       F9  font
+Alt+F8  styles   Alt+Shift+F3  ruler on/off
+Ctrl+B / I / U  bold, italic, underline     Ctrl+N  normal
+Ctrl+L / E / R / J  left, center, right, full justification
+Ctrl+Enter  page break     Ctrl+Z  undo
+Shift+Del / Ctrl+Ins / Shift+Ins  cut / copy / paste
+F10 or Alt  the menus     Alt+F4  exit
+
+## Its own help
+F1 (Help > Keyboard) lists the keys. Ctrl+Shift+F1 shows this RetroWrite
+help.

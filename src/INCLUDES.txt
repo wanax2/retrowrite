@@ -1,0 +1,3 @@
+Include folders: every folder under src (except third_party) plus src itself; headers are included
+by bare name ("doc.h", "app.h", "look.h" ...). build.sh, CMakeLists.txt and tools/agentbuild.sh
+all add them the same way.

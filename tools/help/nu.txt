@@ -1,0 +1,44 @@
+TITLE: The Norton Utilities 5.0 (1990)
+F1: yes
+
+The Norton Utilities, from Peter Norton Computing (later Symantec), was the
+best-known toolkit for rescuing and tuning PC disks. Version 5.0 gathered
+everything under NORTON.EXE, a menu that listed the utilities by topic or
+by name and described the highlighted one. People used it to unerase
+files, repair disks, defragment drives and poke at raw data.
+
+## In RetroWrite
+This look is NORTON.EXE's menu, and each utility works on this computer's
+own disks rather than on a document. Disk Doctor makes a read-only check
+of a drive; UnErase shows the Recycle Bin and can put files back; Speed
+Disk maps a drive and lists fragmented files (O opens Windows' Optimize
+Drives). The Disk Editor shows a file in hex and ASCII and can write your
+changes back. File Attributes, File Find, NCD (Norton Change Directory)
+and System Info complete the set. Long jobs run in the background of the
+screen, and Esc stops them. Nothing is changed on disk unless you ask:
+the Disk Editor writes only on Ctrl+W.
+
+## Keys
+Up/Down  choose a utility in the menu
+Letter  jump to the next command starting with that letter
+Enter  run the highlighted utility
+F10  open the pull-down menus (Menu, Configuration, Help)
+Alt+M / Alt+C / Alt+H  open the Menu, Configuration or Help menu
+F1  help on the highlighted (or current) utility
+Esc  leave a utility; on the main menu, exit RetroWrite
+U  UnErase: restore the highlighted file from the Recycle Bin
+F  Speed Disk: list the fragmented files
+Tab  Disk Editor: switch between the hex and ASCII columns
+Ctrl+W  Disk Editor: write the changed bytes back
+Ctrl+U  Disk Editor: undo the changes
+Ctrl+S  Disk Editor: find text or hex bytes
+Ctrl+G  Disk Editor: go to an offset
+F3  Disk Editor: open another file
+A R S H  File Attributes: Archive, Read-only, System, Hidden on/off
+F6 / F7 / F8  NCD: rename, make, remove a directory
+PgDn / PgUp  System Info: turn the pages
+
+## Its own help
+F1 shows help for the highlighted utility on the main menu, or for the
+utility you are in, including its keys; any key returns. Ctrl+Shift+F1 shows
+this RetroWrite help.

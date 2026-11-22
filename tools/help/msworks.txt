@@ -1,0 +1,48 @@
+TITLE: Microsoft Works 2.0 for DOS (1989)
+F1: yes
+
+Microsoft Works was Microsoft's low-cost integrated package for home and
+small-business users: a word processor, a spreadsheet with charts, a
+database and communications in one program. Version 2.0 for DOS (1989)
+added pull-down menus, dialog boxes and mouse support in the style of
+early Windows. It came bundled on many new PCs and was many people's
+first office software.
+
+## In RetroWrite
+File Create New File picks the kind of document; each one fills the
+screen in its own window, and the Window menu or Ctrl+F6 moves between
+them. The word processor edits the RetroWrite document under a ruler and
+saves it as .RTF. The spreadsheet is the 1-2-3 worksheet with formulas
+typed the Works way (=SUM(B2:B5)) and saves .WK1; View Chart draws a
+bar, stacked bar or line chart of the selection. The database works on
+.DBF tables with a Form view and a List view, queries, sorting and a
+report. Communications is the terminal of the QModem looks. Files live
+in %APPDATA%\RetroWrite\MSWorks (ADDRESS.DBF and BUDGET.WK1 are there to
+start); a .DBF, .WK1 or .RTF opened with /msworks opens in its own
+window.
+
+## Keys
+Alt  activate the menu bar (or click it)
+Alt+letter  open that menu (Alt+F File)
+F10  open the menu bar (except in a spreadsheet)
+File Open Existing File  open a document
+Ctrl+S  save the current document
+File Exit Works  leave (closes RetroWrite)
+Ctrl+F6  next window
+Esc  close a menu or dialog; cancel a selection
+F1  Using Works help
+F8  extend the selection
+F3 / Shift+F3  move / copy the selection (Enter where it goes)
+F5  go to
+F7  repeat the last search (word processor)
+Ctrl+B / Ctrl+U / Ctrl+I  bold, underline, italic
+Ctrl+Space  plain text
+Ctrl+L / E / R / J  left, center, right, justified
+Ctrl+Z  undo (word processor)
+F2  edit the cell or field
+F9  recalculate (sheet); Form or List view (database)
+F10  chart the selection (spreadsheet)
+
+## Its own help
+F1 opens the Using Works help screen (also on the Help menu); Esc or F1
+closes it. Ctrl+Shift+F1 shows this RetroWrite help.

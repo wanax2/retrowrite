@@ -1,0 +1,42 @@
+TITLE: Edlin (MS-DOS 5.0, 1991)
+F1: yes
+
+Edlin was the line editor that came with MS-DOS from version 1.0 in
+1981, written by Tim Paterson for 86-DOS. You never saw a page of text:
+you typed one-letter commands at a "*" prompt to list, insert, delete
+and search numbered lines. For years it was the only editor every PC
+was sure to have.
+
+## In RetroWrite
+This look edits the current RetroWrite document one line at a time on a
+scrolling black console. Lines are addressed by number, "." (the current
+line), "#" (after the last line) and +n / -n; most commands take a range
+such as 5,12L. Typing a line number shows that line and lets you retype
+it, with F1 and F3 copying characters from the old text. E saves the
+file and Q quits without saving; after either you are at a pretend DOS
+prompt that accepts EDLIN file, DIR, CD, CLS and EXIT. Up and Down
+recall earlier commands.
+
+## Keys
+?  List the Edlin commands
+n  Edit line n (Enter alone keeps it)
+L  List lines (for example 1,20L)
+P  Page through the file
+I  Insert lines before the current one
+Ctrl+C  End insert mode, or cancel the line
+D  Delete lines (for example 4,6D)
+S  Search (?S asks at each hit)
+R  Replace: R old Ctrl+Z new (?R asks first)
+C  Copy lines: start,end,toC
+M  Move lines: start,end,toM
+T  Transfer (merge) another file in
+E  End: save the file and exit
+Q  Quit without saving
+F1  Copy one character of the old line
+F3  Copy the rest of the old line
+Esc  Cancel what you typed on this line
+Up / Down  Recall earlier commands
+
+## Its own help
+Type ? and Enter at the * prompt to list Edlin's commands. Ctrl+Shift+F1
+shows this RetroWrite help.

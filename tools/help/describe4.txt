@@ -1,0 +1,30 @@
+TITLE: DeScribe Word Publisher 4 (1993)
+F1: yes
+
+DeScribe Word Publisher was a WYSIWYG word processor written for OS/2 Presentation Manager by DeScribe, Inc. It combined word processing with page layout - real fonts, styles, frames and pages shown as they would print - and was one of the best-regarded native OS/2 word processors of its time.
+
+## In RetroWrite
+This look edits the shared RetroWrite document (any file the suite opens: DOCX, RTF, WPD, TXT ...) set on real pages in proportional type, with margins, headers and footers, by the same typesetter as the Ventura look. The style bar holds the paragraph style (Normal, Title, Heading 1-4, Quote), face, size, Bold / Italic / Underline and the four alignments, and the ruler shows the indents. Text > Font sets the face (Times New Roman, Arial, Courier New) and size; headings and the title scale from it. View zooms from 75% to 200%, Page > Header / Footer sets them ([P#] is the page number), and File > Print sets each page at 200 dpi for any Windows printer. Exit asks to save a changed document. This is the built-in DeScribe 4; DeScribe 5 is one of the Amber Pro looks.
+
+## Keys
+F10  go to the menu bar (or Alt+letter for a menu)
+Ctrl+N  new document
+Ctrl+O  open a document
+Ctrl+S  save
+Ctrl+P  print
+F3  exit
+Ctrl+B / I / U  bold / italic / underline
+Ctrl+Space  normal text
+Ctrl+L / E / R / J  left / centre / right / justify
+Ctrl+Enter  page break
+Ctrl+Z / Ctrl+Y  undo / redo
+Ctrl+F  find
+F7  find next
+Ctrl+H  replace
+Shift+Del / Ctrl+Ins / Shift+Ins  cut / copy / paste
+Ctrl+A  select all
+Ctrl+F6  next open document
+F1  DeScribe's keys help
+
+## Its own help
+F1 (or Help > Keys) shows a box of DeScribe's keys; Help > About DeScribe describes the look. Ctrl+Shift+F1 shows this RetroWrite help.

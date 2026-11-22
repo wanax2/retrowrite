@@ -1,0 +1,44 @@
+TITLE: WordStar 3.3 (1983)
+F1: yes
+
+WordStar, from MicroPro International, was the first hugely successful
+word processor for microcomputers, starting on CP/M in 1978 and moving to
+the IBM PC. Version 3.3 was the classic DOS release. It was driven by
+Ctrl-key commands (^K, ^Q, ^O, ^P) with help menus at the top of the
+screen, and its cursor diamond (^E ^S ^D ^X) lives on in many editors.
+
+## In RetroWrite
+The look starts at WordStar's No-File menu. Press D to open a document
+or N for a non-document (plain text or code, no word wrap); Up/Down at
+"NAME OF FILE TO EDIT?" walks your recent files. The text you edit is
+the shared RetroWrite document, so other looks see it too. Files saved
+from this look with a .DOC name are plain text, like the real WordStar.
+Print controls such as ^PB (bold) show as ^B in the text, the flag
+column at the right marks paragraph ends and dot commands, and dot
+commands like .pa .pl .he .fo are used when printing or making a PDF.
+On the No-File menu, C changes colours and T switches to another look.
+
+## Keys
+D / N  (No-File menu) open a document / a non-document
+X  (No-File menu) exit WordStar
+^KS  Save and keep editing
+^KD  Save and go back to the No-File menu
+^KX  Save and exit
+^KQ  Abandon the file without saving
+^E ^S ^D ^X  Cursor up, left, right, down
+^A / ^F  Word left / right
+^R / ^C  Screen up / down
+^G / ^T / ^Y  Delete character / word / line
+^KB ^KK  Mark block begin / end
+^KC / ^KV / ^KY  Copy / move / delete the block
+^QF / ^QA  Find / find and replace
+^L  Find or replace again
+^B  Reform the paragraph
+^PB / ^PS  Bold / underscore on and off
+^U  Undo (or stop a command)
+F1  Help (same as ^J)
+
+## Its own help
+Press ^J (or F1) for WordStar's help menu; ^JH sets the help level 0-3,
+which decides how much menu shows at the top of the screen. Ctrl+Shift+F1
+shows this RetroWrite help.

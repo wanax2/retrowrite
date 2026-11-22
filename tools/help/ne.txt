@@ -1,0 +1,35 @@
+TITLE: Norton Editor (1990)
+F1: yes
+
+The Norton Editor, written by Stephen Ross and sold by Peter Norton
+Computing, was a small, fast editor for programmers and batch-file
+writers. Version 2 added pull-down menus; it was known for its F3 file
+commands, its line blocks and the condensed display, which shows only
+the lines that start in the first column - the outline of a program.
+
+## In RetroWrite
+This look edits the open RetroWrite document on a blue screen with one
+reversed status line at the top: the file name, the line and column,
+and Insert or Overwrite. Press F3 and then a letter for the file
+commands. F4 on the first line and again on the last marks a block of
+whole lines; Alt+C copies it to the cursor line, Alt+M moves it there,
+Alt+D deletes it and F3 W writes it to a file. F8 switches to the
+condensed display: move with the arrows and press Enter (or F8) to go
+back to the full text at that line. F10, or Alt and a menu's letter,
+opens the menus (File, Edit, Search, View, Options, Help).
+
+## Keys
+F3 E  save and exit           F3 Q  quit (asks to save)
+F3 S  save                    F3 L  load a file    F3 N  new file
+F3 R  read a file in          F3 W  write the block to a file
+F3 P  print                   F3 A  save as
+F4  mark lines (first, then last; a third F4 unmarks)
+Alt+C / Alt+M / Alt+D  copy / move / delete the block
+F5  find           Shift+F5  find next      F6  find and replace
+F7  next file      F8  condensed display    F9  change a word's case
+Ctrl+Y  delete line    Ctrl+U  undo    Ctrl+G  go to line
+F10  the menus     Ins  insert / overwrite
+
+## Its own help
+F1 lists the keys; pressing a key there runs it. Ctrl+Shift+F1 shows this
+RetroWrite help.

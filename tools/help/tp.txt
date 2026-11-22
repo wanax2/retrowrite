@@ -1,0 +1,44 @@
+TITLE: Turbo Pascal 5.5 (1989)
+F1: yes
+
+Turbo Pascal was Borland's fast, inexpensive Pascal compiler with its own
+full-screen editor, and it made Borland famous. Version 5.5 had the
+integrated debugger (trace, step, breakpoints and watches) and the
+pull-down main menu across the top, and it was a favourite for teaching
+programming and for writing DOS utilities.
+
+## In RetroWrite
+This look is a working Pascal IDE: programs you type really compile and
+run. The Edit window shows the current RetroWrite document with its
+status line, and the Watch window sits below it. Ctrl+F9 runs the
+program on the user screen; a compile or runtime error puts the cursor
+where it happened with the error message in the status line. The
+language is Turbo Pascal's core (procedures, records, arrays, sets,
+strings and the Crt unit), but not files, pointers, objects or your own
+units. F3 loads from %APPDATA%\RetroWrite\TurboPascal, where sample
+programs (HELLO, PRIMES, HANOI, GUESS, SORT and COLORS.PAS) are waiting.
+
+## Keys
+F10  Main menu (or Alt+F, E, R, C, O, D, B for a menu)
+F1  Help
+F2  Save
+F3  Load a file
+Alt+F3  Pick a recent file
+Alt+X  Quit
+F9  Make (compile)
+Ctrl+F9  Run the program
+Alt+F5  Show the user screen
+F7  Trace into
+F8  Step over
+F4  Go to the cursor
+Ctrl+F8  Toggle a breakpoint
+Ctrl+F7  Add a watch
+Ctrl+F4  Evaluate an expression
+Ctrl+F3  Call stack
+Ctrl+F2  Program reset
+F5  Zoom the window
+F6  Switch between the Edit and Watch windows
+Ctrl+K B / K / C / V / Y  Block begin / end / copy / move / delete
+
+## Its own help
+F1 shows Turbo Pascal's help screen; any key closes it.

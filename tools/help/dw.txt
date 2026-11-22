@@ -1,0 +1,45 @@
+TITLE: IBM DisplayWrite 4 (1986)
+F1: yes
+
+DisplayWrite 4 was IBM's own word processor for the PC, descended from
+the DisplayWriter dedicated word-processing systems. It was built around
+numbered menus, "===>" selection fields and function keys labelled at the
+bottom of the screen, and it was a staple in large companies and
+government offices that standardised on IBM.
+
+## In RetroWrite
+With no document open, the look starts at the numbered main menu:
+Create Document, Revise
+Document, View Document, Print, Merge, Spell, Utilities, Open Documents
+and DOS Command. Type the number and press Enter. At a document name, F4
+shows a list of files and Up/Down brings back recent ones. The document
+you type in is the shared RetroWrite document, so other looks see it
+too; .DOC and .TXT are plain text, while .RTF and .DOCX keep bold,
+underline and italic. On the typing screen, F3 End offers Save and end,
+Save and continue, Save under a new name, Quit, Print and Print to PDF.
+Utilities, option 1 changes the colours.
+
+## Keys
+F1  Help
+F3  End: save, save as, quit, print, PDF
+Esc  (main menu) quit DisplayWrite; (other menus) go back
+F4  Get (insert) another document; at a name field, list files
+F2  Spell
+Shift-F2  Thesaurus
+Ctrl-F2  Count words, lines and pages
+F5  Format menu
+F6 / Shift-F6  Search / search again
+Ctrl-F6  Replace
+F7  Go to
+F8  Copy ("Copy what?" then "To where?")
+F9  Move
+F10  Delete
+Ctrl-B / Ctrl-U / Ctrl-I  Bold / underline / italic
+Ctrl-N  Normal (fonts off)
+Ctrl-C / Ctrl-R / Ctrl-J / Ctrl-L  Centre / right / justify / left
+Ctrl-T  Indent
+Ctrl-Z / Ctrl-Y  Undo / redo
+
+## Its own help
+Press F1 on any menu or on the typing screen for DisplayWrite's help
+pages. Ctrl+Shift+F1 shows this RetroWrite help.

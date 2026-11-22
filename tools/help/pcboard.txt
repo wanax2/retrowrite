@@ -1,0 +1,33 @@
+TITLE: PCBoard 14.5 (1991)
+F1: yes
+
+PCBoard from Clark Development Company was the bulletin board software
+of the big commercial and multi-node boards of the early 1990s. Callers
+logged on by first and last name, joined conferences, read and entered
+messages, and downloaded files at the "Main Board Command?" prompt,
+where commands could be stacked: R 5 + reads from message 5 on.
+
+## In RetroWrite
+This look runs the same working board engine as the WWIV look, in its
+own folder (%APPDATA%\RetroWrite\PCBoard), as PCBoard ran a call. The
+sysop's Call Waiting screen shows the day's statistics; Space logs on at
+the keyboard, F logs on as the sysop, C sets up answering calls by
+Telnet or a modem. Conferences are the message bases (conference 0 is
+the Main Board); a message to ALL is public, one to a caller is
+receiver-only. Two status lines at the bottom of the sysop's screen
+show who is on.
+
+## Keys
+At the Command prompt (H lists them all, H R explains one):
+R read messages (R 5, R +, R -, R Y)      E enter a message
+Y your personal mail      Q quick scan      K kill      Z zippy search
+J join a conference      A abandon it      B bulletins
+F file directories      D download      U upload      L locate
+N new files      T protocol      O page the sysop      C comment
+V view settings      W write user info      X expert      M graphics
+USER list users      WHO who is on      OPEN doors      G goodbye
+Sysop's keys during a call: F10 chat, F5 hang up, F7 / F8 time
+
+## Its own help
+H at the Command prompt lists the commands; Ctrl+Shift+F1 shows this
+RetroWrite help.

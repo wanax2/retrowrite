@@ -1,0 +1,43 @@
+TITLE: QModemPro for DOS (1992)
+F1: yes
+
+QModemPro was Mustang Software's commercial successor to the shareware
+QModem. It kept QModem's dialing directory, protocols and scripting and
+added a windowed interface with pull-down menus, a built-in editor and
+more polish, for calling BBSes and online services.
+
+## In RetroWrite
+This look is a working terminal inside a QModemPro frame, with a menu
+bar and a function-key status bar (Alt-Z Help, Alt-D Dial, PgUp Send,
+PgDn Receive, Alt-H Hang up, Alt-V Editor). It connects by Telnet, raw
+TCP, a modem on a COM port or a direct serial line, with ANSI-BBS,
+VT100/102, Avatar and TTY emulation, file transfers (Xmodem, Ymodem,
+Zmodem, Kermit, ASCII), capture, scrollback, scripts and host mode. The
+dialing directory, settings and scripts live in %APPDATA%\RetroWrite\Comm
+and are shared with the other communications looks. Alt+V opens the
+QModemPro editor, which edits RetroWrite documents and has pull-down
+menus (F10 or Esc); Alt+D there returns to the terminal. The call stays
+up when you switch looks.
+
+## Keys
+Alt+Z  list the terminal commands
+Alt+D  dialing directory (Enter dials, Space tags, E edits, Ins adds)
+Alt+M  manual dial an address or number
+Alt+H  hang up
+PgUp / PgDn  send (upload) / receive (download) files
+Alt+L  capture file on/off
+Alt+B or Shift+PgUp  scrollback
+Alt+T  switch terminal emulation
+Alt+G  run a script
+Alt+S  setup
+Alt+V  editor; Alt+D in the editor returns to the terminal
+F10 or Esc  in the editor: the pull-down menu bar
+F1  in the editor: command list
+F2 / F3  in the editor: save / open
+Alt+T  in the editor: save as
+Alt+X  exit (Alt+F4 also exits from the editor)
+
+## Its own help
+Alt+Z lists the terminal commands; in the editor F1 (or Help, Commands
+in the menu) shows the editor's commands. Ctrl+Shift+F1 shows this RetroWrite
+help.

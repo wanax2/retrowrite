@@ -1,0 +1,46 @@
+TITLE: Turbo C++ IDE (1990)
+F1: yes
+
+Turbo C++ was Borland's integrated development environment for DOS: an
+editor, compiler, linker and debugger in one program, with a menu bar,
+overlapping windows and dialog boxes. It brought the "Turbo" idea of
+edit, compile and run without leaving the editor to C and C++, and its
+look shaped a whole generation of DOS programs.
+
+## In RetroWrite
+This look edits the shared RetroWrite documents, each in its own
+double-line Edit window; several files can be open side by side. For
+code files (.c .h .cpp .asm .bat ...) the Compile and Run menus really
+compile and run the file and list errors in the Message window. For
+ordinary documents the same keys are put to word-processing use: Alt+F9
+Compile is a spell check, F9 Make exports a PDF next to the file,
+Shift+F9 is a grammar check and Ctrl+F9 Run prints. The File menu also
+has Recent files, Revert, Text encoding, Export PDF and Mail merge, and
+the Options menu holds the environment settings and Windows integration.
+
+## Keys
+F10  Menu bar (or Alt + the highlighted letter of a menu)
+F1  Help contents
+F2  Save
+F3  Open a file
+Alt+X  Quit
+Alt+F3  Close the window
+F5  Zoom the window
+F6 / Shift+F6  Next / previous window
+Alt+0  List all windows
+Alt+F9  Compile (documents: spell check)
+F9  Make (documents: export PDF)
+Ctrl+F9  Run the program (documents: print)
+Alt+F7 / Alt+F8  Previous / next message
+Shift+F7  Thesaurus
+Ctrl+K B / Ctrl+K K  Mark block begin / end
+Ctrl+K C / V / Y  Copy / move / delete the block
+Ctrl+Q F / Ctrl+Q A  Find / replace
+Ctrl+L  Search again
+Ctrl+Y  Delete line
+Alt+Backspace  Undo
+F11  Full screen
+
+## Its own help
+F1 opens the Turbo C help with its contents; the Help menu also has a
+Keyboard page listing the editor keys.

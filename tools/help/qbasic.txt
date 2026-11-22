@@ -1,0 +1,34 @@
+TITLE: QBasic 1.1 (1991)
+F1: yes
+
+QBasic came with MS-DOS 5 and later, and with Windows 95: a full-screen
+editor and interpreter for Microsoft's structured BASIC, with SUBs and
+FUNCTIONs, block IF and SELECT CASE, user TYPEs, and graphics and sound.
+A generation learned to program with it, and with the games that came
+with it.
+
+## In RetroWrite
+The editor is the MS-DOS Editor's, on the open RetroWrite document;
+keywords turn upper case as you leave a line. Shift+F5 runs the program
+on the output screen: text with COLOR and LOCATE, or the graphics modes
+(SCREEN 1, 2, 7, 8, 9, 12 and 13) with PSET, LINE, CIRCLE, PAINT, DRAW,
+GET / PUT and PALETTE; PLAY, SOUND and BEEP play through the PC's
+speaker sound. INPUT, INKEY$ (with the arrow keys), DATA, files (OPEN
+FOR INPUT / OUTPUT / APPEND), ON ERROR, PRINT USING and the string and
+maths functions work as in QBasic. A syntax or run-time error stops with
+QBasic's message and the line in reverse. Sample programs (HELLO, GUESS,
+BOUNCE, SNAKE, MUSIC) are in %APPDATA%\RetroWrite\QBasic.
+Not here: binary and random-access files, event trapping (ON KEY,
+ON TIMER), and stepping through a program with F8.
+
+## Keys
+Shift+F5  run from the start      F5  continue after Ctrl+Break or STOP
+Ctrl+Break (or Ctrl+C)  stop the running program
+F4  the output screen      F2  the SUBs and FUNCTIONs
+F6  the Immediate window: type a line (PRINT 2 ^ 10) and Enter
+F3  find again      Alt or F10  the menus
+Shift+Del / Ctrl+Ins / Shift+Ins  cut / copy / paste
+
+## Its own help
+F1 lists QBasic's keys; Shift+F1, or Ctrl+Shift+F1, shows this
+RetroWrite help.

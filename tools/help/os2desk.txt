@@ -1,0 +1,33 @@
+TITLE: OS/2 2.1 Desktop - the Workplace Shell (1993)
+F1: yes
+
+OS/2 2.0 (1992) and 2.1 (1993) replaced the old program manager with the
+Workplace Shell, an object-oriented desktop: disks, folders, programs
+and settings were all icons you opened, dragged and arranged. Command
+prompts ran OS/2 and DOS programs in windows beside the graphical ones.
+
+## In RetroWrite
+This look is the OS/2 2.1 desktop. OS/2 System holds the Command Prompts
+(OS/2 and DOS windows), the Productivity applets, System Setup (clock and
+desktop colour) and Drives, which shows your real disks. Information
+holds Start Here, a Command Reference and the Master Help Index.
+The command prompts work on your real files: DIR, CD, COPY, DEL and the
+other built-in commands behave as in OS/2's CMD.EXE, and anything else
+is run by Windows' command processor with its output shown in the
+window. E file and EPM file edit a file in the System Editor or the
+Enhanced Editor (EDIT in a DOS window opens the MS-DOS Editor), and
+START with a look's name (START WP51) switches to that look.
+
+## Keys
+F1  help for the window in front
+Ctrl+W  the Window List      Ctrl+Tab  the next window
+Alt+Space  the system menu      F3 or Alt+F4  close the window
+Enter  run a command (command prompt)
+Up / Down  earlier commands      F3  the rest of the last command
+PgUp / PgDn  earlier output      Ctrl+C  stop a running program
+HELP  the commands      EXIT  close the command prompt
+Right-click the desktop  its menu
+
+## Its own help
+F1 opens OS/2-style help for the window in front; Information > Master
+Help Index lists every topic.

@@ -1,0 +1,44 @@
+TITLE: QModem 4.5 (1991)
+F1: yes
+
+QModem was a shareware communications program written by John Friel III
+(The Forbin Project, later Mustang Software). It was fast, full of
+features and very popular with BBS callers, with a dialing directory,
+many file transfer protocols and a script language. Version 4.5 was one
+of the last shareware releases before QModemPro.
+
+## In RetroWrite
+This look is a working terminal with QModem's status line. It connects
+by Telnet, raw TCP, a modem on a COM port or a direct serial line, with
+ANSI-BBS, VT100/102, Avatar and TTY emulation, file transfers (Xmodem,
+Ymodem, Zmodem with auto-download, Kermit, ASCII), capture, scrollback,
+scripts and host mode. The dialing directory, settings, call log and
+scripts live in %APPDATA%\RetroWrite\Comm (QMODEM.FON, QMODEM.CFG,
+QMODEM.LOG, *.SCR) and are shared with the other communications looks.
+Alt+V opens the QModem editor, which edits RetroWrite documents (Alt+S
+saves, Alt+T saves as), and Alt+D there returns to the terminal. The call
+stays up when you switch looks.
+
+## Keys
+Alt+Z  list the commands
+Alt+D  dialing directory (Enter dials, Space tags, E edits, Ins adds)
+Alt+M  manual dial an address or number
+Alt+R  redial the last or tagged entries
+Alt+H  hang up
+PgUp / PgDn  upload / download files
+Alt+L  capture file on/off
+Alt+B or Shift+PgUp  scrollback
+Alt+T  switch terminal emulation
+Alt+E  local echo on/off
+Alt+G  run a script (.SCR or .SLT)
+Alt+Q  host mode (wait for a Telnet caller)
+Alt+S  setup (in the editor: save)
+Alt+V  editor; Alt+D in the editor returns to the terminal
+F1  in the editor: command summary
+Alt+F / Alt+L  in the editor: find / find again
+Alt+7  in the editor: switch the status line format
+Alt+X  exit
+
+## Its own help
+Alt+Z lists the terminal commands; in the editor Alt+Z or F1 shows the
+editor's Command Summary. Ctrl+Shift+F1 shows this RetroWrite help.

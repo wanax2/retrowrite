@@ -1,0 +1,40 @@
+TITLE: MS-DOS Editor (1991)
+F1: yes
+
+The MS-DOS Editor, EDIT.COM, came with MS-DOS 5.0 and replaced the old
+line editor Edlin. It was a simple full-screen text editor with pull-down
+menus, mouse support and scroll bars, built on the QBasic editor, and
+it was what most people used to change CONFIG.SYS and AUTOEXEC.BAT.
+
+## In RetroWrite
+This look edits the shared RetroWrite document in EDIT's blue window,
+with the file name in the top border, scroll bars, the grey menu bar
+and the status bar showing the line:column counter. F10 or Esc opens
+the menus (File Edit Search Options Help), and Alt plus a menu's letter
+opens that menu directly. Use File > Open, Save and Save As for files,
+and File > Exit to leave. There is no word wrap, as in the original,
+though Options has a Word Wrap switch.
+
+## Keys
+F10 or Esc  Open the menu bar
+Alt+F / E / S / O / H  Open that menu
+F1  Help (the keys)
+F2  Save
+Ctrl+S  Save
+F3  Repeat last find
+Ctrl+O  Open
+Ctrl+N  New file
+Ctrl+F  Find
+Ctrl+G  Go to line
+F6  Next file
+Shift+Del  Cut
+Ctrl+Ins  Copy
+Shift+Ins  Paste
+Ctrl+Y  Delete line
+Ctrl+Z  Undo
+Ctrl+P  Print
+Ins  Insert / overtype
+
+## Its own help
+F1 (or clicking "<F1=Help>" on the status bar) shows the Keyboard help
+screen; Esc closes it.

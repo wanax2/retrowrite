@@ -1,0 +1,191 @@
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: CMakeLists.txt
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: README
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: android
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: bsdfb
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: cocoa
+diff -ru qtbase-everywhere-src-6.4.2/src/plugins/platforms/direct2d/CMakeLists.txt qtbase-everywhere-src-6.4.2/src/plugins/platforms/direct2d/CMakeLists.txt
+--- qtbase-everywhere-src-6.4.2/src/plugins/platforms/direct2d/CMakeLists.txt	2022-11-16 02:54:24.000000000 -0500
++++ qtbase-everywhere-src-6.4.2/src/plugins/platforms/direct2d/CMakeLists.txt	2026-10-15 12:45:53.193433889 -0400
+@@ -138,7 +138,7 @@
+         ../windows/qwindowsdrag.cpp ../windows/qwindowsdrag.h
+ )
+ 
+-qt_internal_extend_target(QWindowsDirect2DIntegrationPlugin CONDITION QT_FEATURE_tabletevent
++qt_internal_extend_target(QWindowsDirect2DIntegrationPlugin CONDITION FALSE
+     SOURCES
+         ../windows/qwindowstabletsupport.cpp ../windows/qwindowstabletsupport.h
+     INCLUDE_DIRECTORIES
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: directfb
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: eglfs
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: haiku
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: integrity
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: ios
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: linuxfb
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: minimal
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: minimalegl
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: offscreen
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: qnx
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: vkkhrdisplay
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: vnc
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: wasm
+diff -ru qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/CMakeLists.txt qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/CMakeLists.txt
+--- qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/CMakeLists.txt	2022-11-16 02:54:24.000000000 -0500
++++ qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/CMakeLists.txt	2026-10-15 12:33:32.840244299 -0400
+@@ -128,7 +128,7 @@
+         qwindowsdrag.cpp qwindowsdrag.h
+ )
+ 
+-qt_internal_extend_target(QWindowsIntegrationPlugin CONDITION QT_FEATURE_tabletevent
++qt_internal_extend_target(QWindowsIntegrationPlugin CONDITION FALSE
+     SOURCES
+         qwindowstabletsupport.cpp qwindowstabletsupport.h
+     INCLUDE_DIRECTORIES
+diff -ru qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowscontext.cpp qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowscontext.cpp
+--- qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowscontext.cpp	2022-11-16 02:54:24.000000000 -0500
++++ qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowscontext.cpp	2026-10-15 12:33:32.825928464 -0400
+@@ -13,7 +13,7 @@
+ #include "qwindowsmenu.h"
+ #include "qwindowsmime.h"
+ #include "qwindowsinputcontext.h"
+-#if QT_CONFIG(tabletevent)
++#if 0 /* tablets off: no wintab.h */
+ #  include "qwindowstabletsupport.h"
+ #endif
+ #include "qwindowstheme.h"
+@@ -163,7 +163,7 @@
+     QWindowsMimeConverter m_mimeConverter;
+     QWindowsScreenManager m_screenManager;
+     QSharedPointer<QWindowCreationContext> m_creationContext;
+-#if QT_CONFIG(tabletevent)
++#if 0 /* tablets off: no wintab.h */
+     QScopedPointer<QWindowsTabletSupport> m_tabletSupport;
+ #endif
+     const HRESULT m_oleInitializeResult;
+@@ -211,7 +211,7 @@
+ 
+ QWindowsContext::~QWindowsContext()
+ {
+-#if QT_CONFIG(tabletevent)
++#if 0 /* tablets off: no wintab.h */
+     d->m_tabletSupport.reset(); // Destroy internal window before unregistering classes.
+ #endif
+ 
+@@ -276,7 +276,7 @@
+ 
+ bool QWindowsContext::initTablet()
+ {
+-#if QT_CONFIG(tabletevent)
++#if 0 /* tablets off: no wintab.h */
+     d->m_tabletSupport.reset(QWindowsTabletSupport::create());
+     return true;
+ #else
+@@ -286,7 +286,7 @@
+ 
+ bool QWindowsContext::disposeTablet()
+ {
+-#if QT_CONFIG(tabletevent)
++#if 0 /* tablets off: no wintab.h */
+     d->m_tabletSupport.reset();
+     return true;
+ #else
+@@ -354,7 +354,7 @@
+ 
+ void QWindowsContext::setTabletAbsoluteRange(int a)
+ {
+-#if QT_CONFIG(tabletevent)
++#if 0 /* tablets off: no wintab.h */
+     QWindowsTabletSupport::setAbsoluteRange(a);
+ #else
+     Q_UNUSED(a);
+@@ -813,7 +813,7 @@
+ 
+ QWindowsTabletSupport *QWindowsContext::tabletSupport() const
+ {
+-#if QT_CONFIG(tabletevent)
++#if 0 /* tablets off: no wintab.h */
+     return d->m_tabletSupport.data();
+ #else
+     return 0;
+@@ -1298,10 +1298,10 @@
+             *result = LRESULT(MA_NOACTIVATE);
+             return true;
+         }
+-#if QT_CONFIG(tabletevent)
++#if 0 /* tablets off: no wintab.h */
+         if (!d->m_tabletSupport.isNull())
+             d->m_tabletSupport->notifyActivate();
+-#endif // QT_CONFIG(tabletevent)
++#endif // 0 /* tablets off: no wintab.h */
+         if (platformWindow->testFlag(QWindowsWindow::BlockedByModal))
+             if (const QWindow *modalWindow = QGuiApplication::modalWindow()) {
+                 QWindowsWindow *platformWindow = QWindowsWindow::windowsWindowOf(modalWindow);
+diff -ru qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowspointerhandler.cpp qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowspointerhandler.cpp
+--- qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowspointerhandler.cpp	2022-11-16 02:54:24.000000000 -0500
++++ qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowspointerhandler.cpp	2026-10-15 12:33:32.831385811 -0400
+@@ -7,7 +7,7 @@
+ 
+ #include "qwindowspointerhandler.h"
+ #include "qwindowsmousehandler.h"
+-#if QT_CONFIG(tabletevent)
++#if 0 /* tablets off: no wintab.h */
+ #  include "qwindowstabletsupport.h"
+ #endif
+ #include "qwindowskeymapper.h"
+@@ -544,7 +544,7 @@
+     return false; // Allow mouse messages to be generated.
+ }
+ 
+-#if QT_CONFIG(tabletevent)
++#if 0 /* tablets off: no wintab.h */
+ QWindowsPointerHandler::QPointingDevicePtr QWindowsPointerHandler::findTabletDevice(QPointingDevice::PointerType pointerType) const
+ {
+     for (const auto &d : m_tabletDevices) {
+@@ -558,7 +558,7 @@
+ bool QWindowsPointerHandler::translatePenEvent(QWindow *window, HWND hwnd, QtWindows::WindowsEventType et,
+                                                MSG msg, PVOID vPenInfo)
+ {
+-#if QT_CONFIG(tabletevent)
++#if 0 /* tablets off: no wintab.h */
+     if (et & QtWindows::NonClientEventFlag)
+         return false; // Let DefWindowProc() handle Non Client messages.
+ 
+@@ -797,7 +797,7 @@
+                 device = m_touchDevice.data();
+             break;
+         case QT_PT_PEN:
+-#if QT_CONFIG(tabletevent)
++#if 0 /* tablets off: no wintab.h */
+             qCDebug(lcQpaTablet) << "ignoring synth-mouse event for tablet event from" << device;
+             return false;
+ #endif
+diff -ru qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowspointerhandler.h qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowspointerhandler.h
+--- qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowspointerhandler.h	2022-11-16 02:54:24.000000000 -0500
++++ qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowspointerhandler.h	2026-10-15 12:33:32.835754039 -0400
+@@ -44,12 +44,12 @@
+     bool translateMouseWheelEvent(QWindow *window, QWindow *currentWindowUnderPointer, MSG msg, QPoint globalPos, Qt::KeyboardModifiers keyModifiers);
+     void handleCaptureRelease(QWindow *window, QWindow *currentWindowUnderPointer, HWND hwnd, QEvent::Type eventType, Qt::MouseButtons mouseButtons);
+     void handleEnterLeave(QWindow *window, QWindow *currentWindowUnderPointer, QPoint globalPos);
+-#if QT_CONFIG(tabletevent)
++#if 0 /* tablets off: no wintab.h */
+     QPointingDevicePtr findTabletDevice(QPointingDevice::PointerType pointerType) const;
+ #endif
+ 
+     QPointingDevicePtr m_touchDevice;
+-#if QT_CONFIG(tabletevent)
++#if 0 /* tablets off: no wintab.h */
+     QList<QPointingDevicePtr> m_tabletDevices;
+     QPointingDevicePtr m_activeTabletDevice;
+ #endif
+diff -ru qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowswindow.cpp qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowswindow.cpp
+--- qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowswindow.cpp	2022-11-16 02:54:24.000000000 -0500
++++ qtbase-everywhere-src-6.4.2/src/plugins/platforms/windows/qwindowswindow.cpp	2026-10-15 12:40:45.306047772 -0400
+@@ -2293,7 +2293,7 @@
+ 
+ static inline bool isSoftwareGl()
+ {
+-#if QT_CONFIG(dynamicgl)
++#if QT_CONFIG(dynamicgl) && QT_CONFIG(opengl)
+     return QOpenGLStaticContext::opengl32.moduleIsNotOpengl32()
+         && QOpenGLContext::openGLModuleType() == QOpenGLContext::LibGL;
+ #else
+Only in qtbase-everywhere-src-6.4.2/src/plugins/platforms: xcb

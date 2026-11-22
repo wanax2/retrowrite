@@ -1,0 +1,46 @@
+TITLE: WordPerfect 4.2 (1986)
+F1: yes
+
+WordPerfect 4.2 was the DOS word processor from WordPerfect Corporation
+(originally Satellite Software International) that took over offices and
+law firms in the mid-1980s. It showed a nearly blank blue screen with a
+single status line, and did everything through the function keys, Ctrl,
+Shift and Alt, usually with a paper template laid over the keyboard.
+
+## In RetroWrite
+This look edits the shared RetroWrite document, so text you type here is
+the same text every other look shows. The status line reads "Doc 1 Pg 1
+Ln 1 Pos 10" and prompts appear at the bottom, just as in WP. F10 saves
+by the extension you type: .docx is the default, and .rtf, .txt and .pdf
+also work. Shift-F10 retrieves a file (Up/Down at the prompt walks your
+recent files) and F5 opens List Files for retrieve, delete, rename, copy
+and more. Ctrl-F5 (Text In/Out) handles DOS text, RTF, DOCX, PDF, the
+text encoding and line endings. Ctrl-F3 is the screen menu: 1 Setup holds
+the Windows integration options, and the colour schemes, 80x25 mode and
+font are there too. Shift-F3 switches between Doc 1 and Doc 2.
+
+## Keys
+F1  Cancel / undelete
+F3  Help (then press any key to see what it does)
+F7  Exit (asks to save first)
+F10  Save
+Shift-F10  Retrieve a document
+F5  List Files
+F2 / Shift-F2  Search forward / backward
+Alt-F2  Replace
+Ctrl-F2  Spell
+Alt-F1  Thesaurus
+F6 / F8  Bold / underline
+Shift-F6 / Alt-F6  Center / flush right
+Alt-F4 or F12  Block on / off
+Ctrl-F4  Move (cut, copy, retrieve text)
+Alt-F3 or F11  Reveal Codes
+Shift-F7  Print menu (6 = preview as PDF)
+Shift-F8 / Alt-F8  Line format / page format
+Ctrl-F3  Screen menu (setup, colours, 80x25 mode)
+Esc  Repeat the next key n times
+
+## Its own help
+Press F3 for WordPerfect's help: then press any function key to read what
+it does, or F3 again for the keyboard template. Ctrl+Shift+F1 shows this
+RetroWrite help.

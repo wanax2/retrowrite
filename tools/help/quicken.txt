@@ -1,0 +1,42 @@
+TITLE: Quicken 4 for DOS (1990)
+F1: yes
+
+Quicken, from Intuit, put the household checkbook on the PC screen: a
+register that looked like the paper one, checks printed from the
+computer, reconciling against the bank statement and simple reports
+for budgets and taxes. Its ease of use made it the best-selling
+personal finance program of its time.
+
+## In RetroWrite
+This look keeps its own data, not the word processor's documents. Your
+accounts and transactions are saved as they are recorded, in QIF (the
+Quicken Interchange Format) in %APPDATA%\RetroWrite\Quicken\QDATA.QIF,
+which starts with a sample household; a .QIF file opened with /quicken
+becomes the file. From the Main Menu choose Use Register, Write/Print
+Checks, Create Reports, Select Account or Set Preferences. In the
+register, Alt+P, E, S, R and A pull down the menus, where you also find
+Reconcile, backups and QIF export and import. Reports go to the screen,
+the printer, a disk file or a RetroWrite document.
+
+## Keys
+Ctrl+R  Use Register (from the Main Menu)
+Ctrl+W  Write/Print Checks
+Ctrl+A  Select Account
+F1  Help
+Alt+P/E/S/R/A  Register menus (Print/Acct, Edit, Shortcuts ...)
+Enter or Tab  Next field (records at the end)
+Ctrl+Enter or F10  Record the transaction now
++ / -  Change the date or the check number
+Ctrl+S  Split among categories
+Ctrl+C  Category and Transfer List
+Ctrl+M / Ctrl+T  Memorize / recall a transaction
+Ctrl+D  Delete the transaction
+Ctrl+V  Void the transaction
+Ctrl+F  Find (Ctrl+N next, Ctrl+B back)
+Ctrl+G  Go to a date
+Ctrl+O  Calculator
+Ctrl+P  Print the register (on Write Checks: print checks)
+Esc  Back to the Main Menu; Esc there exits
+
+## Its own help
+F1 shows Quicken's help screen from anywhere; any key returns.

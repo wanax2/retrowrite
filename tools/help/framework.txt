@@ -1,0 +1,48 @@
+TITLE: Framework II (1985)
+F1: yes
+
+Framework was Ashton-Tate's integrated program, designed by Robert Carr
+and released in 1984; Framework II followed in 1985. Everything lived in
+FRAMES on a desktop - word processing, spreadsheet, database, graph and
+outline frames - which you could nest inside outlines and move between
+freely. It was admired for its outline-based way of organising work and
+had a strong following among writers and managers.
+
+## In RetroWrite
+This look keeps its own desktop of frames, separate from your RetroWrite
+document. On the desktop the arrow keys choose a frame; Enter goes IN to
+work on its contents and Esc comes back OUT. Word frames hold wrapped
+text, spreadsheet frames use the 1-2-3 engine (formulas, @functions,
+formats), database frames have field names across and one record per
+row, graph frames draw a range of a spreadsheet frame, and outline
+frames hold other frames as numbered entries. The whole desktop is saved
+as one .FWX file (RetroWrite's own format; real Framework files are not
+read); the first start makes a sample desktop in
+%APPDATA%\RetroWrite\Framework. Disk Get desktop opens another one, and
+spreadsheet frames can import and export .WK1 and .CSV. Print sends a
+frame or the desktop to the printer, a RetroWrite document or a text
+file.
+
+## Keys
+F10  open the menu bar (Disk Create Edit Locate Frames ...)
+Ctrl+first letter  open that menu (Ctrl+D Disk, Ctrl+O DOS)
+Ctrl+S  save the desktop
+Disk Get desktop  open another .FWX desktop
+Disk Exit Framework  leave (closes RetroWrite)
+Arrows / Tab  choose a frame on the desktop
+Enter or keypad +  go IN to the frame
+Esc or keypad -  come back OUT of the frame
+F6  zoom the frame to the whole screen
+F7  move the frame (arrows) and size it (Shift+arrows)
+F2  edit the frame's label
+F3  copy a frame; inside, copy the highlight
+F4  inside a frame, move the highlight
+F5 or Shift+arrows  extend the highlight
+F8  recalculate
+F9  graph the highlighted range
+Del  delete the frame (on the desktop)
+F1  Framework's help screen
+
+## Its own help
+F1 shows Framework's own help screen with the keys for the desktop and
+each kind of frame; any key returns. Ctrl+Shift+F1 shows this RetroWrite help.

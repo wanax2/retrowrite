@@ -1,0 +1,32 @@
+TITLE: Mesa 2 (1994)
+F1: yes
+
+Mesa 2, from Athena Design, was the spreadsheet written for OS/2 by
+former Lotus developers: fast, multithreaded, with Excel-style formulas,
+a tool bar and workbooks that read 1-2-3 and Excel files. It was the
+spreadsheet many OS/2 users chose over 1-2-3/G.
+
+## In RetroWrite
+The workbooks are the spreadsheet app's sheets, the same engine as the
+1-2-3, Quattro Pro and 1-2-3/G looks, so the files are 1-2-3's .WK1 (and
+.CSV). Formulas are typed the Excel way: =SUM(B2:B5)*2, =AVG(A1:A9),
+=IF(A1>10,"big","small"). The tool bar has New, Open, Save, Print, Cut,
+Copy, Paste, Sum (adds up the numbers above the cell, or to its left),
+currency / percent / comma formats, left / center / right alignment of
+labels, sort ascending and descending, and Chart. The formula bar shows
+the cell's address and its contents, with cancel and enter buttons while
+you type. Workbook windows open maximized; Window tiles and cascades
+them, and a chart opens in a window of its own.
+
+## Keys
+Arrows, PgUp / PgDn, Tab, Home  move     Shift+arrows or drag  select
+Type a number, a label or =formula; Enter or an arrow puts it in
+In a formula, arrows point at cells     F4  $ references
+F2 edit   F5 go to   F9 recalculate   F11 chart   F3 exit
+Del  clear     Ctrl+Ins / Shift+Del / Shift+Ins  the clipboard
+Ctrl+N new   Ctrl+O open   Ctrl+S save   Ctrl+P print   Ctrl+F6 next window
+F10 or Alt  the menus
+
+## Its own help
+F1 (Help > Keys help) lists the keys. Ctrl+Shift+F1 shows this
+RetroWrite help.

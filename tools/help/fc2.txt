@@ -1,0 +1,29 @@
+TITLE: File Commander/2 (1995)
+F1: yes
+
+File Commander/2 was the Norton Commander of OS/2: two file panels, a
+command line under them and the function-key bar, in an OS/2 text
+window, with long HPFS file names, file attributes and the OS/2 command
+prompt.
+
+## In RetroWrite
+This look is the Commander look with File Commander/2's face: its own
+pair of panels (separate from the Norton Commander look's), full listings
+with long names by default, the OS/2 prompt [C:\DIR] on the command line
+and a clock in the top right corner. Ctrl+A shows and changes the file
+attributes (Read-only, Hidden, System, Archive) of the selected files,
+and Commands > OS/2 window opens a command prompt in the panel's folder.
+Everything else works as in the Norton Commander look: copy, move,
+delete, view, edit, find, the directory tree and commands run with
+cmd.exe.
+
+## Keys
+Tab  the other panel      Enter  directory / open / run      Ins  select
+F3 View   F4 Edit   F5 Copy   F6 Rename or move   F7 Mkdir   F8 Delete
+F9  the menus (Left Files Commands Options Right)    F10  quit
+Ctrl+A  file attributes     Alt+F1 / Alt+F2  the drive of a panel
+Alt+F7  find file     Ctrl+O  panels off     Ctrl+U  swap panels
+Ctrl+Q  quick view    Ctrl+R  re-read
+
+## Its own help
+F1 shows the keys. Ctrl+Shift+F1 shows this RetroWrite help.

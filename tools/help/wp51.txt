@@ -1,0 +1,46 @@
+TITLE: WordPerfect 5.1 (1989)
+F1: yes
+
+WordPerfect 5.1 for DOS, from WordPerfect Corporation, is often called
+the best-loved DOS word processor ever made. It kept the famous
+function-key layout of 4.2 but added pull-down menus, mouse support,
+tables, full-screen format and print menus, styles and an equation
+editor, and it ruled legal and business offices into the 1990s.
+
+## In RetroWrite
+This look edits the shared RetroWrite document, the same text every
+other look shows. It is the 4.2 look plus 5.1's pull-down menu bar
+(Alt-= or the right mouse button) with File, Edit, Search, Layout, Mark,
+Tools, Font, Graphics and Help. The status line reads "Doc 1 Pg 1 Ln 1"
+Pos 1"" in the units you choose under Shift-F1 Setup. F10 saves (DOCX by
+default, or .rtf, .txt, .pdf by the extension you type), Shift-F10
+retrieves (Up/Down walks recent files) and F5 opens List Files. Shift-F8
+opens the full-screen Format menus (Line, Page, Document, Other) and
+Shift-F7 the full-screen Print menu, where View Document gives a PDF
+preview. Alt-F3 shows Reveal Codes with 5.1-style codes.
+
+## Keys
+Alt-=  Pull-down menu bar (or right mouse button)
+F1  Cancel / undelete
+F3  Help
+F7  Exit (asks to save first)
+F10  Save
+Shift-F10  Retrieve a document
+F5  List Files
+Shift-F1  Setup (colours, menu bar, units, backup)
+F2 / Shift-F2  Search forward / backward
+Alt-F2  Replace
+Ctrl-F2  Spell
+F6 / F8  Bold / underline
+Alt-F4 or F12  Block on / off
+Ctrl-F4  Move (cut, copy, retrieve text)
+Alt-F3 or F11  Reveal Codes
+Shift-F8  Format menus (Line, Page, Document, Other)
+Ctrl-F8  Font (size, appearance)
+Alt-F8  Styles
+Shift-F7  Print menu
+Ctrl-F9  Merge / Sort
+
+## Its own help
+Press F3 for WordPerfect's help, or open Help on the Alt-= menu bar.
+Ctrl+Shift+F1 shows this RetroWrite help.

@@ -1,0 +1,124 @@
+`0============================================ Menus by Ken Vitali 1@8863 ====
+ 2-] WWIV Version 4.12 by Wayne Bell - Press "P" to Pause, (SPACE) to Abort. [-0
+7Ûßßßßßß4 MISCELLANEOUS 7ßßßßßßßÛ Ûßß4 ELECTRONIC MAIL 7ßßÛ Ûßßßß4 MESSAGE SUBS 7ßßßßÛ
+7İ1A3>5uto-Message               7Ş İ1E3>5-Mail a User       7Ş İ1N3>5ew Message Scan     7Ş
+7İ1B3>5BS List                   7Ş İ1F3>5eedback to Sysop   7Ş İ1P3>5ost a Message       7Ş
+7İ1C3>5hat with Sysop            7Ş İ1K3>5ill E-Mail You Sent7Ş İ1Q3>5 N-Scan Current Sub 7Ş
+7İ1I3>5 System Information       7Ş İ1M3>5ailbox Scan        7Ş İ1R3>5emove a Message     7Ş
+7İ1L3>5ast Callers Today         7Ş ÛÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÛ İ1S3>5can Message Titles  7Ş
+7İ1O3>5 Log Off                  7Ş Ûßß4 SYSTEM FEATURES 7ßßÛ İ1Z3>5 Express N-Scan     7Ş
+7İ1U3>5ser List                  7Ş İ1D3>5efaults Section    7Ş İ1*3>5 List Available Subs7Ş
+7İ1V3>5oting Booth               7Ş İ1G3>5-Files Section     7Ş İ1>3,1+3>5 Advance 1 Sub #  7Ş
+7İ1X3>5 Toggle Expert/Novice Mode7Ş İ1T3>5ransfer Section    7Ş İ1<3,1-3>5 Retreat 1 Sub #  7Ş
+7İ1Y3>5our Information           7Ş İ1.3>5On-Line Programs   7Ş İ1#3>5 Goto Sub # Pressed 7Ş
+7ÛÜ2CTRL-O = On-Line Help File7ÜÛ ÛÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÛ ÛÜ2CTRL-T = Time of Day7ÜÛ
+7ÛßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßÛ
+7İ3"1/O3" = 5FAST Log Off                    3"1//QSCAN3" = 5Clear Q-Scan Pointers     7Ş
+7İ3"1/E3" = 5Send Multiple E-Mail            3"1//VER3" = 5WWIV BBS Version Information7Ş
+7İ3"1/C3" = 5Toggle Extended Colors On/Off   3"1//CLS3" = 5Clear the Screen            7Ş
+7İ3"1//UPLOAD3" = 5Upload Text File Message  3"1//NET3" = 5Complete Network BBS Listing7Ş
+7ÛÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÛ0
+`1============================================================================
+2ğ WWIV Message Base Commands ğ0
+7ÖÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ·
+7º 1(ENTER)3 =5 Read Next Message             7º
+7º 1#3>5 Go to Message # Entered              7º
+7º 1-3>5 Back Up 1 Message #                  7º
+7º 1A3>5 E-Mail Author of Last Message        7º
+7º 1B3>5ypass (Skip) Current Sub (For N-Scan) 7º
+7º 1C3>5ontinuous Message Read                7º
+7º 1P3>5ost a Public Message in Current Sub   7º
+7º 1Q3>5uit to Main Menu                      7º
+7º 1R3>5e-Read Last Message #                 7º
+7º 1T3>5 See Titles of Next 10 Messages       7º
+7º 1W3>5 Reply with "Regards" to Last Message 7º
+7ÓÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ½0
+`3============================================================================
+2ğ WWIV File Transfer Menu ğ0
+
+7Ûßßßß4 FILE TRANSFERRING 7ßßßßÛ Ûßßßßß4 MISCELLANEOUS 7ßßßßßÛ Ûßß4 FILE SEARCHING 7ßÛ
+7İ1A3>5rchive File Listing      7Ş İ1C3>5hat With Sysop         7Ş İ1F3>5 Search for Text 7Ş
+7İ1D3>5ownload a File           7Ş İ1O3>5 Log Off               7Ş İ1L3>5ist Files in Dir 7Ş
+7İ1E3>5xtract File to TEMP Dir  7Ş İ1P3>5 New Files Search Date 7Ş İ1N3>5ew Files Scan    7Ş
+7İ1G3>5 File Archive Commands   7Ş İ1Q3>5uit to Main Menu       7Ş İ1S3>5each for Filename7Ş
+7İ1R3>5emove a File You Uploaded7Ş İ1T3>5ransfer Section Options7Ş İ1*3>5 List Dirs Avail.7Ş
+7İ1U3>5pload a File             7Ş İ1Y3>5our User Information   7Ş İ3"1/O3" =5 Fast Log Off7Ş
+7İ1X3,1B3>5atch File Download     7Ş İ1>3,1+3>5 Advance 1 Dir #     7Ş İ2CTRL-O = Help File 7Ş
+7İ1Z3>5 Upload to Sysop's Dir   7Ş İ1<3,1-3>5 Retreat 1 Dir #     7Ş İ2CTRL-T = Show Time 7Ş
+7ÛÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÛ ÛÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÛ ÛÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÛ0
+`5============================================================================
+7Ûßßßßßßßßßßßßßßßßßßßßßßßßßßßßß4 CO-SYSOP COMMANDS 7ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßÛ
+7İ3"1//STATUS3" = 5Current System Status   7Şİ3"1//UEDIT3"     = 5User File Editor      7Ş
+7İ3"1//IVOTES3" = 5Initialize Voting Data  7Şİ3"1//ZLOG3"      = 5System Activity Log   7Ş
+7İ3"1//LOG3"    = 5Today's Sysop Log       7Şİ3"1!3"           = 5Validate a User       7Ş
+7İ3"1//TEDIT3"  = 5Text File Editor        7Şİ3"1//VOTEPRINT3" = 5Write Voting Results  7Ş
+7İ3"1//YLOG3"   = 5Yesterday's Sysop Log   7Şİ                5to "GFILES\VOTING.TXT"7Ş
+7ÛÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÛÛÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÛ
+7Ûßßßßßßßßßßßßßßßßßßßßßßßßßßßß4 FULL-SYSOP COMMANDS 7ßßßßßßßßßßßßßßßßßßßßßßßßßßßßÛ
+7İ3"1//BOARDEDIT3" = 5Message Sub Editor   7Şİ3"1//DOS3"    = 5Shell to DOS             7Ş
+7İ3"1//EDIT3"      = 5Edit Any Text File   7Şİ3"1//REBOOT3" = 5Reboot System Computer   7Ş
+7İ3"1//DIREDIT3"   = 5Transfer Dir Editor  7Şİ3"1//STAT3"   = 5Stack and Heep in Mem.   7Ş
+7İ3"1//GFILEEDIT3" = 5G-File Section Editor7Şİ3"1//RESETF3" = 5Restore All Deleted Users7Ş
+7İ3"1//CHAINEDIT3" = 5OnLine Program Editor7Şİ3"1//RELOAD3" = 5Re-Load All Menu Files   7Ş
+7İ3"1//LOAD3"      = 5Load File into Editor7Şİ3"1//CHAT3"   = 5Change Sysop Availability7Ş
+7İ3"1//CHUSER3"    = 5Change into a User   7Şİ3"1//MAILR3"  = 5Read All Mail Sent       7Ş
+7ÛÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÛÛÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÛ0
+`6============================================================================
+2ğ WWIV User File Editor ğ0
+
+7ÛßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßÛÛßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßÛ
+7İ1[3> 5Down 1 User #                       7Şİ1]3> 5Up 1 User #                      7Ş
+7İ1{3> 5Search Users in Decreasing Order    7Şİ1}3> 5Search Users in Increasing Order 7Ş
+7İ1,3> 5Toggle Temporary Full Information   7Şİ1.3> 5Toggle Full Information          7Ş
+7İ1/3> 5User Search Specifications          7Şİ1A3> 5Toggle Current User's ARs        7Ş
+7İ1C3> 5Change Current User's Callsign      7Şİ1D3> 5Delete Current User's Account    7Ş
+7İ1E3> 5Change Current User's Exemption     7Şİ1G3> 5Change Current User's Age        7Ş
+7İ1I3> 5Toggle Current User's DARs          7Şİ1L3> 5Change Current User's Real Name  7Ş
+7İ1M3> 5Change Current User's Computer Type 7Şİ1N3> 5Change Current User's Name/Handle7Ş
+7İ1O3> 5Change Current User's Sysop's Note  7Şİ1P3> 5Change Current User's Phone #    7Ş
+7İ1Q3> 5Quit to Main Menu                   7Şİ1R3> 5Restore Current User (If Deleted)7Ş
+7İ1S3> 5Change Current User's SL            7Şİ1T3> 5Change Current User's DSL        7Ş
+7İ1U3> 5Go to a Specific User               7Şİ1Y3> 5Change Current User's Sysoped Sub7Ş
+7İ1Z3> 5Toggle Current User's Restrictions  7Şİ1~3> 5Remove Current User's Ass-Points 7Ş
+7İ1:3> 5Force User to Re-Enter Birthdate    7Şİ                                    Ş
+7ÛÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÛÛÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÛ0
+`8============================================================================
+7Ûßßßßßßßßßßßßßßßßß4 TRANSFER SECTION SYSOP COMMANDS 7ßßßßßßßßßßßßßßßßßÛ0
+7İ3"1//MOVE3"      = 5Move a File to Another Directory                   7Ş0
+7İ3"1//REN3"       = 5Rename a File And/Or Change its File Description   7Ş0
+7İ3"1//SORT3"      = 5Sort Files Alphabetically, or by Date of Upload    7Ş0
+7İ3"1//UPLOAD3"    = 5Add all Files in Current Directory Path to Database7Ş0
+7İ3"1//UPLOADALL3" = 5Add all Files in All Directory Paths to Database   7Ş0
+7ÛÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÛ0
+`11===========================================================================
+2ğ WWIV Text File Editor ğ0
+7ÖÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ·
+7º 1C3>5lear Message                 7º
+7º 1D3>5elete Current Line           7º
+7º 1I3>5nsert Lines                  7º
+7º 1L3>5ist All Lines                7º
+7º 1P3>5rint Current Line            7º
+7º 1Q3>5uit Editing                  7º
+7º 1S3>5ave Message                  7º
+7º 1+3>5 Forward 1 Line #            7º
+7º 1-3>5 Backward 1 Line #           7º
+7ÓÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ½0
+`13===========================================================================
+2ğ WWIV Sysop Message Base Commands ğ0
+7ÖÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ·
+7º 1(ENTER)3 =5 Read Next Message             7º
+7º 1#3>5 Go to Message # Entered              7º
+7º 1-3>5 Back Up 1 Message #                  7º
+7º 1A3>5 E-Mail Author of Last Message        7º
+7º 1B3>5ypass (Skip) Current Sub (For N-Scan) 7º
+7º 1C3>5ontinuous Message Read                7º
+7º 1D3>5elete Current Message #               7º
+7º 1E3>5 Save Current Message to Disk         7º
+7º 1M3>5ove Message to Another Sub            7º
+7º 1P3>5ost a Public Message in Current Sub   7º
+7º 1Q3>5uit to Main Menu                      7º
+7º 1R3>5e-Read Last Message #                 7º
+7º 1T3>5 See Titles of Next 10 Messages       7º
+7º 1U3>5 Make Current Message NOT Anonymous   7º
+7º 1W3>5 Reply with "Regards" to Last Message 7º
+7ÓÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ½0

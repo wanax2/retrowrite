@@ -1,0 +1,35 @@
+TITLE: PC Tools Deluxe 6 (1990)
+F1: yes
+
+PC Tools Deluxe from Central Point Software was the Swiss army knife of
+DOS: a file manager (PC Shell), a pop-up desktop of accessories, backup,
+disk repair, unformat and undelete. Version 6 (1990) added the Desktop's
+appointment scheduler and calculators to millions of office PCs.
+
+## In RetroWrite
+PC Shell works on your real disks: the directory tree is on the left
+and the current directory's files on the right. Select files with Space
+(each gets a number, in the order you chose them) and copy, move,
+delete, rename, view or edit them; deleted files go to the Recycle Bin.
+Ctrl+Space opens the Desktop: Notepads and Outlines edit the RetroWrite
+document, Databases opens dBASE .DBF files (an address book starts in
+%APPDATA%\RetroWrite\PCTools), the Appointment Scheduler shares its
+appointments and to-do list with the OS/2 Productivity look, and there
+are four calculators, the clipboard and an ASCII table.
+
+## Keys
+F10 or Alt+letter  the menus
+Tab  tree / file list      Ctrl+letter  change drive
+Space or +  select a file      F8  unselect all
+C  copy      M  move      D  delete      R  rename
+V or Enter  view the file (H: hex)      E  edit it in Notepads
+O  open it with its Windows program      X  run it
+A  attributes      S  search the files for text
+F5  brief / long      F6  sort      F7  search the disk
++ / -  open / close a tree branch      Backspace  parent directory
+Ctrl+Space or F4  the Desktop      Esc  close a Desktop window
+F2  this help      F3  exit
+
+## Its own help
+F1 shows PC Shell's keys; F2, or Ctrl+Shift+F1, shows this RetroWrite
+help. In Notepads, F1 lists the editor's keys.

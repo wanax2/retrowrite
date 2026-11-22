@@ -1,0 +1,43 @@
+TITLE: PFS:Write (1983)
+F1: yes
+
+PFS:Write was part of Software Publishing Corporation's PFS family
+(with PFS:File and PFS:Report), simple programs meant for people who
+had never used a computer. It had a numbered Main Menu, a plain typing
+screen and only a handful of function keys, and it sold widely to small
+businesses, schools and homes.
+
+## In RetroWrite
+This look edits the shared RetroWrite document, the same text every
+other look shows. The typing screen is plain, with the function-key line
+and the Document, Page, Line and Col status at the bottom. Press Esc for
+the Main Menu: 1 Type/Edit, 2 Define page, 3 Print, 4 Get/Save/Remove,
+5 Clear and 6 Exit. Get/Save/Remove opens a second menu to get (open) a
+file, save it, remove (delete) a file from the disk or list files. F10
+saves straight from the typing screen. Clear closes the document and
+asks to save it first if it has changed.
+
+## Keys
+Esc  Main Menu (Esc again returns to typing)
+F10  Save
+Main Menu 4, 1  Get (open) a file
+Main Menu 4, 2  Save the file under a name
+Main Menu 3  Print
+Main Menu 5  Clear (close the document)
+Main Menu 6  Exit
+F1  Help
+F5  Underline
+F6  Boldface
+F7  Search
+F8  Search again
+Alt-R  Replace
+Ctrl-Y  Delete line
+Shift+arrows  Highlight text
+Shift+Del / Ctrl+Ins / Shift+Ins  Cut / copy / paste
+Alt-S / Alt-T  Spell check / thesaurus
+Alt-G  Go to line
+Alt-U  Undo
+
+## Its own help
+Press F1 (on the typing screen or the Main Menu) for the PFS:Write help
+screen, which lists its keys. Ctrl+Shift+F1 shows this RetroWrite help.

@@ -1,0 +1,33 @@
+TITLE: FoxPro 2 (1991)
+F1: yes
+
+FoxPro from Fox Software was the fastest of the dBASE-compatible
+databases. Version 2.0 (1991) put the dBASE language in a desktop of
+text-mode windows with pull-down menus and a Command window, and its
+Rushmore technology made queries on large tables dramatically faster.
+Microsoft bought Fox Software in 1992.
+
+## In RetroWrite
+This look runs the same dBASE engine as the dBASE III PLUS look, on
+real .DBF tables with .DBT memos and .NDX indexes, in FoxPro's desktop:
+the menu bar at the top, the results of each command on the blue
+desktop, and the Command window at the bottom right, which keeps the
+commands you typed. Type a command (USE, LIST, BROWSE, APPEND, EDIT,
+REPORT, SET, ? and the rest of the language) and press Enter; Up and
+Down bring back earlier commands. The menus run the same commands, and
+ask for a file name or condition where one is needed.
+
+## Keys
+F10 or Alt+letter  the menus (System File Edit Database Record
+Program Window)
+Enter  run the command in the Command window
+Up / Down  earlier commands
+F2  DISPLAY STATUS      F3  LIST      F4  DIR      F5  DISPLAY STRUCTURE
+F6  DISPLAY STATUS      F7  DISPLAY MEMORY      F8  DISPLAY      F9  APPEND
+F10  the menus
+Esc  close a menu; stop a listing
+QUIT  leave FoxPro
+
+## Its own help
+HELP, or F1, shows the help on the commands; Ctrl+Shift+F1 shows this
+RetroWrite help.

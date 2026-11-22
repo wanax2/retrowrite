@@ -1,0 +1,33 @@
+TITLE: Ami Pro 3, Word Pro and DeScribe 5 - Amber Pro (1993-1997)
+F1: no
+
+Lotus Ami Pro 3 (1993) was a graphical word processor built around named paragraph styles on function keys, SmartIcons and frames; Lotus Word Pro (1997, SmartSuite for OS/2) replaced it with the floating InfoBox. DeScribe 5 (1996) was the last version of DeScribe, the native OS/2 word publisher with its tree of styles. All three were favourite word processors of OS/2 users.
+
+## In RetroWrite
+These three looks are not drawn by RetroWrite itself: they hand your document to Amber Pro 2.3, a separate graphical word processor bundled inside RetroWrite.exe. Pick one with Ctrl+Shift+L under "OS/2 word processors - Amber Pro". The first time, RetroWrite unpacks Amber Pro to %LOCALAPPDATA%\RetroWrite\AmberPro (a second or two); after that it starts at once, and a newer RetroWrite.exe refreshes that copy. RetroWrite asks you to save first if needed, and makes a .docx copy of .rtf or code files, which Amber Pro can't read. When Amber Pro saves the file, RetroWrite offers to reload it. In Amber Pro, View > Interface switches between the three interfaces, and View > Interface > RetroWrite DOS looks... sends the document back to RetroWrite. An AmberPro folder next to RetroWrite.exe, or AmberPro= in the INI, is used instead if present. Amber Pro has its own real fonts and pages, frames, pictures, revision marking, mail merge, spell checker and thesaurus.
+
+## Keys
+Ami Pro and Word Pro interfaces:
+Ctrl+O / Ctrl+S / Ctrl+P  open / save / print
+Alt+F4  exit Amber Pro
+Ami Pro interface:
+F2-F11  apply styles (Body Text, Body Single, Bullet ... Footer)
+Ctrl+Y  select a style from a list
+Ctrl+A  modify the style
+Ctrl+T  Fast Format
+Ctrl+F / Ctrl+G  find and replace / go to
+Alt+Backspace  undo
+Word Pro interface:
+Alt+Enter  the InfoBox (text properties)
+Ctrl+Y  apply a named style
+F4 / Shift+F4  enlarge / reduce text
+Ctrl+Enter  page break
+DeScribe 5 interface:
+Alt+1 - Alt+9  apply styles
+Ctrl+S / Ctrl+F / Ctrl+B  define search / search forward / backward
+Ctrl+Shift+B / I / U  bold / italic / underline
+F3  exit
+Options > Modern keyboard  Ctrl+S saves, Ctrl+Z undoes instead
+
+## Its own help
+Amber Pro is a separate program, so RetroWrite's global keys do not apply inside it. Its Help menu lists the keys: Help > Keyboard (Ami Pro), Help > Help Topics (Word Pro) and Help > Shortcut keys (DeScribe 5).

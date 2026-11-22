@@ -1,0 +1,30 @@
+TITLE: OS/2 System Editor (1992)
+F1: yes
+
+The System Editor (E.EXE) was the plain text editor IBM included with OS/2 1.x and 2.x. It ran in a Presentation Manager window and was OS/2's answer to Notepad: quick edits of CONFIG.SYS, batch files and README files, with the standard CUA menus and keys. Most users who wanted more moved on to EPM, the Enhanced Editor.
+
+## In RetroWrite
+This look edits the shared RetroWrite document - the same text every other look shows - in an OS/2 2.x window with File, Edit, Options and Help menus and scroll bars. File Open and Save as use OS/2-style dialogs with a file name entry, a directory list and a file list. Options has Word wrap (remembered between sessions) and Set font. Text is selected with Shift+arrows or the mouse, and the mouse wheel scrolls. If the text has changed, Exit asks whether to save it first. Ctrl+Shift+plus and Ctrl+Shift+minus zoom the text.
+
+## Keys
+F10  go to the menu bar (or Alt+letter for a menu)
+Ctrl+N  new file
+Ctrl+O  open a file
+Ctrl+S  save
+Ctrl+P  print
+F3  exit (asks to save changes)
+Shift+arrows  select text
+Ctrl+Left/Right  word left / right
+Ctrl+Home/End  start / end of the file
+Insert  insert / overtype
+Shift+Del  cut
+Ctrl+Ins  copy
+Shift+Ins  paste
+Alt+Backspace  undo (Ctrl+Z also works; Ctrl+Y redo)
+Ctrl+F  find
+F7  find next
+Ctrl+/  select all (Ctrl+A also works)
+F1  the System Editor's keys help
+
+## Its own help
+F1 (or Help > Keys help) shows a box listing the editor's keys; Help > Product information names the look. Ctrl+Shift+F1 shows this RetroWrite help.

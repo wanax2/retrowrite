@@ -1,0 +1,43 @@
+TITLE: XTree Gold (1989)
+F1: yes
+
+XTree, from Executive Systems (1985), showed the whole disk as a directory
+tree with the files of the current directory underneath, and let you
+copy, move, delete and tag files with single-letter commands. XTree Gold
+(1989) added more windows and features and became one of the favourite
+DOS file managers.
+
+## In RetroWrite
+This look shows your real disks: the tree fills the top of the screen,
+the current directory's files the bottom, and statistics (free space,
+files logged, matching, tagged) run down the right side. Commands are
+the capital letters on the two lines at the bottom. Enter goes from the
+tree into a full file window and back. E opens a file in RetroWrite as a
+document (switch to a word processor look with Ctrl+Shift+L to edit it).
+Deleted files go to the Recycle Bin. Q quits RetroWrite, asking first
+about any changed documents.
+
+## Keys
+Arrows PgUp PgDn  move through the tree or the file list
+Enter  tree: open the directory's files; file window: back to tree
+L  log another disk or directory
+F  set the filespec (for example *.TXT *.DOC)
+S  Showall: every logged file matching the filespec in one list
++ / * / -  log one more level / the whole branch / collapse
+M  make a subdirectory (in the tree)
+T / U  tag / untag (Ctrl+T, Ctrl+U the whole branch in the tree)
+C / M  copy / move the file (in a file window)
+D  delete (empty directory, or file to the Recycle Bin)
+R  rename the directory or file
+A  file attributes (+r -h ...)
+E  edit: open the file in RetroWrite
+V  view the file (text, or hex for binary files)
+X  eXecute a command or open the file
+Ctrl+letter  do the file command to every tagged file
+Alt+S  sort by name, extension, date or size
+Q  quit
+F1  XTree help
+
+## Its own help
+F1 shows the XTree help screen listing the tree and file window commands;
+any key returns. Ctrl+Shift+F1 shows this RetroWrite help.

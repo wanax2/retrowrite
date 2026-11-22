@@ -1,0 +1,28 @@
+TITLE: OS/2 2.1 Productivity folder (1993)
+F1: yes
+
+OS/2 2.0 and 2.1 came with a folder of small programs (applets) for
+everyday work: planners, a to-do list, alarms, a notepad, a card-file
+database, a spreadsheet, a charting program, a calculator, a file
+search, and more. They ran side by side on the Workplace Shell desktop.
+
+## In RetroWrite
+This look is a Workplace Shell desktop with the Productivity folder
+open. Double-click an icon (or press Enter) to open an applet; every
+applet is a window that can be moved, sized, minimized and closed, and
+several can be open at once. Everything is saved as you go, in
+%APPDATA%\RetroWrite\Productivity. Notepad pages, planner days, database
+cards and the clipboard can be copied into the open RetroWrite document.
+
+## Keys
+F1  help for the window you are in
+Ctrl+W  the Window List
+Ctrl+Tab  the next window
+Alt+Space  the system menu
+F10  the menu bar      Alt+letter  a menu
+F3 or Alt+F4  close the window
+Right-click the desktop  its menu
+
+## Its own help
+F1 opens OS/2-style help for the applet in front, with an index of all
+the applets' topics.

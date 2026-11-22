@@ -1,0 +1,42 @@
+TITLE: QEdit Advanced 2.1 (1990)
+F1: yes
+
+QEdit was SemWare's small, very fast shareware text editor for DOS,
+written by Sammy Mitchell. It was famous for loading huge files in an
+instant, for its minimal screen and for keys borrowed from WordStar, and
+it grew into The SemWare Editor (TSE).
+
+## In RetroWrite
+This look edits the shared RetroWrite documents as QEdit files: a status
+line on top (line, column, Insert, Indent, encoding, file name), the
+text below and "<*** End of File ***>" after the last line. Esc or F10
+pulls down the menu bar (File Block Search Print Macro Window Misc Run
+Extra Quit). Windows can be split, each with its own cursor. The Misc
+menu turns syntax colours and line numbers on, the Run menu compiles
+and runs code files, and the Extra menu has revisions, comments,
+outline, page setup, mail merge and word count.
+
+## Keys
+Esc or F10  Menu bar
+F1  Help
+Alt+E  Edit (open) a file
+Ctrl+K S  Save the file
+Ctrl+K X  Save and quit the file
+Ctrl+K Q  Quit the file
+Alt+X  Exit
+Alt+N / Alt+P  Next / previous file
+Alt+0  List the open files
+Alt+A / Alt+L / Alt+K  Mark characters / lines / a column
+Alt+C / Alt+M / Alt+G  Copy / move / delete the block
+Alt+U  Unmark
+Ctrl+Q F / Ctrl+Q A  Find / replace
+Ctrl+L  Repeat find
+Ctrl+J  Go to line
+Ctrl+Y  Delete line
+Ctrl+U  Undo
+Ctrl+M  Record a macro to a key
+Ctrl+O H  Split the window
+Ctrl+F9  Compile
+
+## Its own help
+F1 opens QEdit's help screen (also Misc > Help on the menu).

@@ -1,0 +1,34 @@
+TITLE: ProComm Plus 2 (1991)
+F1: yes
+
+ProComm Plus was Datastorm's commercial successor to the shareware
+ProComm, and the best-selling DOS communications program of the early
+1990s. It kept ProComm's Alt-key commands and status line, and added
+the ASPECT script language, more terminal emulations and a host mode
+for running a small board.
+
+## In RetroWrite
+This look is the same working terminal as the ProComm look, with ProComm
+Plus's screens: the DIALING DIRECTORY : PCPLUS, the PROCOMM PLUS COMMAND
+MENU on Alt+Z and its colours. It connects by Telnet, raw TCP, a modem
+on a COM port or a direct serial line, with ANSI-BBS, VT100/102, Avatar
+and TTY emulation and Xmodem, Ymodem, Zmodem, Kermit and ASCII
+transfers. The dialing directory, settings and scripts live in
+%APPDATA%\RetroWrite\Comm and are shared with the other communications
+looks.
+
+## Keys
+Alt+Z  PROCOMM PLUS COMMAND MENU
+Alt+D  dialing directory      Alt+M  manual dial
+Alt+R  redial      Alt+H  hang up
+PgUp / PgDn  send / receive files
+Alt+F1  log file on/off      Alt+F6  redisplay (scrollback)
+Alt+E  duplex      Alt+C  clear screen
+Alt+T  terminal emulation      Alt+F5  script files
+Alt+B  send break      Alt+Q  host mode
+Alt+S  setup      Alt+P  line settings
+Alt+V  view / edit a file      Alt+X  exit
+
+## Its own help
+Alt+Z shows the command menu; pressing a command's letter there runs it.
+Ctrl+Shift+F1 shows this RetroWrite help.

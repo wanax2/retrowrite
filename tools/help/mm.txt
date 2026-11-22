@@ -1,0 +1,48 @@
+TITLE: MultiMate Advantage II (1986)
+F1: yes
+
+MultiMate was written by Will Jordan at MultiMate International to make
+an IBM PC work like a Wang dedicated word processor, and it was later
+sold by Ashton-Tate. It was a favourite of secretaries moving from Wang
+systems, with its Main Menu of utilities, Document Summary Screen and
+Wang-style "What?" / "To Where?" block commands.
+
+## In RetroWrite
+With no document open, the look starts at MultiMate's Main Menu:
+1 Edit an Old Document,
+2 Create a New Document, 3 Print Document Utility, 5 Merge Print
+Utility, 6 Spell Check, 7 Document Handling Utilities, 8 Other Utilities
+and 9 Return to DOS. Type the number, then Enter or F10. The document you
+edit is the shared RetroWrite document, so other looks see the same text.
+F10 saves and returns to the Main Menu, Shift-F10 saves and keeps you
+editing, and Alt-F10 saves under a new name. Shift-F5 shows the Document
+Summary Screen with word counts and your goal. The status line and the
+format line with its tab arrows sit at the top, and << marks paragraph
+ends.
+
+## Keys
+Esc  Main Menu
+F10  Save and go to the Main Menu
+Shift-F10  Save and continue editing
+Alt-F10  Save as a new name
+Ctrl-F10  Close the document (asks to save changes)
+9 (Main Menu)  Return to DOS (exit)
+Alt-F1 / Shift-F1  Help
+F1  Go to page
+F2 / Shift-F2  Undo / redo
+F3  Centre (Shift-F3 right, Alt-F3 justify)
+F4  Indent
+F5  Read in (insert) another document
+Shift-F5  Document Summary Screen
+F6  Search
+Shift-F6  Replace
+F7 / F8  Move / copy ("What?" then "To Where?")
+Del  Delete ("Delete What?")
+F9 / Shift-F9  Format line
+Ctrl-F9  Headers, footers, page numbers
+Alt-Z or Alt-B / Alt-U  Bold / underline
+Alt-S / Alt-T  Spell / thesaurus
+
+## Its own help
+Press Alt-F1 (from anywhere) or Shift-F1 for MultiMate's help screens.
+Ctrl+Shift+F1 shows this RetroWrite help.

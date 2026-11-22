@@ -1,0 +1,30 @@
+TITLE: IBM Works (1994)
+F1: yes
+
+IBM Works was the integrated program in the OS/2 Warp BonusPak (1994): a word processor, spreadsheet with charts, database and report writer, plus a calendar, phone book and to-do list. It gave Warp buyers a basic office suite out of the box, in the spirit of Microsoft Works on Windows.
+
+## In RetroWrite
+The main window offers the parts as big buttons - Word Processor, Spreadsheet, Database, Report Writer, Calendar, Phone Book, To-Do List and Open a document. Each document then fills the window with its own menu bar, and the Window menu (or Ctrl+F6) goes between the open documents and the main window. The word processor edits the shared RetroWrite document on a page with a ruler; .RTF and .DOCX keep formatting. The spreadsheet uses Works-style formulas (=SUM(B2:B5), =AVG(C2:C9)) and saves .WK1, .WKS and .CSV; the database uses .DBF tables, the same kind as the Paradox look. File New makes any kind of document and File Open opens .TXT/.RTF/.DOCX, .WK1/.WKS/.CSV and .DBF. The calendar, phone book and to-do list save as you go in %APPDATA%\RetroWrite\IBMWorks, which also holds a sample letter, budget and inventory database.
+
+## Keys
+F10  go to the menu bar (or Alt+letter for a menu)
+Ctrl+N  new document (main window and the non-text parts)
+Ctrl+O  open a document
+Ctrl+S  save
+Ctrl+P  print
+F3  exit (in the word processor F3 is Find next; use File Exit)
+Ctrl+F6  next open document / main window
+Ctrl+B / I / U  bold / italic / underline (word processor)
+Ctrl+L / E / R / J  align left / center / right / justify
+Ctrl+F / Ctrl+H  find / replace (word processor)
+Ctrl+Z / Ctrl+Y  undo / redo (word processor)
+F2  edit a cell or field
+F5  go to a cell (spreadsheet)
+F11  chart the selection (spreadsheet; Esc returns)
+F9  switch form view / list view (database)
+Ins  add a record, appointment, card or task
+Space  check off a to-do task
+F1  help for the part you are in
+
+## Its own help
+F1 (or Help > Help for this part) shows help for whichever part is open - word processor, spreadsheet, database, calendar and so on. Ctrl+Shift+F1 shows this RetroWrite help.

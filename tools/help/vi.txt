@@ -1,0 +1,40 @@
+TITLE: vi (4.3BSD, 1985)
+F1: no
+
+vi is the visual editor Bill Joy wrote for BSD Unix in 1976, on top of
+the ex line editor. It is a modal editor: in command mode letters move
+the cursor and edit text, and only after i, a or o do they type
+anything. Its keys live on in vim and in nearly every Unix system.
+
+## In RetroWrite
+This look edits the shared RetroWrite documents the way classic BSD vi
+did: "~" marks lines past the end of the file and the bottom line shows
+messages and ex commands. As in the original there is no mode indicator
+unless you type :set showmode. Use :e file to open, :w to save and :q to
+quit. Several files can be open as buffers (:ls, :b n) and windows can
+be split (:sp, Ctrl+W s). Extras include :syntax on, :set nu, :spell,
+:thes, :tail, :make and :run, and :look switches to another look.
+
+## Keys
+Esc  Back to command mode
+i / a / o  Insert before / append after / open a line below
+h j k l  Left, down, up, right
+w / b  Next / previous word
+0 / $  Start / end of the line
+G / gg  Last / first line (nG goes to line n)
+x  Delete a character
+dd / yy  Delete / yank a line
+p / P  Put after / before
+u  Undo (again = redo; Ctrl+R also redoes)
+.  Repeat the last change
+/pat / ?pat  Search forward / backward (n, N repeat)
+:s/old/new/g  Substitute on a line or range
+:w  Write (save)
+:e file  Edit (open) a file
+:wq or ZZ  Save and quit
+:q / :q!  Quit / quit without saving
+:help  The command summary
+
+## Its own help
+Type :help to see vi's command summary; F1 is not used by vi, so
+F1 (or Ctrl+Shift+F1) shows this RetroWrite help.

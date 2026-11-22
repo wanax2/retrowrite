@@ -1,0 +1,29 @@
+#include <windows.h>
+1 ICON "retrowrite.ico"
+2 RCDATA "thesaurus.bin"
+#ifdef RW_AMBERPRO
+3 RCDATA "amberpro.zip"   // Amber Pro (tools/build-amber.sh, zipped); unpacked on first use
+#endif
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "retrowrite.manifest"
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,53,0,0
+PRODUCTVERSION 1,53,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "FileDescription", "RetroWrite - WordPerfect 4.2 / Turbo C style word processor"
+      VALUE "FileVersion", "1.53.0"
+      VALUE "ProductName", "RetroWrite"
+      VALUE "ProductVersion", "1.53.0"
+      VALUE "OriginalFilename", "RetroWrite.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

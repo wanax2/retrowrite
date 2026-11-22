@@ -1,0 +1,28 @@
+TITLE: Paradox for OS/2 (1990)
+F1: yes
+
+Paradox was Borland's relational database for DOS, famous for Query By Example: you asked questions by filling in a blank copy of a table. Paradox for OS/2 brought the same character-mode program (Paradox 3.5) to OS/2, where it could run full screen or in a text window on the Presentation Manager desktop.
+
+## In RetroWrite
+This look shows the OS/2 2.x desktop with its icons and a text window holding the full Paradox of the /paradox look - the same tables, queries, forms, reports and scripts, in the same working directory. Tables are .DBF files (the dBASE look opens the same ones) with a .PXS beside each for Paradox's field names, types and keys; they live in %APPDATA%\RetroWrite\Paradox unless Tools More Directory names another folder. CUSTOMER, ORDERS, STOCK and a sample script are there to start with. The window's maximize button, or a double-click on its title, fills the desktop and gives Paradox more rows and columns; minimize minimizes RetroWrite, and a double-click on the system menu closes it. Report Output can send a report to the printer as a RetroWrite document.
+
+## Keys
+F10  bring back the Main menu
+Arrows, Enter or first letter  choose a menu item
+Esc  back up one menu
+F2  DO-IT! (run a query, or save an edit)
+F9  edit the table the cursor is in (Alt+F9 coedit)
+F3 / F4  up / down to the previous / next image
+F7  flip between table view and form view
+F8  clear the current image (Alt+F8 clears all)
+F6  check a field in a query (Ask)
+F5  start an example element in a query
+Ins / Del  add / remove a record while editing
+Ctrl+U  undo the last change to a record
+Ctrl+Z  zoom to a value
+Alt+F3 / Alt+F4  record / play the instant script
+Exit, Yes  leave Paradox
+F1  Paradox help
+
+## Its own help
+F1 (or Help on the Main menu) opens Paradox's help screen; press a key to return. Ctrl+Shift+F1 shows this RetroWrite help.

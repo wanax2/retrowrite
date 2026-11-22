@@ -1,0 +1,39 @@
+TITLE: DESQview 2 (1988)
+F1: no
+
+DESQview from Quarterdeck Office Systems let DOS run several programs
+at once, each in a window of its own, years before Windows could do it
+well. With QEMM managing the memory of a 386 it was the multitasker of
+choice for bulletin board sysops and power users into the mid-1990s.
+You tapped Alt to bring up the DESQview menu.
+
+## In RetroWrite
+Each window runs a program: Big DOS (a command prompt) or any of
+RetroWrite's DOS looks. Every program draws on a screen of its own, and
+a window shows a part of it (arrows on the frame show where there is
+more) or all of it when zoomed. Programs open zoomed; Zoom puts one in a
+window. The window in front gets the keys. In Big DOS, DIR, CD, COPY
+and the other built-in commands work on your real disks, other commands
+run through Windows, EDIT FILE opens the MS-DOS Editor in a window and
+START WP51 opens a program by its RetroWrite name. When a program
+exits, its window closes; Quit DESQview leaves RetroWrite.
+
+## Keys
+Alt (tap it)  the DESQview menu, and back to the window
+S  Switch Windows (then the window's number)
+O  Open Window (then the program's two letters, such as BD for Big DOS
+or WP for WordPerfect)
+C  Close Window      Z  Zoom
+R  Rearrange: Move, Size, Scroll (the arrow keys, Shift for bigger
+steps, Enter when done)
+M  Mark: arrows to a corner, Enter, arrows to the other corner, Enter
+copies the rectangle (also to the Windows clipboard)
+T  Transfer: types what was marked into the window in front
+?  this help      Q  Quit DESQview
+Mouse: click a window to bring it to the front, drag its title to move
+it or its bottom right corner to size it, right-click the background
+for the menu.
+
+## Its own help
+F1 in the DESQview menu, or Ctrl+Shift+F1 anywhere, shows this help;
+inside a window, F1 belongs to the program.

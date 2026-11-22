@@ -1,0 +1,46 @@
+TITLE: Paradox 3.5 (1990)
+F1: yes
+
+Paradox began at Ansa Software in 1985 and was bought by Borland, whose
+Paradox 3.5 (1990) was one of the leading relational databases for DOS.
+It was famous for Query By Example: you asked questions by filling in a
+picture of the table rather than writing a query language. Its menus ran
+across the top of the screen in the 1-2-3 style, and its PAL scripts
+built complete applications.
+
+## In RetroWrite
+The Main menu runs across the top (View Ask Report Create Modify Image
+Forms Tools Scripts Help Exit), with the mode at the right; choose with
+the arrows and Enter or the first letter, and Esc backs up. The
+workspace below holds table images: View puts a table there, F9 edits it
+and F2 (DO-IT!) saves the changes. Ask opens a query image for Query By
+Example: F6 checks the fields for the ANSWER table, typed conditions
+select records, F5 example elements join tables, and F2 runs the query.
+Tables are .DBF files (the dBASE look opens the same ones) with a .PXS
+file beside each for Paradox's field names, types and keys. Files live
+in %APPDATA%\RetroWrite\Paradox, where CUSTOMER, ORDERS, STOCK and a
+sample script are ready; Tools More Directory names another folder.
+Report Output prints to RetroWrite, the screen or a file.
+
+## Keys
+F10  bring back the menu (the Edit menu while editing)
+letter or arrows + Enter  choose a menu item
+Esc  back up one menu level
+View  put a table on the workspace
+Ask  start a query on a table
+Exit Yes  leave Paradox (closes RetroWrite)
+F2  DO-IT!: save an edit or run a query
+F9 / Alt+F9  edit / coedit the current table
+F3 / F4  up / down to the previous / next image
+F5  start an example element (in a query)
+F6  check a field for the ANSWER table
+F7  switch between table view and form view
+F8 / Alt+F8  clear the image / clear the workspace
+Ctrl+R  rotate a column; Ctrl+Z zoom to a value; Alt+Z next
+Ctrl+D  ditto the field above; Ctrl+U undo the record
+Alt+F3 / Alt+F4  record / play the instant script
+F1  Paradox help
+
+## Its own help
+F1, or Help on the Main menu, opens Paradox's help screen with the main
+keys and menus; any key returns. Ctrl+Shift+F1 shows this RetroWrite help.

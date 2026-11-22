@@ -1,0 +1,44 @@
+TITLE: PC-Talk III (1984)
+F1: yes
+
+PC-Talk was written by Andrew Fluegelman (The Headlands Press) and
+distributed as "freeware" - copy it freely, and send a contribution if
+you like it - which made it one of the first shareware programs. PC-Talk
+III was the communications program many early IBM PC owners used to dial
+bulletin boards and online services with their modems.
+
+## In RetroWrite
+This look is a working terminal with PC-Talk's plain status line. It
+connects by Telnet, raw TCP, a modem on a COM port or a direct serial
+line, with ANSI-BBS, VT100/102, Avatar and TTY emulation, file transfers
+(Xmodem, Ymodem, Zmodem, Kermit, ASCII), capture, scrollback, scripts and
+host mode. The dialing directory, settings, call log and scripts live in
+%APPDATA%\RetroWrite\Comm (QMODEM.FON, QMODEM.CFG, QMODEM.LOG, *.SCR) and
+are shared with the other communications looks; downloads go to your
+Downloads folder unless set in Setup. Alt+V opens the PC-Talk editor,
+which edits RetroWrite documents (Alt+W writes, Alt+T saves as), and
+Alt+D there returns to the terminal. The call stays up when you switch
+looks.
+
+## Keys
+F1 or Alt+Z  command summary
+Alt+D  dialing directory (Enter dials, Space tags, E edits, Ins adds)
+Alt+M  manual dial an address or number
+Alt+R  redial the last or tagged entries
+Alt+H  hang up
+PgUp / PgDn  upload / download files
+Alt+L  capture file on/off
+Alt+B or Shift+PgUp  scrollback
+Alt+T  switch terminal emulation
+Alt+E  local echo on/off
+Alt+G  run a script
+Alt+S  setup
+Alt+V  editor; Alt+D in the editor returns to the terminal
+Alt+W  in the editor: write (save) the file
+Alt+F / Alt+A  in the editor: find / find again
+Alt+X  exit
+
+## Its own help
+F1 or Alt+Z shows the PC-TALK III Command Summary, on the terminal and
+in the editor; pressing a command's letter there runs it. Ctrl+Shift+F1 shows
+this RetroWrite help.

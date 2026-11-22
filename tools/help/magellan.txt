@@ -1,0 +1,36 @@
+TITLE: Lotus Magellan (1988)
+F1: yes
+
+Lotus Magellan was Lotus Development's "explore your hard disk"
+program. Beside the file list a viewer showed the contents of the
+highlighted file in its own format, and Explore found files by the words
+in them - even when you didn't remember the file's name - ranking them by
+how well they matched. Gather pulled pieces of many files into one, and
+Launch started a file's program.
+
+## In RetroWrite
+This look works on the real disk, starting in RetroWrite's current
+folder. As you move down the list the viewer shows the file: plain text,
+Word .DOC, RTF and DOCX files as text, anything else as a hex dump, and a
+folder's contents for a folder. F2 Explore asks for words and searches
+every file under the current folder (sub-folders too); the matching
+files are listed best first with a bar for how well they match, and the
+words are lit up in the viewer. Space marks files. F3 Gather puts the
+marked files - or, after Explore, the lines that matched with one line
+around each - into a new RetroWrite document. F4 Launch opens a text
+file in the Norton Editor look and any other file with its Windows
+program. The "/" menu has Copy, Move, Erase, Rename, Mkdir, Filter (a
+pattern like *.TXT;*.DOC), Sort and Directory.
+
+## Keys
+F1 Help    F2 Explore    F3 Gather    F4 Launch    F5 Zoom (the viewer)
+F6 Mark (also Space, Ins)    F7 Sort    F8 Filter    F9 Directory
+F10 or /  the command menu
+Tab  between the list and the viewer
+Enter  open a folder, or zoom the viewer on a file
+Backspace  the parent folder    a letter  the next file starting with it
+Ctrl+N / Ctrl+P  next / previous explored word in the viewer
+Esc  back from Explore or Zoom
+
+## Its own help
+F1 shows Magellan's keys. Ctrl+Shift+F1 shows this RetroWrite help.

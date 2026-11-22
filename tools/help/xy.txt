@@ -1,0 +1,46 @@
+TITLE: XyWrite III Plus (1986)
+F1: yes
+
+XyWrite, from XyQuest, began as a reworking of the Atex editorial system
+used at newspapers, and it became the favourite of journalists, editors
+and publishers. It was famously fast and was driven by short commands
+typed on a command line at the top of the screen, with formatting shown
+as codes in guillemets such as <<MDBO>>.
+
+## In RetroWrite
+This look edits the shared RetroWrite document, the same text every
+other look shows. Press F5 (clear and go to the command line) or F10
+(toggle between text and command line), type a command and press Enter
+or F9. CA file calls (opens) a file, NE starts a new one, SA saves, ST
+stores (saves and closes), AB abandons and EX exits; PRINT prints and
+PDF writes a PDF. Formatting is applied to a defined block with commands
+such as MDBO (bold), MDUL (underline), MDIT (italic) and MDNM (normal),
+and FC, FR, FL and JU set alignment. Ctrl-F9 switches between expanded
+view (codes shown) and normal view. Shift-F1 to Shift-F9 go to windows
+1 to 9.
+
+## Keys
+F5  Clear the command line and go to it
+F10  Switch between the text and the command line
+F9 or Enter  Run the command
+CA file  Call (open) a file
+SA / ST  Save / store (save and close)
+AB  Abandon the file
+EX  Exit XyWrite
+F1  Define a block (press at each end)
+F2  Define the paragraph
+F3 / F4  Copy / move the defined block to the cursor
+F6  Delete the defined block
+F7  Undefine
+F8  Delete line
+Alt-B / Alt-U / Alt-I  Bold / underline / italic
+SE /text/  Search
+CH /old/new/  Change (CV asks each time)
+Ctrl-F9  Expanded / normal view
+Shift-F1..F9  Windows 1 to 9
+Alt-0..Alt-9  Get a save/get key (SV saves one)
+Alt-F1 or Alt-H  Help
+
+## Its own help
+Press Alt-F1 (or Alt-H, or type HELP on the command line) for XyWrite's
+help. Ctrl+Shift+F1 shows this RetroWrite help.

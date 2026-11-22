@@ -1,0 +1,35 @@
+TITLE: Telemate 4 (1991)
+F1: yes
+
+Telemate, from White River Software, was a shareware communications
+program that brought windows and multitasking to the BBS caller: a menu
+bar over the terminal, and an editor, a scrollback viewer and the phone
+directory in windows - you could edit a message or read back while a
+download ran in the background.
+
+## In RetroWrite
+This look is a working terminal (Telnet, raw TCP, a modem on a COM port
+or a direct line; ANSI-BBS, VT100, Avatar and TTY; Xmodem, Ymodem,
+Zmodem and Kermit; capture, scrollback and scripts) under Telemate's
+menu bar, with a grey status line showing the emulation, the line, the
+duplex, capture and the time on line. F10, or tapping Alt alone, opens
+the menus: Terminal, Phone, Xfer, Edit, Back, Option, Window and Help.
+The editor edits RetroWrite documents in a window over the terminal,
+which goes on receiving behind it; F5 zooms the window and Alt+W returns
+to the terminal. The dialing directory, settings, scripts and the call
+are shared with the other communications looks.
+
+## Keys
+F10 or Alt  the menu bar
+Alt+D  dial directory (Enter dials, Space tags, E edits)
+Alt+M  manual dial     Alt+R  redial     Alt+H  hang up
+PgUp / PgDn  upload / download
+Alt+B or Shift+PgUp  scrollback ("Back")
+Alt+L  capture file    Alt+E  echo    Alt+C  clear    Alt+T  emulation
+Alt+G  script          Alt+K  break   Alt+Q  host mode   Alt+S  setup
+Alt+V  the editor window (F5 zoom, Alt+W back to the terminal)
+Alt+X  exit
+
+## Its own help
+Alt+Z or Help > Commands lists the commands; pressing a letter there runs
+it. Ctrl+Shift+F1 shows this RetroWrite help.

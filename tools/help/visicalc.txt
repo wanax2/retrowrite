@@ -1,0 +1,47 @@
+TITLE: VisiCalc (1981)
+F1: yes
+
+VisiCalc was the first electronic spreadsheet, written by Dan Bricklin
+and Bob Frankston of Software Arts and sold by VisiCorp in 1979; this is
+the IBM PC version of 1981. It turned the personal computer into a
+business tool almost overnight: budgets, forecasts and "what if"
+questions that took an afternoon on paper took seconds. Every
+spreadsheet since, from 1-2-3 to Excel, follows its rows, columns and
+formulas.
+
+## In RetroWrite
+This look is VisiCalc's own worksheet, separate from your RetroWrite
+document and from the 1-2-3 worksheet. The top three lines are the
+status line (the cell, L for label or V for value, its contents), the
+prompt line and the edit line. Type a letter or a quote to start a
+label, and a digit or + - . ( @ to start a value such as +A1*2 or
+@SUM(B5...D5). While typing a value the arrow keys point at cells and
+write their coordinates in; a period makes a range. Everything else is a
+slash command, answered one letter at a time on the prompt line. Files
+are VisiCalc's .VC format, kept in %APPDATA%\RetroWrite\VisiCalc; /SL
+BUDGET loads the sample budget. As in the original, labels do not spill
+into the next column.
+
+## Keys
+Arrows  move the cell pointer (or point at cells while typing a value)
+PgUp / PgDn  move up or down a screen
+Home  go to cell A1
+>  go to a cell by its coordinate
+/  the command line: B C D E F G I M P R S T V W -
+/SL  load a .VC file (Storage Load)
+/SS  save the sheet (Storage Save)
+/SQ then Y  quit (closes RetroWrite; save first)
+/E  edit the current cell
+/F  format a cell: G I L R $ and * for a bar
+/GC  set the global column width
+/R  replicate (asks N or R for each reference)
+/W  split windows: H V 1 S U
+;  jump to the other window
+!  recalculate
+Enter  store the entry
+Esc  cancel the entry or the command
+F1  show a one-line reminder of the main keys
+
+## Its own help
+VisiCalc had no help screens; F1 puts a one-line summary of the main
+keys on the prompt line. Ctrl+Shift+F1 shows this RetroWrite help.
