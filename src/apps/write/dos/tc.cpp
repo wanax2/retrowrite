@@ -37,10 +37,12 @@
 #endif
 
 // the [Run] section of RetroWrite.ini (Options|Compiler commands) without pulling in windows.h
+#ifndef RW_LINUX  // (the Linux build declares them in linux/winlin.h)
 extern "C" __declspec(dllimport) unsigned long __stdcall GetPrivateProfileStringW(const wchar_t*, const wchar_t*, const wchar_t*,
                                                                                  wchar_t*, unsigned long, const wchar_t*);
 extern "C" __declspec(dllimport) int __stdcall WritePrivateProfileStringW(const wchar_t*, const wchar_t*, const wchar_t*,
                                                                          const wchar_t*);
+#endif
 
 namespace {
 

@@ -27,6 +27,9 @@
 #include "prod.h"
 #include "vgafont.h"
 #include "xbase.h"
+#ifndef RW_FS
+#define RW_FS(p) (p)  // the Linux build (linux/winlin.h) turns a Windows-style wide path into the real one
+#endif
 
 using namespace look;
 
@@ -56,12 +59,12 @@ std::wstring appDir(const wchar_t* sub) {
     return d;
 }
 std::string readFile(const std::wstring& p) {
-    std::ifstream f(p.c_str(), std::ios::binary);
+    std::ifstream f(RW_FS(p.c_str()), std::ios::binary);
     if (!f) return "";
     return std::string((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
 }
 bool writeFile(const std::wstring& p, const std::string& d) {
-    std::ofstream f(p.c_str(), std::ios::binary | std::ios::trunc);
+    std::ofstream f(RW_FS(p.c_str()), std::ios::binary | std::ios::trunc);
     if (!f) return false;
     f << d;
     return (bool)f;
@@ -779,7 +782,7 @@ private:
     void openViewer() {
         if (files.empty()) return;
         const FileEnt& f = files[std::clamp(fsel, 0, (int)files.size() - 1)];
-        std::ifstream in(filePath(f).c_str(), std::ios::binary);
+        std::ifstream in(RW_FS(filePath(f).c_str()), std::ios::binary);
         viewData.assign(65536, '\0');
         in.read(&viewData[0], (std::streamsize)viewData.size());
         viewData.resize((size_t)in.gcount());

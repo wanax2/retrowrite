@@ -5,6 +5,9 @@
 #include <thread>
 #include <vector>
 #include "util.h"
+#ifndef RW_FS
+#define RW_FS(p) (p)  // the Linux build (linux/winlin.h) turns a Windows-style wide path into the real one
+#endif
 
 namespace os2cmd {
 
@@ -64,13 +67,13 @@ bool WinFs::remove(const std::string& p) { return DeleteFileW(W(p).c_str()) != 0
 bool WinFs::rename(const std::string& a, const std::string& b) { return MoveFileExW(W(a).c_str(), W(b).c_str(), 0) != 0; }
 bool WinFs::copy(const std::string& a, const std::string& b) { return CopyFileW(W(a).c_str(), W(b).c_str(), FALSE) != 0; }
 bool WinFs::read(const std::string& p, std::string& data) {
-    std::ifstream f(W(p).c_str(), std::ios::binary);
+    std::ifstream f(RW_FS(W(p).c_str()), std::ios::binary);
     if (!f) return false;
     data.assign((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
     return true;
 }
 bool WinFs::write(const std::string& p, const std::string& data, bool append) {
-    std::ofstream f(W(p).c_str(), std::ios::binary | (append ? std::ios::app : std::ios::trunc));
+    std::ofstream f(RW_FS(W(p).c_str()), std::ios::binary | (append ? std::ios::app : std::ios::trunc));
     if (!f) return false;
     f << data;
     return (bool)f;

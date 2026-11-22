@@ -39,6 +39,11 @@
 #include "sheet.h"
 #include "util.h"
 
+std::unique_ptr<PmWin> makeOs2Game(const std::string& kind);  // games.cpp
+#ifndef RW_FS
+#define RW_FS(p) (p)  // the Linux build (linux/winlin.h) turns a Windows-style wide path into the real one
+#endif
+
 namespace {
 
 using namespace prod;
@@ -66,14 +71,14 @@ std::wstring prodDir() {
 }
 std::wstring pathIn(const std::wstring& name) { return prodDir() + L"\\" + name; }
 std::string readAll(const std::wstring& path) {
-    std::ifstream f(path.c_str(), std::ios::binary);
+    std::ifstream f(RW_FS(path.c_str()), std::ios::binary);
     if (!f) return "";
     return std::string((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
 }
 bool writeAll(const std::wstring& path, const std::string& data) {
     std::wstring tmp = path + L".tmp";
     {
-        std::ofstream f(tmp.c_str(), std::ios::binary);
+        std::ofstream f(RW_FS(tmp.c_str()), std::ios::binary);
         if (!f) return false;
         f << data;
         if (!f) return false;
@@ -104,6 +109,7 @@ enum Icon {
     IC_DATABASE, IC_SHEET, IC_CHART, IC_NOTEPAD, IC_STICKY, IC_CALC, IC_SEEK, IC_PULSE, IC_CLIP, IC_TUNE,
     IC_SYSEDIT, IC_EPM, IC_DOC, IC_LOOKS,
     IC_OS2WIN, IC_DOSWIN, IC_DRIVE, IC_CLOCK, IC_PALETTE, IC_INFO, IC_SHREDDER, IC_BOOK, IC_FILE, IC_DIR, IC_OS2FULL, IC_DOSFULL,
+    IC_CARDS, IC_REVERSI, IC_SCRAMBLE, IC_MAHJONGG, IC_CHESS,
 };
 const char* iconArt(int ic) {
     switch (ic) {
@@ -326,6 +332,91 @@ const char* iconArt(int ic) {
             "................"
             "................"
             "................"
+            "................"
+            "................";
+        case IC_CARDS: return
+            "................"
+            "..kkkkkkkk......"
+            "..kwwwwwwkkkkk.."
+            "..kwrwwwwkwwwk.."
+            "..kwwwwwwkwkwk.."
+            "..kwwrrwwkwwwk.."
+            "..kwrrrrwkwkwk.."
+            "..kwrrrrwkkkwk.."
+            "..kwwrrwwkwkwk.."
+            "..kwwwwwwkwwwk.."
+            "..kwwwwrwkwkwk.."
+            "..kwwwwwwkwwwk.."
+            "..kkkkkkkkkkkk.."
+            "................"
+            "................"
+            "................";
+        case IC_REVERSI: return
+            "................"
+            ".kkkkkkkkkkkkkk."
+            ".knnnnnnknnnnnk."
+            ".knnrrnnknbbnnk."
+            ".knrrrrnkbbbbnk."
+            ".knrrrrnkbbbbnk."
+            ".knnrrnnknbbnnk."
+            ".kkkkkkkkkkkkkk."
+            ".knnbbnnknrrnnk."
+            ".knbbbbnkrrrrnk."
+            ".knbbbbnkrrrrnk."
+            ".knnbbnnknrrnnk."
+            ".knnnnnnknnnnnk."
+            ".kkkkkkkkkkkkkk."
+            "................"
+            "................";
+        case IC_SCRAMBLE: return
+            "................"
+            ".kkkkkkkkkkkkkk."
+            ".kwwwkrrrkwwwkk."
+            ".kwkwkrkrkwkwkk."
+            ".kwwwkrrrkwwwkk."
+            ".kkkkkkkkkkkkkk."
+            ".krrrkwwwkrrrkk."
+            ".krkrkwkwkrkrkk."
+            ".krrrkwwwkrrrkk."
+            ".kkkkkkkkkkkkkk."
+            ".kwwwkrrrkGGGkk."
+            ".kwkwkrkrkGGGkk."
+            ".kwwwkrrrkGGGkk."
+            ".kkkkkkkkkkkkkk."
+            "................"
+            "................";
+        case IC_MAHJONGG: return
+            "................"
+            "...kkkkkkkk....."
+            "...kyyyyyykoo..."
+            "...kyrrrrykoo..."
+            "...kyyrryykoo..."
+            "...kyyrryykoo..."
+            "...kyyyyyykoo..."
+            "...kynnnnykoo..."
+            "...kynyynykoo..."
+            "...kynnnnykoo..."
+            "...kyyyyyykoo..."
+            "...kkkkkkkkoo..."
+            "....ooooooooo..."
+            "....ooooooooo..."
+            "................"
+            "................";
+        case IC_CHESS: return
+            "................"
+            "......kkkk......"
+            ".....kwwwwk....."
+            ".....kwwwwk....."
+            "......kwwk......"
+            ".....kwwwwk....."
+            "......kwwk......"
+            "......kwwk......"
+            ".....kwwwwk....."
+            ".....kwwwwk....."
+            "....kwwwwwwk...."
+            "...kwwwwwwwwk..."
+            "...kwwwwwwwwk..."
+            "...kkkkkkkkkk..."
             "................"
             "................";
         case IC_CALC: return
@@ -4860,7 +4951,8 @@ public:
                           {U"Master Help Index", IC_BOOK, 24, 180, [this] { open("helpindex", 0); }},
                           {U"OS/2 Window", IC_OS2WIN, 24, 260, [this] { open("os2win", 0); }},
                           {U"Shredder", IC_SHREDDER, 24, 340, [this] { open("shredder", 0); }},
-                          {U"Looks", IC_LOOKS, 24, 420, [this] { A.openLookPicker(); }}};
+                          {U"Looks", IC_LOOKS, 24, 420, [this] { A.openLookPicker(); }},
+                          {U"Games", IC_FOLDER, 120, 20, [this] { open("games", 0); }}};
         else
             desk.icons = {{U"Productivity", IC_FOLDER, 24, 20, [this] { open("folder", 0); }},
                           {U"Daily Planner", IC_DAILY, 24, 100, [this] { open("daily", 0); }},
@@ -5014,7 +5106,11 @@ private:
         // the system folders
         static const std::map<std::string, std::pair<std::u32string, std::vector<FolderItem>>> folders = {
             {"os2system", {U"OS/2 System", {{U"Command Prompts", IC_FOLDER, "cmdprompts"}, {U"Productivity", IC_FOLDER, "folder"},
-                                             {U"System Setup", IC_FOLDER, "setup"}, {U"Drives", IC_DRIVE, "drives"}}}},
+                                             {U"System Setup", IC_FOLDER, "setup"}, {U"Games", IC_FOLDER, "games"},
+                                             {U"Drives", IC_DRIVE, "drives"}}}},
+            {"games", {U"Games", {{U"Klondike Solitaire", IC_CARDS, "klondike"}, {U"Mahjongg Solitaire", IC_MAHJONGG, "mahjongg"},
+                                  {U"OS/2 Chess", IC_CHESS, "chess"}, {U"Reversi", IC_REVERSI, "reversi"},
+                                  {U"Scramble", IC_SCRAMBLE, "scramble"}}}},
             {"cmdprompts", {U"Command Prompts", {{U"OS/2 Window", IC_OS2WIN, "os2win"}, {U"OS/2 Full Screen", IC_OS2FULL, "os2full"},
                                                  {U"DOS Window", IC_DOSWIN, "doswin"}, {U"DOS Full Screen", IC_DOSFULL, "dosfull"}}}},
             {"setup", {U"System Setup", {{U"System Clock", IC_CLOCK, "clock"}, {U"Color Palette", IC_PALETTE, "palette"},
@@ -5035,6 +5131,17 @@ private:
                 }
             auto fw = std::make_unique<FolderWin>(X, "drives", U"Drives", v, PmRect{-1, -1, 480, 240});
             desk.add(std::move(fw));
+            return;
+        }
+        if (auto gw = makeOs2Game(kind)) {  // the Games folder (games.cpp)
+            if (PmWin* have = desk.find(kind)) {
+                desk.activate(have);
+                return;
+            }
+            static const std::map<std::string, int> gameIcon = {{"klondike", IC_CARDS}, {"mahjongg", IC_MAHJONGG}, {"chess", IC_CHESS},
+                                                                {"reversi", IC_REVERSI}, {"scramble", IC_SCRAMBLE}};
+            gw->icon = gameIcon.at(kind);
+            desk.add(std::move(gw));
             return;
         }
         auto fit = folders.find(kind);
