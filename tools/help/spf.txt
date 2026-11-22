@@ -1,0 +1,25 @@
+TITLE: SPF/PC 2 (1987)
+F1: yes
+
+SPF/PC, from Command Technology Corporation, brought ISPF - the editor
+of IBM's MVS mainframes - to the PC, so programmers could use the same
+screens and commands on both.
+
+## In RetroWrite
+"EDIT ---- file ---- COLUMNS 001 072" heads the screen, with messages
+at its right end; "COMMAND ===>" is the command line, and each line has
+its six-digit number in the line command field. Type line commands over
+the numbers and press Enter: I or In (insert), D, Dn, DD...DD (delete),
+R, Rn, RR...RR (repeat), C/CC or M/MM with A (after) or B (before), UC
+and LC (case), > and < (shift). Down from the command line goes to the
+first line command field; Home goes back. Built from what is remembered
+of SPF/PC, after it.
+
+## Keys
+FIND text [NEXT|PREV|FIRST|LAST|ALL]    F5 RFIND
+CHANGE old new [ALL]                     F6 RCHANGE
+LOCATE n   TOP   BOTTOM   UP n   DOWN n   RESET
+SORT [A|D]   COPY file   SAVE   END (F3)   CANCEL
+UC / LC      PRINT       HELP (F1)
+F7/F8  up / down a page    F10/F11  left / right
+F12  retrieve the last command   F2  split / join a line

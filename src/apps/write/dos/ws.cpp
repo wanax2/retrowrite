@@ -55,6 +55,45 @@ const WSScheme kWS[] = {
 const int kNumWS = (int)(sizeof kWS / sizeof kWS[0]);
 
 // ---------------------------------------------------------------- menus (~x~ = highlighted)
+// WordStar 7 (1992): the pull-down menus; each item runs the classic keystrokes shown beside it
+struct WS7Item {
+    const char* label;  // "~O~pen/Switch..."; nullptr = separator
+    const char* keys;   // "^KD"
+};
+struct WS7Menu {
+    const char* title;
+    std::vector<WS7Item> items;
+};
+const std::vector<WS7Menu>& ws7Menus() {
+    static const std::vector<WS7Menu> m = {
+        {"~F~ile", {{"~O~pen/Switch...", "^KR"}, {"~S~ave", "^KS"}, {"Save ~a~nd Close", "^KD"}, {"Sa~v~e and Exit", "^KX"},
+                    {"A~b~andon Changes", "^KQ"}, {nullptr, nullptr}, {"~P~rint...", "^KP"}, {nullptr, nullptr},
+                    {"~C~opy...", "^KO"}, {"~D~elete...", "^KJ"}, {"~R~ename...", "^KE"}, {"C~h~ange Drive/Directory...", "^KL"},
+                    {"~F~ile List", "^KF"}, {nullptr, nullptr}, {"E~x~it WordStar", "^KX"}}},
+        {"~E~dit", {{"~U~ndo", "^U"}, {nullptr, nullptr}, {"Mark Block ~B~eginning", "^KB"}, {"Mark Block ~E~nd", "^KK"},
+                    {"~C~opy Block", "^KC"}, {"~M~ove Block", "^KV"}, {"~D~elete Block", "^KY"}, {"~W~rite Block to File...", "^KW"},
+                    {"Co~l~umn Block Mode", "^KN"}, {"~H~ide/Display Block", "^KH"}, {nullptr, nullptr},
+                    {"~F~ind...", "^QF"}, {"Find and ~R~eplace...", "^QA"}, {"~N~ext Find", "^L"}, {nullptr, nullptr},
+                    {"Go to ~P~age...", "^QI"}, {"Go to Beginning of Fi~l~e", "^QR"}, {"Go to End of File", "^QC"}}},
+        {"~V~iew", {{"~C~ommand Tags", "^OD"}, {"~P~age Breaks", "^OP"}, {"~R~uler Line", "^OT"}, {nullptr, nullptr},
+                    {"~F~ollow File (Tail)", "^QT"}, {"~H~elp Level...", "^JH"}}},
+        {"~I~nsert", {{"~F~ile...", "^KR"}, {"~P~age Break", "^ENTER"}, {"~N~ote (Footnote)", "^PF"}}},
+        {"~S~tyle", {{"~B~old", "^PB"}, {"~U~nderline", "^PS"}, {"~I~talics", "^PY"}, {"~S~trikeout", "^PX"},
+                     {"Su~b~script", "^PV"}, {"Su~p~erscript", "^PT"}, {"~D~ouble Strike", "^PD"}}},
+        {"~L~ayout", {{"~C~enter Line", "^OC"}, {"~A~lign Paragraph", "^B"}, {"~J~ustification", "^OJ"}, {nullptr, nullptr},
+                      {"~L~eft Margin...", "^OL"}, {"~R~ight Margin...", "^OR"}, {"Release ~M~argins", "^OX"},
+                      {"Set ~T~ab...", "^OI"}, {"C~l~ear Tab...", "^ON"}, {"~P~aragraph Tab", "^OG"},
+                      {"Ruler ~F~rom Text", "^OF"}, {nullptr, nullptr}, {"Page ~S~etup...", "^OU"}}},
+        {"~U~tilities", {{"~S~pelling Check", "^QL"}, {"~T~hesaurus", "^QJ"}, {"~W~ord Count", "^K?"}, {nullptr, nullptr},
+                         {"~M~ailMerge...", "^KM"}, {"Run ~D~OS Command...", "^KF"}, {nullptr, nullptr},
+                         {"~R~evisions...", "^OK"}, {"~O~utline...", "^OO"}, {"~B~ackups...", "^OB"}}},
+        {"~W~indow", {{"~S~witch Document", "^KR"}, {"Word ~W~rap", "^OW"}}},
+        {"~H~elp", {{"~H~elp", "^J"}, {"Help ~L~evel...", "^JH"}, {"~S~tatus Line", "^JS"}, {"~F~lag Characters", "^JF"},
+                    {nullptr, nullptr}, {"~A~bout WordStar 7...", "ABOUT"}}},
+    };
+    return m;
+}
+
 const char* kMainMenu[] = {
     "                     < < <   M A I N   M E N U   > > >",
     "  --Cursor Movement--       | -Delete- | -Miscellaneous- | -Other Menus-",
@@ -221,15 +260,15 @@ struct CellInfo {
 
 class WSTheme : public Theme {
 public:
-    explicit WSTheme(App& a) : A(a) {}
+    explicit WSTheme(App& a, bool seven = false) : A(a), v7(seven) {}
     ~WSTheme() override {
         if (noteEd && !A.eds.empty()) finishNote(true);  // switching looks keeps the footnote
     }
-    const wchar_t* name() const override { return L"WordStar 3.3"; }
+    const wchar_t* name() const override { return v7 ? L"WordStar 7" : L"WordStar 3.3"; }
 
     void onActivate() override {
         Editor& e = E();
-        if (e.doc->empty() && !e.doc->dirty && e.doc->path.empty() && A.eds.size() == 1) enterNoFile();
+        if (!v7 && e.doc->empty() && !e.doc->dirty && e.doc->path.empty() && A.eds.size() == 1) enterNoFile();
         else noFile = false;
         pr = WPrompt{};
         prefix = 0;
@@ -240,7 +279,7 @@ public:
         }
         loadDir();
     }
-    bool idle() const override { return pr.type == WPrompt::NONE && !prefix && mode == M_EDIT && !noFile && !msgWait; }
+    bool idle() const override { return pr.type == WPrompt::NONE && !prefix && mode == M_EDIT && !noFile && !msgWait && mOpen < 0; }
 
     bool requestClose() override {
         pr = WPrompt{};
@@ -255,6 +294,7 @@ public:
         Editor& e = *A.eds[i];
         A.ignoreDiskChange(e);
         noFile = false;
+        mOpen = -1;
         askKey(U("FILE ") + wsName(e) + U(" WAS CHANGED BY ANOTHER PROGRAM.") +
                    (e.doc->dirty ? U(" YOUR EDITS WOULD BE LOST.") : U("")) +
                    U("\nR  reload it     F  follow it (reload whenever it grows)     K  keep this copy"),
@@ -306,6 +346,20 @@ public:
             return;
         }
         msg.clear();
+        if (v7 && mOpen >= 0) {
+            menuKey7(k);
+            eatChar = true;
+            return;
+        }
+        if (v7 && pr.type == WPrompt::NONE && mode == M_EDIT && !prefix && !noFile && k.alt && !k.ctrl && k.vk >= 'A' && k.vk <= 'Z') {
+            const auto& m = ws7Menus();
+            for (int i = 0; i < (int)m.size(); ++i)
+                if (hot7(m[i].title) == (char)k.vk) {
+                    openMenu7(i);
+                    eatChar = true;
+                    return;
+                }
+        }
         if (pr.type != WPrompt::NONE) {
             promptKey(k);
             return;
@@ -340,6 +394,7 @@ public:
     }
 
     void onMouse(int x, int y, MouseEv ev) override {
+        if (v7 && mouse7(x, y, ev)) return;
         if (noFile || mode != M_EDIT || pr.type != WPrompt::NONE || prefix) return;
         Editor& e = E();
         if (y < textY || y >= textY + textRows || x >= W - 1) return;
@@ -368,6 +423,8 @@ public:
 
 private:
     App& A;
+    const bool v7;           // WordStar 7: menu bar, the status line under it, its function keys
+    int mOpen = -1, mSel = 0;  // WordStar 7: the open pull-down menu and its highlighted item
     enum Mode { M_EDIT, M_HELPPAGE, M_SPELL, M_THES } mode = M_EDIT;
     bool noFile = true;
     bool showDir = true;
@@ -433,7 +490,184 @@ private:
     }
 
     Editor& E() { return noteEd ? *noteEd : A.ed(); }
-    const WSScheme& sch() const { return kWS[std::clamp(A.set.wsColors, 0, kNumWS - 1)]; }
+    const WSScheme& sch() const {
+        if (v7) return kWS[std::clamp(A.opt("ws7.colors", 3), 0, kNumWS - 1)];
+        return kWS[std::clamp(A.set.wsColors, 0, kNumWS - 1)];
+    }
+
+    // ------------------------------------------------------------ WordStar 7 menus
+    static char hot7(const char* t) {
+        const char* h = strchr(t, '~');
+        return h ? (char)toupper((unsigned char)h[1]) : 0;
+    }
+    static int len7(const char* t) {
+        int n = 0;
+        for (; *t; ++t) if (*t != '~') ++n;
+        return n;
+    }
+    int barX7(int i) const {
+        int x = 1;
+        for (int j = 0; j < i; ++j) x += len7(ws7Menus()[j].title) + 2;
+        return x;
+    }
+    void barColors7(uint8_t& bar, uint8_t& hot, uint8_t& sel, uint8_t& selHot) const {
+        bool mono = (sch().text & 0xF0) == 0;
+        bar = AT(BLACK, LIGHTGRAY);
+        hot = mono ? AT(WHITE, LIGHTGRAY) : AT(RED, LIGHTGRAY);
+        sel = AT(WHITE, BLACK);
+        selHot = mono ? AT(WHITE, BLACK) : AT(LIGHTRED, BLACK);
+    }
+    int text7(Screen& s, int x, int y, const char* t, uint8_t a, uint8_t ha) {
+        int n = 0;
+        bool h = false;
+        for (; *t; ++t) {
+            if (*t == '~') { h = !h; continue; }
+            s.put(x + n++, y, (char32_t)(unsigned char)*t, h ? ha : a);
+        }
+        return n;
+    }
+    void drawBar7(Screen& s) {
+        uint8_t bar, hot, sel, selHot;
+        barColors7(bar, hot, sel, selHot);
+        s.fill(0, 0, W, 1, U' ', bar);
+        const auto& m = ws7Menus();
+        for (int i = 0; i < (int)m.size(); ++i) {
+            int x = barX7(i);
+            bool on = mOpen == i;
+            if (on) s.fill(x - 1, 0, len7(m[i].title) + 2, 1, U' ', sel);
+            text7(s, x, 0, m[i].title, on ? sel : bar, on ? selHot : hot);
+        }
+        if (mOpen < 0) return;
+        const WS7Menu& M = m[mOpen];
+        int lw = 0, kw = 0;
+        for (const WS7Item& it : M.items)
+            if (it.label) {
+                lw = std::max(lw, len7(it.label));
+                kw = std::max(kw, (int)strlen(it.keys));
+            }
+        int w = lw + kw + 6, h = (int)M.items.size() + 2;
+        int x = std::max(0, std::min(barX7(mOpen) - 1, W - w)), y = 1;
+        s.fill(x, y, w, h, U' ', bar);
+        s.box(x, y, w, h, bar, false);
+        for (int i = 0; i < (int)M.items.size(); ++i) {
+            const WS7Item& it = M.items[i];
+            int yy = y + 1 + i;
+            if (!it.label) {
+                s.put(x, yy, 0x251C, bar);
+                for (int k = x + 1; k < x + w - 1; ++k) s.put(k, yy, 0x2500, bar);
+                s.put(x + w - 1, yy, 0x2524, bar);
+                continue;
+            }
+            bool on = i == mSel;
+            uint8_t a = on ? sel : bar;
+            s.fill(x + 1, yy, w - 2, 1, U' ', a);
+            text7(s, x + 2, yy, it.label, a, on ? selHot : hot);
+            if (strcmp(it.keys, "ABOUT") != 0) s.text(x + w - 2 - (int)strlen(it.keys), yy, it.keys, a);
+        }
+        // shadow
+        if ((sch().text & 0xF0) != 0) s.shadow(x, y, w, h);
+    }
+    void openMenu7(int i) {
+        mOpen = i;
+        mSel = 0;
+        const auto& it = ws7Menus()[i].items;
+        while (mSel < (int)it.size() && !it[mSel].label) ++mSel;
+    }
+    void stepItem7(int d) {
+        const auto& it = ws7Menus()[mOpen].items;
+        int n = (int)it.size();
+        for (int k = 0; k < n; ++k) {
+            mSel = (mSel + d + n) % n;
+            if (it[mSel].label) return;
+        }
+    }
+    void menuKey7(const Key& k) {
+        int n = (int)ws7Menus().size();
+        switch (k.vk) {
+            case VK_ESCAPE: mOpen = -1; return;
+            case VK_LEFT: openMenu7((mOpen + n - 1) % n); return;
+            case VK_RIGHT: openMenu7((mOpen + 1) % n); return;
+            case VK_UP: stepItem7(-1); return;
+            case VK_DOWN: stepItem7(1); return;
+            case VK_RETURN: run7(ws7Menus()[mOpen].items[mSel].keys); return;
+            default: break;
+        }
+        if (k.vk >= 'A' && k.vk <= 'Z') {
+            if (k.alt) {
+                for (int i = 0; i < n; ++i)
+                    if (hot7(ws7Menus()[i].title) == (char)k.vk) { openMenu7(i); return; }
+                return;
+            }
+            const auto& it = ws7Menus()[mOpen].items;
+            for (int i = 0; i < (int)it.size(); ++i)
+                if (it[i].label && hot7(it[i].label) == (char)k.vk) {
+                    mSel = i;
+                    run7(it[i].keys);
+                    return;
+                }
+        }
+    }
+    bool mouse7(int x, int y, MouseEv ev) {
+        if (noFile || pr.type != WPrompt::NONE) return false;
+        if (mOpen >= 0) {
+            const WS7Menu& M = ws7Menus()[mOpen];
+            int lw = 0, kw = 0;
+            for (const WS7Item& it : M.items)
+                if (it.label) {
+                    lw = std::max(lw, len7(it.label));
+                    kw = std::max(kw, (int)strlen(it.keys));
+                }
+            int w = lw + kw + 6, bx = std::max(0, std::min(barX7(mOpen) - 1, W - w));
+            int i = y - 2;
+            if (x > bx && x < bx + w - 1 && i >= 0 && i < (int)M.items.size()) {
+                if (M.items[i].label) {
+                    mSel = i;
+                    if (ev == ME_UP || ev == ME_DBL) run7(M.items[i].keys);
+                }
+                return true;
+            }
+            if (ev == ME_DOWN && y != 0) { mOpen = -1; return true; }
+        }
+        if (y == 0 && (ev == ME_DOWN || ev == ME_RDOWN)) {
+            const auto& m = ws7Menus();
+            for (int i = 0; i < (int)m.size(); ++i) {
+                int bx = barX7(i);
+                if (x >= bx - 1 && x <= bx + len7(m[i].title)) {
+                    if (mOpen == i) mOpen = -1;
+                    else openMenu7(i);
+                    return true;
+                }
+            }
+            mOpen = -1;
+            return true;
+        }
+        return mOpen >= 0;
+    }
+    // run a menu item: its WordStar keystrokes, as if typed
+    void run7(const char* keys) {
+        mOpen = -1;
+        if (strcmp(keys, "ABOUT") == 0) {
+            info(U("WORDSTAR 7 - look, after WordStar International's WordStar 7.0 (1992).  RetroWrite"));
+            return;
+        }
+        if (strcmp(keys, "^ENTER") == 0) {
+            E().hardPage();
+            return;
+        }
+        std::string t = keys;
+        for (size_t i = 0; i < t.size(); ++i) {
+            Key k;
+            if (t[i] == '^' && i + 1 < t.size()) {
+                k.vk = (unsigned char)t[++i];
+                k.ctrl = true;
+            } else {
+                k.vk = t[i] == '?' ? 0xBF : (unsigned char)t[i];
+            }
+            onKey(k);
+            if (k.vk == 0xBF) onChar(U'?');
+            eatChar = false;
+        }
+    }
     bool isNondoc(const Editor& e) const {
         if (nondoc.count(e.doc.get())) return true;
         std::wstring ext = extOf(e.doc->path);
@@ -693,7 +927,9 @@ private:
 
     void drawFKeys(Screen& s) {
         const WSScheme& C = sch();
-        static const char* lab[] = {"HELP", "UNDO", "UNDLIN", "BOLD", "DELLIN", "DELWRD", "REFORM", "CENTER", "BEGBLK", "ENDBLK"};
+        static const char* lab3[] = {"HELP", "UNDO", "UNDLIN", "BOLD", "DELLIN", "DELWRD", "REFORM", "CENTER", "BEGBLK", "ENDBLK"};
+        static const char* lab7[] = {"Help", "Undo", "Undrln", "Bold", "DelLin", "DelWrd", "Align", "Ruler", "Save", "Done"};
+        const char** lab = v7 ? lab7 : lab3;
         int y = H - 1;
         s.fill(0, y, W, 1, U' ', C.text);
         int x = 0, slot = std::max(8, W / 10);
@@ -734,9 +970,24 @@ private:
         if (e.tracking()) st += U("REV-MARK ");
         if (!e.overwrite) st += U("INSERT ON");
         if (e.doc->dirty && !noteEd) st += U("  *");
-        s.text(0, 0, st, C.text, W);
+        int sy = 0;
+        if (v7 && !noteEd) {
+            // WordStar 7: "C:\LETTER.WS  P1 L1 C1 1.00"  Insert Align" on the line under the menu bar
+            sy = 1;
+            char ins[16];
+            snprintf(ins, sizeof ins, "%.2f\"", (displayCol(e, e.cur)) / 10.0 + 1.0);
+            st = prefixLabel() + (e.doc->path.empty() ? U("UNTITLED") : upper(fromW(e.doc->path)));
+            st += U("  P") + itou(v.page) + U(" L") + itou(v.lineInPage) + U(" C") + itou(col) + U(" ") + U(ins);
+            while (st.size() < 52) st += U' ';
+            st += e.overwrite ? U("       ") : U("Insert ");
+            st += U("Align");
+            if (colMode) st += U(" Column");
+            if (e.doc->dirty) st += U(" *");
+        } else if (v7) sy = 1;
+        s.fill(0, sy, W, 1, U' ', v7 ? C.inv : C.text);
+        s.text(0, sy, st, v7 ? C.inv : C.text, W);
         std::u32string enc = (e.doc->fmt == FMT_TXT || e.doc->follow) ? A.encLabel(e) : U("");
-        if (!enc.empty() && (int)(st.size() + enc.size() + 2) < W) s.text(W - (int)enc.size() - 1, 0, enc, C.dim);
+        if (!enc.empty() && (int)(st.size() + enc.size() + 2) < W) s.text(W - (int)enc.size() - 1, sy, enc, v7 ? C.inv : C.dim);
     }
 
     std::u32string prefixLabel() const {
@@ -932,7 +1183,7 @@ private:
         e.colSel = colMode;
         setLayout(e);
         e.ensureLayout();
-        int y = 1;
+        int y = v7 ? 2 : 1;
         // menu area: prompt, prefix menu or main menu
         int pRows = drawPrompt(s, y);
         if (pRows) y += pRows;
@@ -943,7 +1194,7 @@ private:
             const char** m = prefix == 'K' ? kBlockMenu : prefix == 'Q' ? kQuickMenu : prefix == 'O' ? kOnscreenMenu
                            : prefix == 'P' ? kPrintMenu : kHelpMenu;
             y += drawMenu(s, y, m);
-        } else if (A.set.wsHelp >= 3) {
+        } else if (A.set.wsHelp >= 3 && !v7) {  // WordStar 7: the menu bar takes the main menu's place
             y += drawMenu(s, y, kMainMenu);
         }
         if (!msg.empty()) {
@@ -1065,6 +1316,7 @@ private:
         }
         drawStatus(s);
         drawFKeys(s);
+        if (v7) drawBar7(s);
     }
 
     static bool knownDot(const Para& P) {
@@ -1557,9 +1809,12 @@ private:
                 case 5: e.delLine(); break;
                 case 6: e.delWordRight(); break;
                 case 7: reform(); break;
-                case 8: e.setAlign(AL_CENTER); break;
-                case 9: prefixCmd('K', U'B'); break;
-                case 10: prefixCmd('K', U'K'); break;
+                case 8:
+                    if (v7) prefixCmd('O', U'T');
+                    else e.setAlign(AL_CENTER);
+                    break;
+                case 9: prefixCmd('K', v7 ? U'S' : U'B'); break;
+                case 10: prefixCmd('K', v7 ? U'D' : U'K'); break;
             }
         }
     }
@@ -2772,3 +3027,4 @@ private:
 }  // namespace
 
 Theme* makeWSTheme(App& a) { return new WSTheme(a); }
+Theme* makeWS7Theme(App& a) { return new WSTheme(a, true); }

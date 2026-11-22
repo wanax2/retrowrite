@@ -29,6 +29,8 @@
 namespace wwiv {
 
 const char* const kVersion = "WWIV v4.12";
+// Bbs::flavor: the BBS program a call is run as (flavsess.cpp); 0 = WWIV or PCBoard (Bbs::pcb)
+enum { FL_NONE = 0, FL_VISIONX, FL_TELEGARD, FL_RENEGADE, FL_WILDCAT };
 
 // keys from the local keyboard that aren't characters: K_EXT + the BIOS scan code, as WWIV read
 // them (a zero, then the scan code)
@@ -316,6 +318,7 @@ public:
     void input(int c, bool local);       // a key / byte
     bool running() const { return run; }
     bool pcb = false;                    // run calls as PCBoard 14.5 (pcbsess.cpp); set before start()
+    int flavor = 0;                      // FL_VISIONX ... : run calls as that program (flavsess.cpp)
 
     // the local screen, as WWIV wrote it: 25 rows of 80 cells (character | attribute << 8)
     const uint16_t* cells() const;

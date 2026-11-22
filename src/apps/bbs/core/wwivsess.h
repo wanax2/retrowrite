@@ -471,6 +471,28 @@ private:
     void pcbView();
     void pcbWrite();
     void pcbGoodbye(bool fast);
+
+    // ---------------------------------------------------------------- flavsess.cpp: ViSiON-X, Telegard, Renegade, Wildcat!
+    bool flBottom = false;              // the status line at the bottom of the sysop's screen
+    bool flMenuShown = false;
+    int flMenuId = 0;                   // 0 main, 1 messages, 2 files, 3 e-mail
+    const char* flName() const;
+    const char* flVersion() const;
+    void flMain();
+    void flWfc();
+    void flWfcScreen();
+    void flStatus();
+    void flColor(int a);
+    std::string flAsk(const std::string& s, int len, bool upper);
+    std::string flSecret(const std::string& s);
+    int flMinutes();
+    bool flCheckPw(int un);
+    void flGetuser();
+    void flShowMenu();
+    void flCommand();
+    void flAskArea(bool files);
+    void flTextFile(const std::string& name, const std::string& title, bool add, int maxLines);
+    void flAction(int a);
 };
 
 }  // namespace wwiv

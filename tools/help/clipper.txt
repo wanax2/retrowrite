@@ -1,0 +1,20 @@
+TITLE: Clipper Summer '87 (1987)
+F1: yes
+
+Clipper, from Nantucket, compiled dBASE III programs into stand-alone
+.EXE files, so they ran without dBASE and much faster. Summer '87 was
+the release that most dBASE programmers knew.
+
+## In RetroWrite
+This look is a DOS prompt with Clipper's way of working: write a .PRG
+program, compile it with CLIPPER, link it with PLINK86, then run it by
+name. The programs run on the engine behind the dBASE III PLUS look, so
+the dBASE language works: ? and @...SAY/GET, READ, DO WHILE, IF and DO
+CASE, USE, LIST, REPLACE, INDEX, procedures and parameters.
+
+## Keys
+PE name         edit NAME.PRG (Ctrl+W saves, Esc leaves)
+CLIPPER name    compile NAME.PRG into NAME.OBJ
+PLINK86 FI name link NAME.OBJ into NAME.EXE
+NAME            run the linked program
+DIR, TYPE file, CLS, EXIT

@@ -460,11 +460,7 @@ private:
             return;
         }
         sockaddr_in from = {};
-#ifdef RW_LINUX
-        socklen_t fl = sizeof from;
-#else
         int fl = sizeof from;
-#endif
         SOCKET s = accept(ls_, (sockaddr*)&from, &fl);
         closesocket(ls_);
         ls_ = INVALID_SOCKET;

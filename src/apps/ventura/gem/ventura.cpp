@@ -30,9 +30,6 @@
 #include "gem.h"
 #include "util.h"
 #include "vp.h"
-#ifdef RW_LINUX
-bool rwLoadPicture(const wchar_t* path, int& w, int& h, std::vector<uint32_t>& px);  // linux/picture_linux.cpp
-#endif
 
 using vp::Article;
 using vp::Chapter;
@@ -120,11 +117,6 @@ struct Picture {
     bool ok = false;
 };
 bool loadPicture(const std::wstring& path, Picture& out) {
-#ifdef RW_LINUX  // no Windows Imaging Component: linux/picture_linux.cpp decodes PNG, JPEG, BMP and GIF
-    out = Picture();
-    out.ok = rwLoadPicture(path.c_str(), out.w, out.h, out.px);
-    return out.ok;
-#else
     out = Picture();
     CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     IWICImagingFactory* fac = nullptr;
@@ -162,7 +154,6 @@ bool loadPicture(const std::wstring& path, Picture& out) {
     if (dec) dec->Release();
     fac->Release();
     return ok;
-#endif
 }
 // a 24-bit BMP of the sample's picture: hills under a sun, drawn here
 bool writeSampleBmp(const std::wstring& path) {

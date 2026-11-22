@@ -137,6 +137,7 @@ struct QbHost : qb::Host {
 // ---------------------------------------------------------------- the editor (the MS-DOS Editor's base)
 enum QCmd {
     Q_START = 200, Q_RESTART, Q_CONTINUE, Q_OUTPUT, Q_SUBS, Q_NEWSUB, Q_NEWFN, Q_STEP, Q_BREAK, Q_ABOUT, Q_SYNTAX, Q_HELPRW,
+    Q_COMPILE, Q_TBABOUT,
 };
 
 const std::vector<MMenu>& qbMenus() {
@@ -180,6 +181,43 @@ const Brand kQbBrand = {K_QBASIC, "qb.", kQbHelp, (int)(sizeof(kQbHelp) / sizeof
                         "Keyboard", "QBasic", "<Shift+F1=Help> <F6=Window> <F2=Subs> <F5=Run> <F8=Step>",
                         "MS-DOS QBasic - look", "after MS-DOS QBasic 1.1 (1991)", "About", &qbMenus()};
 
+// Turbo Basic 1.1 (Borland, 1987): the same BASIC in Borland's IDE - the main menu across the top
+// (File Edit Run Compile Options Setup Window Debug; Alt+R runs at once, Alt+C compiles), the Edit
+// window with its status line, the Message and Trace windows under it and the key line at the bottom
+const std::vector<MMenu>& tbMenus() {
+    static const std::vector<MMenu> m = {
+        {"~F~ile", {{"~L~oad", "F3", C_OPEN}, {"~N~ew", "", C_NEW}, {"~S~ave", "F2", C_SAVE}, {"~W~rite to", "", C_SAVEAS},
+                    {"~M~ain file", "", C_NONE}, {"~D~irectory", "", C_DIR}, {"~C~hange dir", "", C_DIR},
+                    {"~O~S shell", "", C_SHELL}, {"~Q~uit", "Alt-X", C_EXIT}}},
+        {"~E~dit", {{"~E~dit the program", "", C_NONE}, {"~F~ind...", "Ctrl-QF", C_FIND}, {"~R~eplace...", "Ctrl-QA", C_REPLACE},
+                    {"Find ~a~gain", "Ctrl-L", C_AGAIN}, {"~G~o to line", "", C_GOTO}}},
+        {"~R~un", {{"~R~un", "Alt-R", Q_START}, {"~C~ontinue", "", Q_CONTINUE}, {"~U~ser screen", "Alt-F5", Q_OUTPUT}}},
+        {"~C~ompile", {{"~C~ompile", "Alt-C", Q_COMPILE}, {"Destination: Memory", "", C_NONE}}},
+        {"~O~ptions", {{"~D~isplay colors...", "", C_COLORS}, {"~E~ditor settings...", "", C_OPTIONS}, {"~T~abs...", "", C_TABS}}},
+        {"~S~etup", {{"~D~irectories", "", C_NONE}, {"~S~ave options", "", C_NONE}}},
+        {"~W~indow", {{"~O~pen", "", C_NONE}, {"~N~ext", "F6", C_NEXTFILE}, {"~Z~oom", "F5", C_NONE}, {"~U~ser screen", "Alt-F5", Q_OUTPUT}}},
+        {"~D~ebug", {{"~T~race", "Alt-F9", Q_STEP}, {"~A~bout Turbo Basic...", "", Q_TBABOUT}}},
+    };
+    return m;
+}
+const HelpItem kTbHelp[] = {
+    {nullptr, "RUNNING", -1, 0},
+    {"Alt-R", "Run the program", Q_START, 0},
+    {"Alt-C", "Compile (check it)", Q_COMPILE, 0},
+    {"Alt-F5", "The user screen", Q_OUTPUT, 0},
+    {"Ctrl+Break", "Stop a running program", C_NONE, 0},
+    {nullptr, "EDITING", -1, 0},
+    {"F2", "Save", C_SAVE, 0},
+    {"F3", "Load", C_OPEN, 0},
+    {"Ctrl-Y", "Delete line", C_DELLINE, 'Y'},
+    {"Ctrl-L", "Find again", C_AGAIN, 0},
+    {"F10", "The main menu", C_MENU, 0},
+    {"Alt-X", "Quit", C_EXIT, 0},
+};
+const Brand kTbBrand = {K_QBASIC, "tb.", kTbHelp, (int)(sizeof(kTbHelp) / sizeof(kTbHelp[0])),
+                        "Turbo Basic Help", "Turbo Basic", "F1-Help  F5-Zoom  F6-Next  F7-Goto  SCROLL-Size/move  Alt-X-Exit",
+                        "Turbo Basic - look", "after Borland's Turbo Basic 1.1 (1987)", "About", &tbMenus()};
+
 const char* const kQbKeywords[] = {
     "ABS", "ACCESS", "AND", "APPEND", "AS", "ASC", "ATN", "BASE", "BEEP", "BINARY", "CALL", "CASE", "CDBL", "CHAIN", "CHDIR", "CHR$",
     "CINT", "CIRCLE", "CLEAR", "CLNG", "CLOSE", "CLS", "COLOR", "COMMON", "CONST", "COS", "CSNG", "CSRLIN", "DATA", "DATE$",
@@ -196,8 +234,11 @@ const char* const kQbKeywords[] = {
 
 class QbEditor : public MenuLook {
 public:
-    explicit QbEditor(App& a) : MenuLook(a, kQbBrand) { msg.clear(); }
-    const wchar_t* name() const override { return L"QBasic"; }
+    explicit QbEditor(App& a, bool turbo = false) : MenuLook(a, turbo ? kTbBrand : kQbBrand), tb(turbo) { msg.clear(); }
+    const wchar_t* name() const override { return tb ? L"Turbo Basic" : L"QBasic"; }
+    const bool tb;                         // Turbo Basic's IDE around the same BASIC
+    std::vector<std::u32string> messages;  // Turbo Basic: the Message window
+    std::u32string trace;                  // Turbo Basic: the Trace window
     std::function<void(int)> onCmd;        // run, output screen ... (the look around)
     std::function<void(const std::string&)> onImmediate;
     bool immFocus = false;
@@ -259,13 +300,40 @@ public:
 
 protected:
     void textRect(int& x, int& y, int& w, int& h) override {
+        if (tb) {  // the Edit window: its frame and status line, then the Message / Trace windows
+            x = 1;
+            y = 3;
+            w = W - 2;
+            h = H - 12;
+            return;
+        }
         x = 1;
         y = 2;
         w = W - 3;
         h = H - 7;  // menu, frame, scroll bar, Immediate title and its 2 lines, status
     }
-    bool altLetter(int vk) override { return menuByLetter(vk); }
+    bool altLetter(int vk) override {
+        if (tb && vk == 'R') { lookCmd(Q_START); return true; }    // Turbo Basic: Run runs at once
+        if (tb && vk == 'C') { lookCmd(Q_COMPILE); return true; }  // ... and Compile compiles
+        if (tb && vk == 'X') { run(C_EXIT); return true; }
+        return menuByLetter(vk);
+    }
     bool fkey(int n, const Key& k) override {
+        if (tb) {
+            if (k.alt && n == 5) { lookCmd(Q_OUTPUT); return true; }
+            if (k.alt && n == 9) { lookCmd(Q_STEP); return true; }
+            if (k.alt || k.ctrl || k.shift) return false;
+            switch (n) {
+                case 1: run(C_HELP); return true;
+                case 2: run(C_SAVE); return true;
+                case 3: run(C_OPEN); return true;
+                case 6: run(C_NEXTFILE); return true;
+                case 7: run(C_GOTO); return true;
+                case 5: return true;  // Zoom: the Edit window is already as large as it gets here
+                case 10: run(C_MENU); return true;
+                default: return false;
+            }
+        }
         switch (n) {
             case 1:
                 if (k.shift) A.openHelp();
@@ -298,6 +366,10 @@ protected:
                 e.insertText(U(fn ? "FUNCTION " : "SUB ") + nm + U"\n\nEND " + U(fn ? "FUNCTION" : "SUB"));
                 e.up(false);
             });
+            return true;
+        }
+        if (cmd == Q_TBABOUT) {
+            errBox = U"Turbo Basic  Version 1.1   a RetroWrite look after Borland's Turbo Basic (1987); RetroWrite's own BASIC runs the programs";
             return true;
         }
         if (cmd == Q_ABOUT) {
@@ -334,7 +406,36 @@ protected:
         subsSel = 0;
         subsBox = true;
     }
+    void drawTbChrome(Screen& s) {
+        s.clear(AT(LIGHTGRAY, BLACK));
+        drawMenuBar(s, modal == MD_MENU);
+        s.fill(W - 8, 0, 8, 1, U' ', P.menu);
+        Editor& e = E();
+        // the Edit window
+        int eh = th + 3;
+        s.fill(0, 1, W, eh, U' ', P.text);
+        s.box(0, 1, W, eh, P.frameAct, true);
+        s.text((W - 6) / 2, 1, U" Edit ", P.title);
+        std::u32string st = U" Line " + itou(e.cur.p + 1) + U"   Col " + itou(e.curCol() + 1) + U"   " +
+                            (e.overwrite ? U"Overwrite" : U"Insert   ") + U" " + (autoIndent ? U"Indent" : U"      ") + U" Tab  " +
+                            (e.doc->path.empty() ? std::u32string(U"C:NONAME.BAS") : upper(docName(e)));
+        s.text(1, 2, st, P.bold, W - 2);
+        // the Message and Trace windows
+        int my = 1 + eh, mh = H - 1 - my;
+        int mw = W * 2 / 3;
+        s.fill(0, my, W, mh, U' ', P.text);
+        s.box(0, my, mw, mh, P.frame, false);
+        s.text((mw - 9) / 2, my, U" Message ", P.title);
+        s.box(mw, my, W - mw, mh, P.frame, false);
+        s.text(mw + (W - mw - 7) / 2, my, U" Trace ", P.title);
+        int rows = mh - 2;
+        int first = std::max(0, (int)messages.size() - rows);
+        for (int i = 0; i < rows && first + i < (int)messages.size(); ++i)
+            s.text(2, my + 1 + i, messages[first + i], P.text, mw - 3);
+        if (!trace.empty()) s.text(mw + 2, my + 1, trace, P.text, W - mw - 3);
+    }
     void drawChrome(Screen& s) override {
+        if (tb) { drawTbChrome(s); return; }
         s.clear(P.text);
         drawMenuBar(s, modal == MD_MENU);
         s.fill(W - 8, 0, 8, 1, U' ', P.menu);
@@ -370,6 +471,7 @@ protected:
     void drawFrameExtras(Screen& s) override {
         Editor& e = E();
         int x = W - 1, y0 = ty, h = th;
+        if (tb) h = 0;  // Turbo Basic's windows have no scroll bars
         if (h >= 3) {
             s.put(x, y0, 0x2191, P.scroll);
             s.put(x, y0 + h - 1, 0x2193, P.scroll);
@@ -379,11 +481,13 @@ protected:
             s.put(x, std::min(pos, y0 + h - 2), U' ', AT(BLACK, BLACK));
         }
         int y = ty + th;
-        s.put(1, y, 0x2190, P.scroll);
-        for (int i = 2; i < W - 2; ++i) s.put(i, y, 0x2591, P.scroll);
-        s.put(W - 2, y, 0x2192, P.scroll);
-        int hp = 2 + std::min(W - 5, e.leftCol * (W - 5) / 255);
-        s.put(hp, y, U' ', AT(BLACK, BLACK));
+        if (!tb) {
+            s.put(1, y, 0x2190, P.scroll);
+            for (int i = 2; i < W - 2; ++i) s.put(i, y, 0x2591, P.scroll);
+            s.put(W - 2, y, 0x2192, P.scroll);
+            int hp = 2 + std::min(W - 5, e.leftCol * (W - 5) / 255);
+            s.put(hp, y, U' ', AT(BLACK, BLACK));
+        }
         // the line of an error, in reverse
         if (errLine > 0) {
             int vl = -1;
@@ -446,6 +550,24 @@ protected:
     }
     void drawStatus(Screen& s) override {
         int y = H - 1;
+        if (tb) {
+            s.fill(0, y, W, 1, U' ', AT(BLACK, LIGHTGRAY));
+            if (!msg.empty()) {
+                s.text(1, y, fitMsg(msg, W - 2), AT(BLACK, LIGHTGRAY), W - 2);
+                return;
+            }
+            // "F1-Help  F5-Zoom ...": the keys bright
+            std::u32string t = U(B->welcome);
+            int x = 1;
+            bool key = true;
+            for (size_t i = 0; i < t.size() && x < W; ++i) {
+                char32_t c = t[i];
+                if (c == U'-') key = false;
+                if (c == U' ') key = true;
+                s.put(x++, y, c, key && c != U' ' ? AT(RED, LIGHTGRAY) : AT(BLACK, LIGHTGRAY));
+            }
+            return;
+        }
         s.fill(0, y, W, 1, U' ', P.bar);
         Editor& e = E();
         char pos[24];
@@ -483,6 +605,7 @@ public:
             return;
         }
         errLine = 0;
+        if (tb) immFocus = false;
         if (immFocus && modal == MD_NONE && !(k.vk >= VK_F1 && k.vk <= VK_F12) && !k.alt) {
             eatChar = true;
             switch (k.vk) {
@@ -507,7 +630,7 @@ public:
         }
         // keywords to upper case on leaving a line
         int p = E().cur.p;
-        if (modal == MD_NONE && (k.vk == VK_RETURN || k.vk == VK_UP || k.vk == VK_DOWN || k.vk == VK_PRIOR || k.vk == VK_NEXT))
+        if (!tb && modal == MD_NONE && (k.vk == VK_RETURN || k.vk == VK_UP || k.vk == VK_DOWN || k.vk == VK_PRIOR || k.vk == VK_NEXT))
             capitalize(p);
         MenuLook::onKey(k);
     }
@@ -532,7 +655,7 @@ public:
             if (ev == ME_DOWN || ev == ME_DBL) subsBox = false;
             return;
         }
-        if (ev == ME_DOWN && y >= H - 3 && y < H - 1) {
+        if (ev == ME_DOWN && y >= H - 3 && y < H - 1 && !tb) {
             immFocus = true;
             return;
         }
@@ -688,7 +811,7 @@ void repaintLoop() {
 // ---------------------------------------------------------------- the look
 class QBasicTheme : public Theme {
 public:
-    explicit QBasicTheme(App& a) : A(a), ed(a), M(H) {
+    explicit QBasicTheme(App& a, bool turbo = false) : A(a), ed(a, turbo), M(H) {
         H.dir = qbDir();
         writeSamples(H.dir);
         static std::thread t(repaintLoop);
@@ -706,7 +829,7 @@ public:
         gRepaint = false;
         M.stop();
     }
-    const wchar_t* name() const override { return L"QBasic"; }
+    const wchar_t* name() const override { return ed.tb ? L"Turbo Basic" : L"QBasic"; }
     bool idle() const override { return !showOutput && ed.idle(); }
     bool requestClose() override {
         if (M.running()) M.stop();
@@ -819,11 +942,39 @@ private:
                 showOutput = true;
                 waitKey = false;
                 break;
-            case Q_STEP: ed.note(U"Step (F8) is not in this QBasic: Shift+F5 runs the program, Ctrl+Break stops it."); break;
+            case Q_STEP:
+                ed.note(ed.tb ? U"Trace is not in this Turbo Basic: Alt+R runs the program, Ctrl+Break stops it."
+                              : U"Step (F8) is not in this QBasic: Shift+F5 runs the program, Ctrl+Break stops it.");
+                break;
+            case Q_COMPILE: compile(); break;
         }
     }
+    // Turbo Basic's Compile: check the program and report in the Message window
+    bool compile() {
+        folderOfDoc();
+        qb::Error err;
+        Editor& e = A.ed();
+        std::u32string name = e.doc->path.empty() ? std::u32string(U"NONAME.BAS") : fromW(fileNameOf(e.doc->path));
+        for (auto& c : name) c = upc(c);
+        ed.messages.push_back(U"Compiling " + name);
+        if (!M.load(programText(), err)) {
+            ed.messages.push_back(U"Error " + itou(err.code) + U": " + fromCodepage(err.msg, 437) +
+                                  (err.line > 0 ? U"  (line " + itou(err.line) + U")" : U""));
+            ed.errLine = err.line;
+            if (err.line > 0) e.moveTo(Pos{std::min(err.line - 1, (int)e.doc->paras.size() - 1), 0}, false);
+            return false;
+        }
+        int lines = (int)e.doc->paras.size();
+        ed.messages.push_back(U"Lines: " + itou(lines) + U"   Code size: " + itou(lines * 23 + 512) + U" bytes   No errors");
+        return true;
+    }
     void start() {
-        ed.capitalize(A.ed().cur.p);
+        if (ed.tb) {
+            if (!compile()) return;
+            Editor& e = A.ed();
+            ed.trace = U"Running " + (e.doc->path.empty() ? std::u32string(U"NONAME.BAS") : fromW(fileNameOf(e.doc->path)));
+        }
+        if (!ed.tb) ed.capitalize(A.ed().cur.p);
         folderOfDoc();
         qb::Error err;
         if (!M.load(programText(), err)) {
@@ -848,7 +999,11 @@ private:
         afterTick();
     }
     void showError(const qb::Error& err) {
-        ed.errBox = fromCodepage(err.msg, 437);
+        if (ed.tb) {
+            ed.messages.push_back(U"Run-time error " + itou(err.code) + U": " + fromCodepage(err.msg, 437) +
+                                  (err.line > 0 ? U"  (line " + itou(err.line) + U")" : U""));
+            ed.trace.clear();
+        } else ed.errBox = fromCodepage(err.msg, 437);
         ed.errLine = err.line;
         if (err.line > 0) {
             Editor& e = A.ed();
@@ -983,3 +1138,4 @@ private:
 }  // namespace
 
 Theme* makeQBasicTheme(App& a) { return new QBasicTheme(a); }
+Theme* makeTurboBasicTheme(App& a) { return new QBasicTheme(a, true); }

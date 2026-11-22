@@ -1,0 +1,23 @@
+TITLE: Professional Write 2 (1989)
+F1: yes
+
+Professional Write, from Software Publishing Corporation, followed
+PFS:Write as the company's everyday word processor. Version 2 added
+pull-down menus to the plain typing screen, with a spelling checker,
+a thesaurus, mail merge and simple lines and boxes.
+
+## In RetroWrite
+This look is built from what is remembered of Professional Write's
+screen rather than from a copy of it. The typing screen is blue, with
+the menu bar and a clock on the top line, the function keys and the
+document, page, line and column at the bottom. F10, or Alt and a menu's
+letter, opens the menus (File, Edit, Print, Spell, Options, Help);
+clicking a function key label runs it.
+
+## Keys
+F1  help          F2  print          F3  copy the block
+F4  delete line   F5  underline      F6  boldface
+F7  find          F8  save           F9  check spelling
+F10  the menu bar
+Ctrl+U  undo      Ctrl+B  bold       Alt+G  get a file
+Alt+T  thesaurus  Alt+R  replace     Shift+arrows  highlight

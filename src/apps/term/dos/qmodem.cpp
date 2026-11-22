@@ -1891,7 +1891,179 @@ protected:
     }
 };
 
+// ==================================================================== Crosstalk XVI
+// Crosstalk XVI (Microstuf, 1983-86): the terminal fills the screen; Esc (the attention key) brings
+// up the status screen - the session's settings in Crosstalk's two-letter style (NAme, NUmber,
+// SPeed, PArity, DUplex, EMulate, CApture ...) - and the "Command?" prompt, where two letters are
+// enough: DIal, GO, BYe, SEnd / RQuest (upload / download), CApture, DUplex, EMulate, LIst (the
+// dialing directory), SCript (DO), CLear, HElp, QUit. Built from memory of the program.
+const Brand kCrosstalkBrand = {K_PCTALK, "xt.", kHelpPCT, (int)(sizeof(kHelpPCT) / sizeof(kHelpPCT[0])),
+                               "Crosstalk XVI  Editor Commands", "CROSSTALK", "Crosstalk XVI   Esc for the command prompt",
+                               "Crosstalk XVI - look", "after Microstuf's Crosstalk XVI (1983)", "CROSSTALK XVI", nullptr};
+class CrosstalkTheme : public StatusLook {
+public:
+    explicit CrosstalkTheme(App& a) : StatusLook(a, kCrosstalkBrand) {}
+    const wchar_t* name() const override { return L"Crosstalk XVI"; }
+
+    void draw(Screen& s) override {
+        StatusLook::draw(s);
+        if (termMode && cmdMode && tm == TM_NONE) drawCommandScreen(s);
+    }
+    void onKey(const Key& k) override {
+        if (!termMode) {
+            StatusLook::onKey(k);
+            return;
+        }
+        if (k.vk == VK_SHIFT || k.vk == VK_CONTROL || k.vk == VK_MENU) return;
+        if (cmdMode && tm == TM_NONE && pr.type == Prompt::NONE) {
+            eatChar = true;
+            switch (k.vk) {
+                case VK_ESCAPE: cmdMode = false; cmd.clear(); return;
+                case VK_RETURN: {
+                    std::string c = toUtf8(cmd);
+                    cmd.clear();
+                    runCommand(c);
+                    return;
+                }
+                case VK_BACK: if (!cmd.empty()) cmd.pop_back(); return;
+                default: eatChar = false; return;
+            }
+        }
+        if (k.vk == VK_ESCAPE && !k.alt && !k.ctrl && tm == TM_NONE && pr.type == Prompt::NONE) {
+            eatChar = true;
+            cmdMode = true;
+            cmd.clear();
+            return;
+        }
+        StatusLook::onKey(k);
+    }
+    void onChar(char32_t c) override {
+        if (termMode && cmdMode && tm == TM_NONE && pr.type == Prompt::NONE) {
+            if (eatChar) {
+                eatChar = false;
+                return;
+            }
+            if (c >= 32 && cmd.size() < 60) cmd += c;
+            return;
+        }
+        StatusLook::onChar(c);
+    }
+
+protected:
+    bool cmdMode = true;   // starts at the command prompt, as Crosstalk did
+    std::u32string cmd, reply;
+
+    void drawTermStatus(Screen& s) override {
+        int y = H - 1;
+        s.fill(0, y, W, 1, U' ', P.status);
+        std::u32string m = statusMsg();
+        std::u32string t = U(" Crosstalk XVI   ") + lineState() + (S.online() ? U(" ") + U8s(S.elapsed()) : U("")) + U("   ") +
+                           speedText() + U("   ") + (S.localEcho ? U("Half duplex") : U("Full duplex")) + U("   ") +
+                           (S.capturing() ? U("Capture On") : U("Capture Off"));
+        s.text(0, y, m.empty() ? t + U("   Esc=Command") : U(" ") + m, P.status, W);
+    }
+    // the status screen over the top of the terminal
+    void drawCommandScreen(Screen& s) {
+        uint8_t a = AT(LIGHTGRAY, BLACK), hi = AT(WHITE, BLACK), lbl = AT(LIGHTCYAN, BLACK);
+        int rows = 12;
+        s.fill(0, 0, W, rows, U' ', a);
+        auto field = [&](int x, int y, const char* name, const std::u32string& v) {
+            // the capital letters are the command
+            int n = 0;
+            for (const char* p = name; *p; ++p) s.put(x + n++, y, (char32_t)*p, (*p >= 'A' && *p <= 'Z') ? hi : lbl);
+            s.text(x + 11, y, v, a, 24);
+        };
+        std::u32string title = U(" CROSSTALK - XVI    Status Screen    ") + lineState();
+        s.fill(0, 0, W, 1, U' ', AT(BLACK, LIGHTGRAY));
+        s.text(0, 0, title, AT(BLACK, LIGHTGRAY), W);
+        std::string date = []() {
+            SYSTEMTIME st;
+            GetLocalTime(&st);
+            char b[32];
+            std::snprintf(b, sizeof b, "%02d/%02d/%02d %02d:%02d", st.wMonth, st.wDay, st.wYear % 100, st.wHour, st.wMinute);
+            return std::string(b);
+        }();
+        s.text(W - (int)date.size() - 1, 0, U8s(date), AT(BLACK, LIGHTGRAY));
+        field(1, 2, "NAme", S.connName.empty() ? U("(none)") : U8s(S.connName));
+        field(1, 3, "NUmber", S.connAddr.empty() ? U("(none)") : U8s(S.connAddr));
+        field(1, 4, "LIst", U8s(std::to_string(S.book.entries.size()) + " entries"));
+        field(1, 5, "CApture", S.capturing() ? U8s("On  " + S.capPath) : U("Off"));
+        field(40, 2, "SPeed", speedText());
+        field(40, 3, "DUplex", S.localEcho ? U("Half") : U("Full"));
+        field(40, 4, "EMulate", U8s(emuName(S.term.emu)));
+        field(40, 5, "SCript", S.scriptRunning() ? U8s(S.scriptName()) : U("(none)"));
+        for (int x = 0; x < W; ++x) s.put(x, 7, 0x2500, AT(DARKGRAY, BLACK));
+        s.text(1, 8, U("DIal GO BYe SEnd RQuest CApture DUplex EMulate LIst SCript CLear HElp QUit"), lbl, W - 2);
+        s.text(1, 9, reply, hi, W - 2);
+        s.text(1, 10, U("Command? "), hi);
+        s.text(10, 10, cmd, a, W - 12);
+        for (int x = 0; x < W; ++x) s.put(x, 11, 0x2550, AT(DARKGRAY, BLACK));
+        s.curX = std::min(10 + (int)cmd.size(), W - 1);
+        s.curY = 10;
+        s.curOn = true;
+        s.curBlock = false;
+    }
+    void runCommand(const std::string& line) {
+        std::string w, rest;
+        {
+            size_t a = line.find_first_not_of(' ');
+            if (a == std::string::npos) return;
+            size_t b = line.find(' ', a);
+            w = line.substr(a, b == std::string::npos ? std::string::npos : b - a);
+            rest = b == std::string::npos ? "" : line.substr(line.find_first_not_of(' ', b) == std::string::npos ? line.size() : line.find_first_not_of(' ', b));
+        }
+        for (auto& c : w) c = (char)toupper((unsigned char)c);
+        std::string k = w.substr(0, 2);
+        reply.clear();
+        if (k == "DI" || k == "NU") {
+            std::string addr = rest.empty() ? S.connAddr : rest;
+            if (addr.empty()) {
+                reply = U("NUmber first: DIal host:port (or M:phone for the modem)");
+                return;
+            }
+            cmdMode = false;
+            if (addr.size() > 2 && (addr[0] == 'M' || addr[0] == 'm') && addr[1] == ':') S.dialAddress(addr.substr(2), "Modem");
+            else S.dialAddress(addr, "Telnet");
+            return;
+        }
+        if (k == "GO") { cmdMode = false; return; }
+        if (k == "BY") {
+            if (S.online() || S.dialing()) S.hangup();
+            reply = U("Disconnected");
+            return;
+        }
+        if (k == "LI" || k == "NA") { cmdMode = false; openDir(); return; }
+        if (k == "SE" || k == "XM") { cmdMode = false; openProto(true); return; }
+        if (k == "RQ" || k == "RX") { cmdMode = false; openProto(false); return; }
+        if (k == "CA") { termAlt('L'); reply = S.capturing() ? U("Capture is on") : U("Capture"); return; }
+        if (k == "DU") {
+            S.localEcho = !S.localEcho;
+            reply = S.localEcho ? U("DUplex Half") : U("DUplex Full");
+            return;
+        }
+        if (k == "EM") { termAlt('T'); reply = U8s(std::string("EMulate ") + emuName(S.term.emu)); return; }
+        if (k == "SC" || k == "DO") {
+            if (rest.empty()) { termAlt('G'); return; }
+            std::string err;
+            if (!S.runScript(rest, err)) reply = U8s(err);
+            else cmdMode = false;
+            return;
+        }
+        if (k == "CL") { S.term.clear(); return; }
+        if (k == "SP" || k == "PA") { cmdMode = false; termAlt('S'); return; }
+        if (k == "HE" || w == "?") {
+            reply = U("Two letters are enough. Esc returns to the terminal; Alt-V edits a file.");
+            return;
+        }
+        if (k == "QU" || k == "EX") { termAlt('X'); return; }
+        if (k == "ED") { termAlt('V'); return; }
+        reply = U8s("Unknown command: " + w);
+        A.beep();
+    }
+};
+
 Theme* makeTelemateTheme(App& a) { return new TelemateTheme(a); }
+Theme* makeCrosstalkTheme(App& a) { return new CrosstalkTheme(a); }
 
 Theme* makeQModemTheme(App& a) { return new QModemTheme(a); }
 Theme* makeQModemProTheme(App& a) { return new QModemProTheme(a); }

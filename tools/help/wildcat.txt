@@ -1,0 +1,20 @@
+TITLE: Wildcat! 3 (1990)
+F1: yes
+
+Wildcat!, from Mustang Software, was a commercial BBS program known for
+being easy to set up; it ran many business and hobby boards.
+
+## In RetroWrite
+The WWIV board RetroWrite runs (in %APPDATA%\RetroWrite\Wildcat, Telnet
+port 2328), answering calls as Wildcat!: the blue Waiting for call screen,
+the first and last name logon with the password in dots, the MAIN MENU of
+single letters and the Message and File menus, with the "Command?" prompt.
+Built from memory of the program.
+
+## Keys
+Main:  M message menu  F file menu  B bulletins  Q questionnaire  D doors
+       U userlog  C comment to sysop  P page sysop  W who's been on
+       S status  N newsletter  O options  G goodbye
+Messages: R read  E enter  S scan new  P personal mail  L leave mail
+          K kill  C change conference  Q quit
+Files:    L list  D download  U upload  N new  S search  K keyword  A area

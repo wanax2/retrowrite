@@ -1,0 +1,16 @@
+TITLE: Renegade (1993)
+F1: yes
+
+Renegade, by Cott Lang, was a BBS program derived from Telegard, popular
+with the "elite" boards of the mid 1990s for its configurable menus.
+
+## In RetroWrite
+The WWIV board RetroWrite runs (in %APPDATA%\RetroWrite\Renegade, Telnet
+port 2327), answering calls as Renegade: red-framed screens, "Enter your
+handle or user number, or NEW", the "[57 mins left] Main Menu :" prompt
+and the same Message and File sections as the Telegard look. Built from
+memory of the program.
+
+## Keys
+The letters are Telegard's: M messages, F files, E / R e-mail, C chat,
+U users, L last callers, V voting, Y your stats, G goodbye; ? shows the menu.

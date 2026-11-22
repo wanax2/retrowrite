@@ -1,0 +1,21 @@
+TITLE: Leading Edge Word Processor (1985)
+F1: yes
+
+The Leading Edge Word Processor came with Leading Edge's IBM PC
+compatibles, the Model M and Model D, so it was many families' first
+word processor. Its commands were on the function keys, with a
+template of them at the bottom of the screen.
+
+## In RetroWrite
+This look is built from what is remembered of the program rather than
+from a copy of it: a white-on-blue screen with the status line (file,
+page, line, column) at the top, a message line and the two-line key
+template at the bottom - the plain function keys on the first line,
+the shifted ones under them. Clicking a label runs it.
+
+## Keys
+F1  help       F2  save       F3  load       F4  print
+F5  search     F6  replace    F7  bold       F8  underline
+F9  spelling   F10  exit
+Shift+F3  copy          Shift+F4  move       Shift+F5  search again
+Shift+F7  center        Shift+F9  thesaurus  Shift+F10  directory

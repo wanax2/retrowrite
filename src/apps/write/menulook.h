@@ -72,7 +72,7 @@ inline Pal palette(int scheme, int kind) {
     p.bar = mono ? AT(BLACK, LIGHTGRAY) : AT(BLACK, CYAN);
     p.barKey = mono ? AT(WHITE, LIGHTGRAY) : AT(RED, CYAN);
     p.dbl = true;
-    if (kind == 2 || kind == 5) {  // PC-Talk, PFS:Write: plain, monochrome-friendly
+    if (kind == 2 || kind == 5 || kind == 13) {  // PC-Talk, PFS:Write, Volkswriter: plain, monochrome-friendly
         p.box = AT(LIGHTGRAY, BLACK);
         p.boxTitle = AT(WHITE, BLACK);
         p.boxKey = AT(WHITE, BLACK);
@@ -84,7 +84,7 @@ inline Pal palette(int scheme, int kind) {
         p.statusSep = AT(BLACK, LIGHTGRAY);
         p.shadowOn = false;
         p.dbl = false;
-    } else if (kind == 4 || kind == 7 || kind == 9 || kind == 10) {  // MS-DOS Editor, PC Tools Notepads, QBasic: blue window, grey menus and dialogs
+    } else if (kind == 4 || kind == 7 || kind == 9 || kind == 10 || kind == 12 || kind == 15) {  // MS-DOS Editor, PC Tools Notepads, QBasic, Professional Write: blue window, grey menus and dialogs
         if (scheme == 0) {
             p.text = AT(LIGHTGRAY, BLUE);
             p.bold = AT(WHITE, BLUE);
@@ -110,6 +110,20 @@ inline Pal palette(int scheme, int kind) {
         p.frame = p.frameAct = (uint8_t)((p.text & 0xF0) | LIGHTGRAY);
         p.title = (uint8_t)(((p.text & 0x0F) << 4) | ((p.text >> 4) & 0x0F));  // reversed
         p.dbl = false;
+    } else if (kind == 14 && !mono) {  // Leading Edge: white on blue, a cyan status line, the key template reversed
+        if (scheme == 0) {
+            p.text = AT(WHITE, BLUE);
+            p.bold = AT(YELLOW, BLUE);
+            p.under = AT(LIGHTCYAN, BLUE);
+            p.sel = AT(BLUE, LIGHTGRAY);
+        }
+        p.status = AT(BLACK, CYAN);
+        p.box = AT(BLACK, CYAN);
+        p.boxTitle = AT(WHITE, CYAN);
+        p.boxKey = AT(YELLOW, CYAN);
+        p.boxDim = AT(BLUE, CYAN);
+        p.boxHi = AT(WHITE, BLUE);
+        p.input = AT(WHITE, BLUE);
     } else if (kind == 11 && !mono) {  // Telemate: grey menu bar and status line, cyan dialogs, the editor in blue
         if (scheme == 0) {
             p.text = AT(WHITE, BLUE);
@@ -183,7 +197,8 @@ struct MMenu {
     std::vector<MItem> items;  // label nullptr = separator
 };
 
-enum Kind { K_QMODEM = 0, K_QMPRO, K_PCTALK, K_PROCOMM, K_DOSEDIT, K_PFS, K_TELIX, K_PCTOOLS, K_PCPLUS, K_QBASIC, K_NE, K_TELEMATE };
+enum Kind { K_QMODEM = 0, K_QMPRO, K_PCTALK, K_PROCOMM, K_DOSEDIT, K_PFS, K_TELIX, K_PCTOOLS, K_PCPLUS, K_QBASIC, K_NE, K_TELEMATE,
+           K_PROWRITE, K_VOLKS, K_LEADING, K_MULTIEDIT };
 struct Brand {
     int kind;
     const char* opt;         // per-look option prefix

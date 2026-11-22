@@ -137,7 +137,6 @@ std::string regString(HKEY root, const wchar_t* key, const wchar_t* value) {
     RegCloseKey(h);
     return r;
 }
-#ifndef RW_LINUX
 std::wstring strretText(STRRET& s, PCUITEMID_CHILD pidl) {
     std::wstring r;
     switch (s.uType) {
@@ -152,7 +151,6 @@ std::wstring strretText(STRRET& s, PCUITEMID_CHILD pidl) {
     }
     return r;
 }
-#endif
 
 // a one-line text field for the dialogs
 struct Field {
@@ -375,107 +373,6 @@ struct BinItem {
     unsigned long long bytes = 0;
     PITEMID_CHILD pidl = nullptr;
 };
-#ifdef RW_LINUX
-// Linux: the desktop's trash (~/.local/share/Trash, the freedesktop.org layout) is the Recycle Bin.
-// files/ holds what was deleted; info/NAME.trashinfo says where it came from and when.
-struct RecycleBin {
-    void* bin = nullptr;
-    std::vector<BinItem> items;
-    std::vector<std::wstring> infos;  // the .trashinfo of each item
-    std::string err;
-    void clear() {
-        items.clear();
-        infos.clear();
-    }
-    static std::wstring trashDir() {
-        wchar_t d[MAX_PATH] = L"";
-        SHGetFolderPathW(nullptr, CSIDL_LOCAL_APPDATA, nullptr, 0, d);
-        return std::wstring(d) + L"\\Trash";
-    }
-    bool open(HWND) {
-        clear();
-        err.clear();
-        std::wstring base = trashDir();
-        WIN32_FIND_DATAW fd;
-        HANDLE h = FindFirstFileW((base + L"\\info\\*.trashinfo").c_str(), &fd);
-        if (h == INVALID_HANDLE_VALUE) return true;  // nothing was ever deleted
-        do {
-            std::wstring info = base + L"\\info\\" + fd.cFileName;
-            std::string text;
-            if (FILE* f = _wfopen(info.c_str(), L"rb")) {
-                char buf[4096];
-                size_t n;
-                while ((n = fread(buf, 1, sizeof buf, f)) > 0) text.append(buf, n);
-                fclose(f);
-            }
-            std::string orig, when;
-            size_t i = 0;
-            while (i < text.size()) {
-                size_t j = text.find('\n', i);
-                if (j == std::string::npos) j = text.size();
-                std::string line = text.substr(i, j - i);
-                i = j + 1;
-                if (line.compare(0, 5, "Path=") == 0) {
-                    for (size_t k = 5; k < line.size(); ++k) {  // percent-encoded
-                        if (line[k] == '%' && k + 2 < line.size()) {
-                            orig += (char)std::strtol(line.substr(k + 1, 2).c_str(), nullptr, 16);
-                            k += 2;
-                        } else orig += line[k];
-                    }
-                } else if (line.compare(0, 13, "DeletionDate=") == 0) when = line.substr(13);
-            }
-            if (orig.empty()) continue;
-            std::wstring stored = fd.cFileName;
-            stored.resize(stored.size() - 10);  // ".trashinfo"
-            BinItem it;
-            std::wstring full = rwWinPath(orig);
-            size_t cut = full.find_last_of(L'\\');
-            it.name = cut == std::wstring::npos ? full : full.substr(cut + 1);
-            it.from = cut == std::wstring::npos ? L"" : full.substr(0, cut);
-            if (it.from.size() == 2) it.from += L"\\";
-            for (char& c : when)
-                if (c == 'T') c = ' ';
-            it.deleted = toW(fromUtf8(when.substr(0, 16)));
-            it.path = base + L"\\files\\" + stored;
-            WIN32_FILE_ATTRIBUTE_DATA fa;
-            if (GetFileAttributesExW(it.path.c_str(), GetFileExInfoStandard, &fa)) {
-                it.bytes = ((unsigned long long)fa.nFileSizeHigh << 32) | fa.nFileSizeLow;
-                it.size = (fa.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ? L"<DIR>" : std::to_wstring(it.bytes);
-            } else continue;  // the info outlived the file
-            items.push_back(it);
-            infos.push_back(info);
-        } while (FindNextFileW(h, &fd));
-        FindClose(h);
-        std::vector<size_t> order(items.size());
-        for (size_t k = 0; k < order.size(); ++k) order[k] = k;
-        std::sort(order.begin(), order.end(), [&](size_t a, size_t b) { return upW(items[a].name) < upW(items[b].name); });
-        std::vector<BinItem> si;
-        std::vector<std::wstring> sn;
-        for (size_t k : order) {
-            si.push_back(items[k]);
-            sn.push_back(infos[k]);
-        }
-        items.swap(si);
-        infos.swap(sn);
-        return true;
-    }
-    bool restore(HWND, int i, std::string& e) {
-        if (i < 0 || i >= (int)items.size()) return false;
-        std::wstring back = joinPath(items[i].from, items[i].name);
-        if (GetFileAttributesW(back.c_str()) != INVALID_FILE_ATTRIBUTES) {
-            e = "A file of that name is there again";
-            return false;
-        }
-        SHCreateDirectoryExW(nullptr, items[i].from.c_str(), nullptr);
-        if (!MoveFileExW(items[i].path.c_str(), back.c_str(), MOVEFILE_COPY_ALLOWED)) {
-            e = "The file couldn't be put back";
-            return false;
-        }
-        DeleteFileW(infos[i].c_str());
-        return true;
-    }
-};
-#else
 struct RecycleBin {
     IShellFolder2* bin = nullptr;
     std::vector<BinItem> items;
@@ -583,7 +480,6 @@ struct RecycleBin {
         return true;
     }
 };
-#endif
 
 // ------------------------------------------------------------------ NCD: the tree
 struct DirNode {

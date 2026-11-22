@@ -1,0 +1,22 @@
+TITLE: Volkswriter 3 (1985)
+F1: yes
+
+Volkswriter, from Lifetree Software (Camilo Wilson), was one of the
+first word processors for the IBM PC, sold in 1982 as an easy and cheap
+alternative to WordStar. Version 3 added a spelling checker and mail
+merge.
+
+## In RetroWrite
+This look is built from what is remembered of Volkswriter's screen
+rather than from a copy of it: the status line and a ruler (L, T for
+tabs, R) at the top, the text, and a command line at the bottom. Esc
+brings up the command menu on the bottom lines; press the letter of a
+command (Save, Load, Print, Find, Replace, Check spelling, Thesaurus,
+Directory, New document, Options, Quit), or Esc to go back to the text.
+
+## Keys
+Esc  the command menu
+F1  help          F2  underline      F3  boldface
+F4  center line   F5  mark block     F6  copy block
+F7  move block    F8  delete line    F9  find
+F10  find again

@@ -132,7 +132,7 @@ MergeSyntax syntaxForLook() {
     switch (gApp->set.theme) {
         case TH_WS: return MSYN_WORDSTAR;
         case TH_WP: return MSYN_WP;
-        case TH_WP51: return MSYN_WP51;
+        case TH_WP51: case TH_WP60: return MSYN_WP51;
         default: return MSYN_WORD;
     }
 }

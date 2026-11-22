@@ -37,12 +37,10 @@
 #endif
 
 // the [Run] section of RetroWrite.ini (Options|Compiler commands) without pulling in windows.h
-#ifndef RW_LINUX  // (the Linux build declares them in linux/winlin.h)
 extern "C" __declspec(dllimport) unsigned long __stdcall GetPrivateProfileStringW(const wchar_t*, const wchar_t*, const wchar_t*,
                                                                                  wchar_t*, unsigned long, const wchar_t*);
 extern "C" __declspec(dllimport) int __stdcall WritePrivateProfileStringW(const wchar_t*, const wchar_t*, const wchar_t*,
                                                                          const wchar_t*);
-#endif
 
 namespace {
 
@@ -1447,7 +1445,7 @@ private:
         std::wstring err;
         switch (c) {
             case CM_ABOUT:
-                messageBox("About", {U(""), U("RetroWrite"), U(""), U("Version 1.53"), U(""),
+                messageBox("About", {U(""), U("RetroWrite"), U(""), U("Version 1.56"), U(""),
                                      U("A word processor with twelve 1980s looks."), U("Ctrl-Shift-L chooses one."), U(""),
                                      U("Thesaurus: WordNet 3.0 (c) 2006 Princeton University"), U("")},
                            {"O~K~"}, nullptr);

@@ -1,0 +1,20 @@
+TITLE: Fastback Plus (1989)
+F1: yes
+
+Fastback, from Fifth Generation Systems, was the best-known DOS backup
+program of the late 1980s, famous for backing up to floppies quickly.
+
+## In RetroWrite
+The menu across the top: Backup, Restore, Compare, Tools, Options, Quit.
+Backup copies a folder (and its subfolders) into a backup set - a .ZIP in
+%APPDATA%\RetroWrite\Fastback, named for the date and time - with the
+progress screen counting files and bytes. Restore lists the sets, then the
+files of one: tag some (or none for all) and restore them to where they
+came from or another folder. Compare checks a set against the disk and
+lists the files that differ or are missing. Tools erases old sets. Built
+from memory of the program.
+
+## Keys
+B R C T O Q   the menu (or the arrows and Enter)
+Space  tag a file      A  tag all     V  view a file
+Esc  back              Esc during a backup  cancel it

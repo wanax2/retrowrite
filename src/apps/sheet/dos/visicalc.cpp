@@ -90,6 +90,56 @@ std::string fromLotus(const std::string& t) {
     return out;
 }
 
+// SuperCalc writes functions without the @ and ranges with a colon: SUM(A1:A5)
+std::string scToLotus(const std::string& t) {
+    std::string out;
+    bool q = false;
+    for (size_t i = 0; i < t.size(); ++i) {
+        char c = t[i];
+        if (c == '"') q = !q;
+        if (!q && c == ':') {
+            out += "..";
+            continue;
+        }
+        if (!q && std::isalpha((unsigned char)c) && (i == 0 || !std::isalnum((unsigned char)t[i - 1])) && (out.empty() || out.back() != '@')) {
+            size_t j = i;
+            while (j < t.size() && std::isalpha((unsigned char)t[j])) ++j;
+            if (j < t.size() && t[j] == '(') out += '@';
+        }
+        out += c;
+    }
+    return toLotus(out);
+}
+std::string lotusToSc(const std::string& t) {
+    std::string out;
+    bool q = false;
+    for (size_t i = 0; i < t.size(); ++i) {
+        if (t[i] == '"') q = !q;
+        if (!q && t[i] == '.' && i + 1 < t.size() && t[i + 1] == '.') {
+            out += ':';
+            ++i;
+            continue;
+        }
+        if (!q && t[i] == '@') continue;
+        out += t[i];
+    }
+    if (out.size() > 1 && out[0] == '+' && std::isalpha((unsigned char)out[1])) {
+        size_t j = 1;
+        while (j < out.size() && std::isalpha((unsigned char)out[j])) ++j;
+        if (j < out.size() && out[j] == '(') out.erase(0, 1);
+    }
+    return out;
+}
+std::wstring scDir() {
+    wchar_t buf[MAX_PATH];
+    std::wstring dir;
+    if (SUCCEEDED(SHGetFolderPathW(nullptr, CSIDL_APPDATA, nullptr, 0, buf))) dir = std::wstring(buf) + L"\\RetroWrite";
+    CreateDirectoryW(dir.c_str(), nullptr);
+    dir += L"\\SuperCalc";
+    CreateDirectoryW(dir.c_str(), nullptr);
+    return dir;
+}
+
 struct Win {
     int cc = 0, cr = 0, top = 0, left = 0;
     int tRows = 0, tCols = 0;      // titles: rows/columns fixed at the top/left
@@ -110,21 +160,46 @@ struct State {
     int active = 0;
     bool sync = false;
 };
-State& ST() {
-    static State s;
-    return s;
+State& ST(bool sc = false) {
+    static State s, s2;  // VisiCalc's sheet, SuperCalc's sheet
+    return sc ? s2 : s;
 }
 
 class VisiCalcTheme : public LookBase {
 public:
-    explicit VisiCalcTheme(App& a) : LookBase(a), S(ST()) {
+    explicit VisiCalcTheme(App& a, bool superCalc = false) : LookBase(a), sc(superCalc), S(ST(superCalc)) {
         if (!S.init) {
             S.init = true;
+            if (sc) {
+                S.sh.globalWidth = 9;
+                std::wstring p = scDir() + L"\\BUDGET.WK1";
+                if (!fileExists(p)) {  // a first worksheet
+                    static const char* const cells[][2] = {
+                        {"A1", "'HOME"}, {"B1", "'BUDGET"}, {"A3", "'ITEM"}, {"B3", "^JAN"}, {"C3", "^FEB"}, {"D3", "^MAR"},
+                        {"E3", "^TOTAL"}, {"A4", "\\="}, {"B4", "\\="}, {"C4", "\\="}, {"D4", "\\="}, {"E4", "\\="},
+                        {"A5", "'RENT"}, {"B5", "850"}, {"C5", "850"}, {"D5", "850"}, {"E5", "@SUM(B5..D5)"},
+                        {"A6", "'FOOD"}, {"B6", "320"}, {"C6", "295.5"}, {"D6", "340"}, {"E6", "@SUM(B6..D6)"},
+                        {"A7", "'PHONE"}, {"B7", "42.17"}, {"C7", "38.9"}, {"D7", "45"}, {"E7", "@SUM(B7..D7)"},
+                        {"A8", "'CAR"}, {"B8", "210"}, {"C8", "190"}, {"D8", "260"}, {"E8", "@SUM(B8..D8)"},
+                        {"A10", "'TOTAL"}, {"B10", "@SUM(B5..B8)"}, {"C10", "@SUM(C5..C8)"}, {"D10", "@SUM(D5..D8)"},
+                        {"E10", "@SUM(E5..E8)"},
+                    };
+                    std::string err;
+                    for (auto& c : cells) {
+                        int cc, rr;
+                        if (parseCoord(c[0], cc, rr)) S.sh.enter(cc, rr, c[1], err);
+                    }
+                    S.sh.recalc();
+                    save(p);
+                }
+                load(p);
+                return;
+            }
             makeSample();
             S.sh.setWidth(0, 9);
         }
     }
-    const wchar_t* name() const override { return L"VisiCalc"; }
+    const wchar_t* name() const override { return sc ? L"SuperCalc 5" : L"VisiCalc"; }
     bool idle() const override { return mode == M_READY && ask.prompt.empty(); }
     bool requestClose() override {
         quitAsk();
@@ -132,6 +207,7 @@ public:
     }
 
 private:
+    const bool sc;  // SuperCalc 5: the sheet on top, three lines at the bottom, its / letters, .WK1 files
     State& S;
     sheet::Sheet& sh() { return S.sh; }
     Win& w() { return S.win[S.active]; }
@@ -217,6 +293,13 @@ private:
         }
         std::string t = text;
         if (t[0] == '"') return sh().enter(c, r, "'" + t.substr(1), err);
+        if (sc) {  // SuperCalc: a function name starts a formula, other letters a label
+            std::string u = up(t);
+            bool fn = std::isalpha((unsigned char)t[0]) && u.find('(') != std::string::npos &&
+                      u.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZ") == u.find('(');
+            if (std::isalpha((unsigned char)t[0]) && !fn) return sh().enter(c, r, "'" + t, err);
+            return sh().enter(c, r, scToLotus(t), err);
+        }
         if (std::isalpha((unsigned char)t[0])) return sh().enter(c, r, "'" + t, err);
         return sh().enter(c, r, toLotus(t), err);
     }
@@ -231,6 +314,20 @@ private:
         size_t n;
         while ((n = std::fread(buf, 1, sizeof buf, f)) > 0) d.append(buf, n);
         std::fclose(f);
+        if (sc) {  // SuperCalc 5 reads and writes 1-2-3 worksheets
+            std::string err;
+            sheet::Sheet t;
+            if (!t.loadWK1(d, err)) {
+                error(("Not a worksheet: " + err).c_str());
+                return false;
+            }
+            sh() = std::move(t);
+            S.fmt.clear();
+            S.gfmt = 'G';
+            S.path = p;
+            S.dirty = false;
+            return true;
+        }
         sh().clear();
         S.fmt.clear();
         S.gfmt = 'G';
@@ -280,6 +377,19 @@ private:
         return true;
     }
     bool save(const std::wstring& p) {
+        if (sc) {
+            std::string bytes = sh().saveWK1();
+            FILE* f = _wfopen(p.c_str(), L"wb");
+            if (!f) {
+                error("Can't write the file");
+                return false;
+            }
+            std::fwrite(bytes.data(), 1, bytes.size(), f);
+            std::fclose(f);
+            S.path = p;
+            S.dirty = false;
+            return true;
+        }
         std::string o;
         sheet::Range ext = sh().extent();
         // bottom right to top left, as VisiCalc writes them
@@ -386,6 +496,11 @@ private:
             if (cl->prefix == '\\') t = "(L) /-" + cl->text;
             else t = "(L) " + fpart + cl->text;
         } else t = "(V) " + fpart + fromLotus(sh().contents(c, r));
+        if (sc) {
+            if (!cl || cl->kind == sheet::C_EMPTY) return U8(">" + coord(c, r));
+            if (cl->kind == sheet::C_LABEL) return U8(">" + coord(c, r) + "   Text=\"" + cl->text);
+            return U8(">" + coord(c, r) + "   Form=" + lotusToSc(sh().contents(c, r)));
+        }
         return U8(coord(c, r) + " " + t);
     }
     int colW(int c) { return std::max(1, sh().colWidth(c) ? sh().colWidth(c) : sh().globalWidth); }
@@ -398,6 +513,10 @@ public:
         s.clear(cTxt);
         s.curOn = false;
         Win& a = w();
+        if (sc) {
+            drawSc(s);
+            return;
+        }
         // status line: the cell and its contents; the order and memory on the right
         s.text(0, 0, statusContents(a.cc, a.cr), cTxt, W - 8);
         int used = (int)sh().cells.size();
@@ -434,6 +553,43 @@ public:
     }
 
 private:
+    // SuperCalc: the windows on top, then the status line, the prompt line and the entry line
+    void drawSc(Screen& s) {
+        Win& a = w();
+        int h = H - 3;
+        if (S.split == 1) {
+            int h1 = std::clamp(S.splitAt, 3, h - 3);
+            drawWin(s, 0, 0, 0, W, h1);
+            drawWin(s, 1, 0, h1, W, h - h1);
+        } else if (S.split == 2) {
+            int w1 = std::clamp(S.splitAt, 12, W - 12);
+            drawWin(s, 0, 0, 0, w1, h);
+            drawWin(s, 1, w1, 0, W - w1, h);
+        } else drawWin(s, 0, 0, 0, W, h);
+        int y = H - 3;
+        s.fill(0, y, W, 3, U' ', cTxt);
+        s.text(0, y, statusContents(a.cc, a.cr), cHi, W - 1);
+        std::u32string p;
+        if (!ask.prompt.empty()) p = U8(ask.prompt);
+        else if (!status2.empty()) p = U8(status2);
+        else if (!msg.empty()) p = msg;
+        else {
+            sheet::Range ext = sh().extent();
+            int used = (int)sh().cells.size();
+            p = U8("Width:" + std::to_string(colW(a.cc)) + "  Memory:" + std::to_string(std::max(1, 384 - used / 8)) +
+                   "  Last Col/Row:" + coord(std::max(0, ext.c2), std::max(0, ext.r2)) + "   ? for HELP");
+        }
+        s.text(0, y + 1, p, cTxt, W);
+        std::u32string edit = !ask.prompt.empty() && ask.text ? ask.buf : mode != M_READY ? entry : U"";
+        std::u32string lead = U" 1>";
+        s.text(0, y + 2, lead, cHi);
+        s.text(3, y + 2, edit, cTxt, W - 4);
+        s.curX = std::min(3 + (int)edit.size(), W - 1);
+        s.curY = y + 2;
+        s.curOn = true;
+        s.curBlock = false;
+    }
+
     // one window: the column letters, row numbers and cells
     void drawWin(Screen& s, int wi, int x0, int y0, int ww, int hh) {
         Win& v = S.win[wi];
@@ -530,7 +686,13 @@ private:
         Win& v = w();
         std::string t = S8(entry);
         std::string err;
-        if (mode == M_LABEL) {
+        if (mode == M_LABEL && sc && !t.empty() && t[0] != '"') {
+            // SuperCalc: a function name typed first still makes a formula (SUM(A1:A5))
+            if (!enterCell(v.cc, v.cr, t, err)) {
+                error("Error in formula");
+                return;
+            }
+        } else if (mode == M_LABEL) {
             sh().enter(v.cc, v.cr, "'" + t, err);
         } else if (!enterCell(v.cc, v.cr, t, err)) {
             error("Error in value");
@@ -585,8 +747,63 @@ private:
     }
     int askPointFrom = -1;
     void endAsk() { ask = Ask{}; }
+    void scCommand() {
+        setAsk("Enter A,B,C,D,E,F,G,I,L,M,O,P,Q,R,S,T,U,W,X,Z,/", [this](char32_t c) {
+            switch (c) {
+                case U'A': status2 = "Arrange (sort): use 1-2-3's /Data Sort (Ctrl+Shift+L, Lotus 1-2-3) on this .WK1"; break;
+                case U'C': replicateCmd(); return;   // Copy: references adjusted (asks N or R for each, as Replicate)
+                case U'R': replicateCmd(); return;
+                case U'L':
+                    askText("Load file", U"", [this](const std::string& t) { if (!t.empty()) load(filePath(t)); });
+                    return;
+                case U'S':
+                    askText("Save file", S.path.empty() ? U"" : fromW(fileNameOf(S.path)), [this](const std::string& t) {
+                        if (t.empty()) return;
+                        std::wstring p = filePath(t);
+                        if (fileExists(p) && p != S.path) {
+                            setAsk("File exists: C(ancel), O(verwrite)", [this, p](char32_t k) {
+                                if (k == U'O' && save(p)) status2 = "Saved " + up(wToUtf8(fileNameOf(p)));
+                            });
+                            return;
+                        }
+                        if (save(p)) status2 = "Saved " + up(wToUtf8(fileNameOf(S.path)));
+                    });
+                    return;
+                case U'O': printCmd(); return;
+                case U'Q': quitAsk(); return;
+                case U'Z':
+                    setAsk("Zap: Y(es) to clear the worksheet", [this](char32_t k) {
+                        if (k != U'Y') return;
+                        sh().clear();
+                        S.fmt.clear();
+                        for (auto& wv : S.win) wv = Win{};
+                        S.split = 0;
+                        S.active = 0;
+                        S.path.clear();
+                        S.dirty = false;
+                    });
+                    return;
+                case U'P': case U'U': status2 = "Protect / Unprotect: every cell can be changed here"; break;
+                case U'X': status2 = "eXecute: .XQT command files are not available"; break;
+                case U'/': status2 = "Data management (//): not available"; break;
+                case U'B': case U'D': case U'E': case U'F': case U'G': case U'I': case U'M': case U'T': case U'W':
+                    endAsk();
+                    vcCommand(c);
+                    return;
+                default: break;
+            }
+            endAsk();
+        });
+    }
     void command() {
-        setAsk("Command: BCDEFGIMPRSTVW-", [this](char32_t c) {
+        if (sc) {
+            scCommand();
+            return;
+        }
+        setAsk("Command: BCDEFGIMPRSTVW-", [this](char32_t c) { vcCommand(c); });
+    }
+    void vcCommand(char32_t c) {
+        {
             switch (c) {
                 case U'B': {
                     Win& v = w();
@@ -621,7 +838,7 @@ private:
                         entry = U8(cl->text);
                     } else {
                         mode = M_VALUE;
-                        entry = U8(fromLotus(sh().contents(v.cc, v.cr)));
+                        entry = U8(sc ? lotusToSc(sh().contents(v.cc, v.cr)) : fromLotus(sh().contents(v.cc, v.cr)));
                     }
                     pointFrom = -1;
                     return;
@@ -745,12 +962,12 @@ private:
                 default: return;
             }
             endAsk();
-        });
+        }
     }
     std::wstring filePath(const std::string& t) {
         std::wstring p = utf8ToW(t);
-        if (p.find_first_of(L"\\/:") == std::wstring::npos) p = vcDir() + L"\\" + p;
-        if (extOf(p).empty()) p += L".VC";
+        if (p.find_first_of(L"\\/:") == std::wstring::npos) p = (sc ? scDir() : vcDir()) + L"\\" + p;
+        if (extOf(p).empty()) p += sc ? L".WK1" : L".VC";
         return p;
     }
     void insDel(bool ins, char32_t k) {
@@ -1100,7 +1317,8 @@ public:
             return;
         }
         if (k.vk == FK(1)) {
-            status2 = "/ commands  > go to  ! recalculate  ; other window  \" label  + @ value";
+            status2 = sc ? "/ commands  = go to  ! recalculate  ; other window  \" text  SUM(A1:A5) formulas"
+                         : "/ commands  > go to  ! recalculate  ; other window  \" label  + @ value";
             return;
         }
     }
@@ -1145,6 +1363,15 @@ public:
         }
         switch (c) {
             case U'/': command(); return;
+            case U'?':
+                if (sc) {
+                    status2 = "/ commands  = go to  ! recalculate  ; other window  \" text  SUM(A1:A5) formulas";
+                    return;
+                }
+                break;
+            case U'=':
+                if (!sc) break;
+                [[fallthrough]];
             case U'>':
                 askText("Go to: Coordinate", U"", [this](const std::string& t) {
                     int cc, rr;
@@ -1177,8 +1404,9 @@ public:
     void onMouse(int x, int y, MouseEv ev) override {
         if (ev != ME_DOWN || mode != M_READY || !ask.prompt.empty() || S.split) return;
         Win& v = w();
-        if (y < 4) return;
-        int r = v.top + (y - 4);
+        int firstRow = sc ? 1 : 4;
+        if (y < firstRow || (sc && y >= H - 3)) return;
+        int r = v.top + (y - firstRow);
         if (v.tRows) return;
         int cx = 3;
         for (int c = v.left; c < VC_COLS; ++c) {
@@ -1199,3 +1427,4 @@ public:
 }  // namespace
 
 Theme* makeVisiCalcTheme(App& a) { return new VisiCalcTheme(a); }
+Theme* makeSuperCalcTheme(App& a) { return new VisiCalcTheme(a, true); }

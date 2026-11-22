@@ -1,0 +1,29 @@
+TITLE: KEDIT 5 (1990)
+F1: yes
+
+KEDIT, from Mansfield Software Group, brought IBM's XEDIT - the editor
+of the VM/CMS mainframe - to the PC: you work with a current line, type
+commands on a command line and type prefix commands over the prefix
+area beside each line.
+
+## In RetroWrite
+The file id line at the top shows the size, the current line and
+column and Alt (changes since the last save). The current line stays
+in the middle of the screen; "* * * Top of File * * *" and "End of
+File" mark the ends. The cursor starts on the "====>" command line;
+Home moves between it and the text, and Left from the first column
+goes into the "=====" prefix area. Prefix commands run when you press
+Enter: I or A (insert lines), D, DD...DD (delete), " (duplicate),
+C/CC or M/MM with F (following) or P (preceding), / (make current).
+Built from what is remembered of KEDIT, after it.
+
+## Keys
+LOCATE /text/  or  /text/   find (-/text/ backwards)
+CHANGE /old/new/ [lines|*] [count|*]   e.g. C/a/b/ * *
+TOP  BOTTOM  UP n  DOWN n  :n (line n)  n (down n lines)
+ADD n  INPUT text  DELETE n  DUPLICATE n  UPPERCASE n  LOWERCASE n
+SORT [*] [A|D]   GET file   SET NUMBER ON|OFF
+SAVE [file]  FILE [file]  QUIT  QQUIT   KEDIT file (open another)
+= repeat the last command     ? recall it
+F2 ADD  F3 QUIT  F4 prefix/text  F7/F8 page  F9 =  F11 split/join
+F12 or Home  command line / text

@@ -229,72 +229,124 @@ bool settingsKey(const Key& k) {
 }
 
 // ---------------------------------------------------------------- look picker
-// looks grouped under headings (looks.cpp order); gSel is an index into looks()
-char32_t pickKey(int i) { return (char32_t)(i < 9 ? U'1' + i : U'A' + i - 9); }
+// looks grouped under headings - by kind (looks.cpp order) or, with Tab, by year: a timeline.
+// gSel is an index into looks(); order() is the order the looks are shown in
+bool gByYear = false;
+std::vector<int> pickOrder() {
+    const auto& v = looks();
+    std::vector<int> o(v.size());
+    for (int i = 0; i < (int)v.size(); ++i) o[i] = i;
+    if (gByYear)
+        std::stable_sort(o.begin(), o.end(), [&](int a, int b) { return std::string(v[a].year) < std::string(v[b].year); });
+    return o;
+}
+char32_t pickKey(int pos) { return (char32_t)(pos < 9 ? U'1' + pos : pos < 35 ? U'A' + pos - 9 : U' '); }
 
 void drawPicker(Screen& s) {
     const auto& v = looks();
-    int n = (int)v.size();
+    std::vector<int> ord = pickOrder();
+    int n = (int)ord.size();
+    auto groupOf = [&](int i) { return gByYear ? std::string(v[i].year) : std::string(v[i].group); };
     // the rows: a blank line and a heading before each group (no blank lines when the screen is
-    // short), then the looks; -1 blank, -2 - i heading of look i's group, i >= 0 look i
+    // short), then the looks; -1 blank, -2 - pos heading of the group at pos, pos >= 0 a look
     auto build = [&](bool spaced) {
         std::vector<int> r;
-        for (int i = 0; i < n; ++i) {
-            if (i == 0 || std::string(v[i].group) != v[i - 1].group) {
+        for (int k = 0; k < n; ++k) {
+            if (k == 0 || groupOf(ord[k]) != groupOf(ord[k - 1])) {
                 if (spaced) r.push_back(-1);
-                r.push_back(-2 - i);
+                r.push_back(-2 - k);
             }
-            r.push_back(i);
+            r.push_back(k);
         }
         return r;
     };
-    std::vector<int> rows = build(true);
+    std::vector<int> rows = build(!gByYear);
     if ((int)rows.size() + 4 > s.h) rows = build(false);
-    int w = 56, vis = std::min((int)rows.size(), std::max(3, s.h - 4)), h = vis + 4;
+    int w = gByYear ? 66 : 56, vis = std::min((int)rows.size(), std::max(3, s.h - 5)), h = vis + 5;
     int x = std::max(0, (s.w - w) / 2), y = std::max(0, (s.h - h) / 2);
-    frame(s, x, y, w, h, "Choose a look");
-    // scroll so the selection (and its group heading, when it fits) is visible
+    frame(s, x, y, w, h, gByYear ? "Choose a look - by year" : "Choose a look");
+    int selPos = 0;
+    for (int k = 0; k < n; ++k)
+        if (ord[k] == gSel) selPos = k;
+    // by year: a timeline across the top, the selected look's year marked
+    if (gByYear) {
+        int y0 = 1976, y1 = 1997, tw = w - 8;
+        std::u32string bar(tw, 0x2500);
+        s.text(x + 4, y + 1, bar, cDim);
+        for (int yr = y0; yr <= y1; yr += 3) {
+            int px = (yr - y0) * (tw - 4) / (y1 - y0);
+            std::u32string t = U(std::to_string(yr).c_str());
+            s.text(x + 4 + px, y + 1, t, cDim);
+        }
+        int yr = std::atoi(v[gSel].year);
+        int px = std::clamp((yr - y0) * (tw - 4) / (y1 - y0), 0, tw - 1);
+        s.put(x + 4 + px, y + 1, 0x25BC, cHot);
+    }
+    static int top = 0;
     int selRow = 0;
     for (int k = 0; k < (int)rows.size(); ++k)
-        if (rows[k] == gSel) selRow = k;
-    static int top = 0;
+        if (rows[k] == selPos) selRow = k;
     if (selRow - 1 < top) top = std::max(0, selRow - 2);
     if (selRow >= top + vis) top = selRow - vis + 1;
     top = std::max(0, std::min(top, (int)rows.size() - vis));
     for (int k = 0; k < vis; ++k) {
-        int r = rows[top + k], row = y + 2 + k - 1;
+        int r = rows[top + k], row = y + 2 + k;
         if (r == -1) continue;
         if (r <= -2) {
-            s.text(x + 3, row, U(v[-2 - r].group), cHot, w - 6);
+            s.text(x + 3, row, U(groupOf(ord[-2 - r]).c_str()), cHot, w - 6);
             continue;
         }
-        int i = r;
-        std::u32string line = U(" ") + std::u32string(1, pickKey(i)) + U("  ") + U(v[i].name);
+        int i = ord[r];
+        std::u32string line = U(" ") + std::u32string(1, pickKey(r)) + U("  ") + U(v[i].name);
         while (line.size() < 38) line += U' ';
-        line += U(v[i].year);
+        line += gByYear ? U(v[i].group) : U(v[i].year);
         while ((int)line.size() < w - 4) line += U' ';
         s.text(x + 2, row, line, i == gSel ? cHi : cText, w - 4);
         if (v[i].id == gApp->set.theme) s.put(x + 2, row, 0x25BA, i == gSel ? cHi : cDim);
     }
-    if (top > 0) s.put(x + w - 2, y + 1, 0x25B2, cDim);
-    if (top + vis < (int)rows.size()) s.put(x + w - 2, y + vis, 0x25BC, cDim);
-    s.text(x + 2, y + h - 2, "Enter choose  Esc cancel  Ctrl-Shift-T next", cDim, w - 4);
+    if (top > 0) s.put(x + w - 2, y + 2, 0x25B2, cDim);
+    if (top + vis < (int)rows.size()) s.put(x + w - 2, y + 1 + vis, 0x25BC, cDim);
+    s.text(x + 2, y + h - 2,
+           gByYear ? std::u32string(U"Enter choose  Tab by kind  \x2190\x2192 year  Esc cancel")
+                   : std::u32string(U"Enter choose  Tab by year  \x2190\x2192 kind  Esc cancel  Ctrl-Shift-T next"),
+           cDim, w - 4);
     s.curOn = false;
 }
 
 bool pickerKey(const Key& k) {
     const auto& v = looks();
-    int n = (int)v.size(), pick = -1;
+    std::vector<int> ord = pickOrder();
+    int n = (int)ord.size(), pick = -1, pos = 0;
+    for (int i = 0; i < n; ++i)
+        if (ord[i] == gSel) pos = i;
     switch (k.vk) {
-        case VK_UP: gSel = (gSel + n - 1) % n; break;
-        case VK_DOWN: gSel = (gSel + 1) % n; break;
-        case VK_HOME: gSel = 0; break;
-        case VK_END: gSel = n - 1; break;
+        case VK_UP: gSel = ord[(pos + n - 1) % n]; break;
+        case VK_DOWN: gSel = ord[(pos + 1) % n]; break;
+        case VK_HOME: gSel = ord[0]; break;
+        case VK_END: gSel = ord[n - 1]; break;
+        case VK_TAB:
+            gByYear = !gByYear;
+            gApp->setOpt("picker.byYear", gByYear);
+            break;
+        case VK_LEFT:
+        case VK_RIGHT: {  // the first look of the previous / next group
+            auto g = [&](int p) { return gByYear ? std::string(v[ord[p]].year) : std::string(v[ord[p]].group); };
+            int p = pos;
+            if (k.vk == VK_RIGHT) {
+                while (p < n - 1 && g(p) == g(pos)) ++p;
+            } else {
+                while (p > 0 && g(p) == g(pos)) --p;
+                std::string gg = g(p);
+                while (p > 0 && g(p - 1) == gg) --p;
+            }
+            gSel = ord[p];
+            break;
+        }
         case VK_ESCAPE: gWhich = O_NONE; break;
         case VK_RETURN: pick = gSel; break;
         default:
-            if (k.vk >= '1' && k.vk <= '9' && k.vk - '1' < n) pick = k.vk - '1';
-            else if (k.vk >= 'A' && k.vk <= 'Z' && 9 + (k.vk - 'A') < n) pick = 9 + (k.vk - 'A');
+            if (k.vk >= '1' && k.vk <= '9' && k.vk - '1' < n) pick = ord[k.vk - '1'];
+            else if (k.vk >= 'A' && k.vk <= 'Z' && 9 + (k.vk - 'A') < n) pick = ord[9 + (k.vk - 'A')];
             break;
     }
     if (pick >= 0) {
@@ -568,6 +620,7 @@ void App::openSettings() {
 }
 void App::openLookPicker() {
     gWhich = O_PICKER;
+    gByYear = gApp->opt("picker.byYear", 0) != 0;
     gSel = 0;
     for (int i = 0; i < (int)looks().size(); ++i)
         if (looks()[i].id == gApp->set.theme) gSel = i;

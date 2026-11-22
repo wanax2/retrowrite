@@ -38,6 +38,10 @@ std::vector<std::string> splitLines(const std::string& s) {
 
 // ================================================================== main()
 void Session::main() {
+    if (B.flavor) {
+        flMain();
+        return;
+    }
     if (B.pcb) {
         pcbMain();
         return;

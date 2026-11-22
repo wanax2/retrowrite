@@ -314,6 +314,9 @@ enum Cmd51 {
     C_STYLES, C_MARK_DEFINE, C_MARK_GENERATE, C_CMP_ADD, C_CMP_REMOVE, C_CMT_CREATE, C_CMT_EDIT, C_CMT_CONVERT,
     C_MACRO_DEF, C_MACRO_EXEC, C_OUT_ON, C_OUT_OFF, C_OUT_MOVE, C_OUT_COPY, C_OUT_DELETE, C_PARANUM, C_OUT_DEFINE,
     C_MC_FIELD, C_MC_ENDREC, C_MC_INPUT, C_MC_PAGEOFF, C_MC_NEXT, C_MC_MORE, C_MERGE, C_F_REDLN, C_F_STKOUT, C_TRACK,
+    // 1.54: WordPerfect 6.0
+    C_NEW, C_OPEN, C_CLOSE, C_SAVEAS, C_FILEMGR, C_EXITWP, C_UNDO, C_SELALL, C_V_BUTTONS, C_V_RIBBON, C_V_PULL,
+    C_W_NEXT, C_W_PREV, C_ABOUT, C_REPLACE60, C_F_DBLUND, C_ZOOM,
 };
 struct PItem {
     const char* text;  // "~R~etrieve"; nullptr = separator
@@ -331,7 +334,7 @@ enum {
     SM_TABLES, SM_MATH, SM_FOOTNOTE, SM_ENDNOTE, SM_JUSTIFY, SM_ALIGN, SM_XREF, SM_TOA, SM_MASTER, SM_COMPARE,
     SM_MACRO, SM_OUTLINE, SM_MERGECODES, SM_APPEAR, SM_GRBOX
 };
-const std::vector<PMenu>& bar51() {
+const std::vector<PMenu>& barMenus51() {
     static const std::vector<PMenu> m = {
         {"~F~ile", {{"~R~etrieve", C_RETRIEVE, -1, false}, {"~S~ave", C_SAVE, -1, false}, SEP,
                     {"Text ~I~n", C_NA, SM_TEXTIN, false}, {"Text ~O~ut", C_NA, SM_TEXTOUT, false}, SEP,
@@ -379,6 +382,60 @@ const std::vector<PMenu>& bar51() {
                         {"~L~ine", C_NA, SM_GRBOX, false}, SEP, {"~E~quation", C_NA, SM_GRBOX, false}}},
         {"~H~elp", {{"~H~elp", C_HELP, -1, false}, {"~I~ndex", C_HELP_INDEX, -1, false},
                     {"~T~emplate", C_HELP_TEMPLATE, -1, false}}},
+    };
+    return m;
+}
+// WordPerfect 6.0 for DOS: the menu bar of its text mode (File Edit View Layout Tools Font Graphics
+// Window Help), the submenus shared with 5.1
+const std::vector<PMenu>& barMenus60() {
+    static const std::vector<PMenu> m = {
+        {"~F~ile", {{"~N~ew", C_NEW, -1, false}, {"~O~pen...", C_OPEN, -1, false}, {"~R~etrieve...", C_RETRIEVE, -1, false},
+                    {"~C~lose", C_CLOSE, -1, false}, SEP, {"~S~ave", C_SAVE, -1, false}, {"Save ~A~s...", C_SAVEAS, -1, false},
+                    SEP, {"~F~ile Manager...", C_FILEMGR, -1, false}, {"~M~aster Document", C_NA, SM_MASTER, false},
+                    {"Compare ~D~ocuments", C_NA, SM_COMPARE, false}, {"S~u~mmary...", C_SUMMARY, -1, false}, SEP,
+                    {"Se~t~up", C_NA, SM_SETUP, false}, SEP, {"~P~rint/Fax...", C_PRINT, -1, false}, SEP,
+                    {"Go to ~S~hell...", C_SHELL, -1, false}, {"E~x~it...", C_EXIT, -1, false},
+                    {"Exit ~W~P...", C_EXITWP, -1, false}}},
+        {"~E~dit", {{"~U~ndo", C_UNDO, -1, false}, {"U~n~delete...", C_UNDELETE, -1, false}, SEP,
+                    {"Cu~t~", C_MOVE, -1, true}, {"~C~opy", C_COPY, -1, true}, {"~P~aste", C_PASTE, -1, false},
+                    {"~A~ppend...", C_APPEND, -1, true}, {"~D~elete", C_DELETE, -1, true}, SEP,
+                    {"~B~lock", C_BLOCK, -1, false}, {"~S~elect", C_NA, SM_SELECT, false},
+                    {"C~o~nvert Case", C_NA, SM_CASE, true}, SEP, {"S~e~arch...", C_S_FWD, -1, false},
+                    {"~R~eplace...", C_S_REPL, -1, false}, {"~G~o to...", C_GOTO, -1, false}, SEP,
+                    {"Co~m~ment", C_NA, SM_COMMENT, false}}},
+        {"~V~iew", {{"~T~ext Mode", C_NA, -1, false}, {"~G~raphics Mode", C_NA, -1, false},
+                    {"~P~age Mode", C_NA, -1, false}, {"Print Pre~v~iew", C_PRINT, -1, false}, SEP,
+                    {"~Z~oom", C_ZOOM, -1, false}, SEP, {"~B~utton Bar", C_V_BUTTONS, -1, false},
+                    {"~R~ibbon", C_V_RIBBON, -1, false}, {"P~u~ll-Down Menus", C_V_PULL, -1, false}, SEP,
+                    {"Reveal ~C~odes", C_REVEAL, -1, false}}},
+        {"~L~ayout", {{"~C~haracter...", C_L_OTHER, -1, false}, {"~L~ine...", C_L_LINE, -1, false},
+                      {"~P~age...", C_L_PAGE, -1, false}, {"~D~ocument...", C_L_DOC, -1, false}, SEP,
+                      {"Colu~m~ns", C_NA, SM_COLUMNS, false}, {"~T~ables", C_NA, SM_TABLES, false}, SEP,
+                      {"~F~ootnote", C_NA, SM_FOOTNOTE, false}, {"~E~ndnote", C_NA, SM_ENDNOTE, false},
+                      {"C~o~mment", C_NA, SM_COMMENT, false}, SEP, {"~J~ustification", C_NA, SM_JUSTIFY, false},
+                      {"~A~lignment", C_NA, SM_ALIGN, false}, SEP, {"~S~tyles...", C_STYLES, -1, false}}},
+        {"~T~ools", {{"~W~riting Tools...", C_SPELL, -1, false}, {"~S~peller...", C_SPELL, -1, false},
+                     {"~T~hesaurus...", C_THES, -1, false}, {"~G~rammatik...", C_GRAMMAR, -1, false}, SEP,
+                     {"~M~acro", C_NA, SM_MACRO, false}, {"~O~utline", C_NA, SM_OUTLINE, false},
+                     {"~P~aragraph Number...", C_PARANUM, -1, false}, SEP, {"~D~ate", C_DATE_TEXT, -1, false},
+                     {"Date ~F~ormat...", C_DATE_FMT, -1, false}, SEP, {"Merge ~C~odes", C_NA, SM_MERGECODES, false},
+                     {"M~e~rge...", C_MERGE, -1, false}, {"So~r~t...", C_SORT, -1, false}, SEP,
+                     {"~X~ref", C_NA, SM_XREF, false}, {"Gene~r~ate...", C_MARK_GENERATE, -1, false},
+                     {"Track Ch~a~nges...", C_TRACK, -1, false}}},
+        {"F~o~nt", {{"~F~ont...", C_F_BASE, -1, false}, {"~N~ormal", C_F_NORMAL, -1, false}, SEP,
+                    {"~B~old", C_F_BOLD, -1, false}, {"~I~talics", C_F_ITALIC, -1, false},
+                    {"~U~nderline", C_F_UNDER, -1, false}, {"~D~ouble Underline", C_F_DBLUND, -1, false},
+                    {"~R~edline", C_F_REDLN, -1, false}, {"~S~trikeout", C_F_STKOUT, -1, false}, SEP,
+                    {"~A~ppearance", C_NA, SM_APPEAR, false}, {"Print ~C~olor...", C_NA, -1, false},
+                    {"~W~P Characters...", C_NA, -1, false}}},
+        {"~G~raphics", {{"~R~etrieve Image...", C_NA, -1, false}, {"Graphics ~B~oxes", C_NA, SM_GRBOX, false},
+                        {"Graphics ~L~ines", C_NA, SM_GRBOX, false}, {"B~o~rders", C_NA, -1, false}, SEP,
+                        {"~E~quations", C_NA, SM_GRBOX, false}}},
+        {"~W~indow", {{"~S~witch", C_SWITCH, -1, false}, {"~N~ext", C_W_NEXT, -1, false},
+                      {"~P~revious", C_W_PREV, -1, false}, SEP, {"~C~ascade", C_NA, -1, false},
+                      {"~T~ile", C_NA, -1, false}, SEP, {"Ma~x~imize", C_NA, -1, false}, {"~M~inimize", C_NA, -1, false}}},
+        {"~H~elp", {{"~C~ontents", C_HELP, -1, false}, {"~I~ndex", C_HELP_INDEX, -1, false},
+                    {"~T~emplate", C_HELP_TEMPLATE, -1, false}, SEP, {"~A~bout WordPerfect...", C_ABOUT, -1, false}}},
     };
     return m;
 }
@@ -530,11 +587,13 @@ struct Prompt {
 
 class WPTheme : public Theme {
 public:
-    explicit WPTheme(App& a, bool five1 = false) : A(a), v51(five1) {
+    explicit WPTheme(App& a, bool five1 = false, bool six0 = false) : A(a), v51(five1 || six0), v60(six0) {
         if (v51) load51();
         showComments = A.opt("wp.comments", 1) != 0;
     }
-    const wchar_t* name() const override { return v51 ? L"WordPerfect 5.1" : L"WordPerfect 4.2"; }
+    const wchar_t* name() const override { return v60 ? L"WordPerfect 6.0" : v51 ? L"WordPerfect 5.1" : L"WordPerfect 4.2"; }
+    // the pull-down menus of this version
+    const std::vector<PMenu>& bar51() const { return v60 ? barMenus60() : barMenus51(); }
 
     bool requestClose() override {
         bool dirty = false;
@@ -743,7 +802,8 @@ public:
 private:
     App& A;
     enum Mode { M_EDIT, M_HELP, M_LIST, M_LOOK, M_SPELL, M_THES, M_GRAM, M_GSTATS, M_FORM, M_NOTE, M_TABS, M_TBL } mode = M_EDIT;
-    const bool v51;  // WordPerfect 5.1 look
+    const bool v51;  // WordPerfect 5.1 look (and 6.0, which builds on it)
+    const bool v60;  // WordPerfect 6.0: the menu bar, button bar and ribbon, CUA keys
     bool reveal = false;
     Prompt pr;
     std::u32string msg;
@@ -4155,7 +4215,12 @@ private:
     std::u32string nameBuf;
 
     void load51() {
-        c51 = A.opt("wp51.colors", 0);
+        c51 = A.opt(v60 ? "wp60.colors" : "wp51.colors", v60 ? 1 : 0);
+        if (v60) {
+            buttons60 = A.opt("wp60.buttonBar", 1) != 0;
+            ribbon60 = A.opt("wp60.ribbon", 0) != 0;
+            pull60 = A.opt("wp60.menuBar", 1) != 0;
+        }
         barAlways = A.opt("wp51.menuBar", 0) != 0;
         barSep = A.opt("wp51.menuSep", 0) != 0;
         fnStatus = A.opt("wp51.fnStatus", 1) != 0;
@@ -4178,7 +4243,90 @@ private:
         for (size_t i = 0; i < datePat.size(); ++i) A.setOpt(("wp51.date" + std::to_string(i)).c_str(), (int)datePat[i]);
     }
 
-    int barRows() const { return barAlways ? (barSep ? 2 : 1) : 0; }
+    int barRows() const {
+        if (v60) return (pull60 ? 1 : 0) + (buttons60 ? 1 : 0) + (ribbon60 ? 1 : 0);
+        return barAlways ? (barSep ? 2 : 1) : 0;
+    }
+    // 6.0: View > Button Bar, Ribbon, Pull-Down Menus
+    bool buttons60 = true, ribbon60 = false, pull60 = true;
+    int zoom60 = 100;
+    struct Button60 { const char* label; int cmd; };
+    static const std::vector<Button60>& buttonList60() {
+        static const std::vector<Button60> b = {
+            {"FileMgr", C_FILEMGR}, {"Save As", C_SAVEAS}, {"Print", C_PRINT}, {"Search", C_S_FWD},
+            {"Replace", C_S_REPL}, {"Speller", C_SPELL}, {"Thesaur", C_THES}, {"Grammatik", C_GRAMMAR},
+            {"Font", C_F_BASE}, {"Styles", C_STYLES}, {"Tables", C_TBL_CREATE}, {"Reveal", C_REVEAL},
+        };
+        return b;
+    }
+    int buttonY60() const { return pull60 ? 1 : 0; }
+    int ribbonY60() const { return buttonY60() + (buttons60 ? 1 : 0); }
+    void drawButtons60(Screen& s) {
+        const Scheme& C = sch();
+        int y = buttonY60();
+        s.fill(0, y, s.w, 1, U' ', C.text);
+        int x = 1;
+        for (const Button60& b : buttonList60()) {
+            int w = (int)strlen(b.label);
+            if (x + w + 2 > s.w) break;
+            s.put(x, y, 0x25BA, C.bold);  // the button's arrow
+            s.text(x + 1, y, b.label, C.menu);
+            x += w + 3;
+        }
+    }
+    int buttonAt60(int x) const {
+        int bx = 1;
+        for (int i = 0; i < (int)buttonList60().size(); ++i) {
+            int w = (int)strlen(buttonList60()[i].label);
+            if (x >= bx && x < bx + w + 1) return buttonList60()[i].cmd;
+            bx += w + 3;
+        }
+        return 0;
+    }
+    std::u32string justName60() {
+        Editor& e = E();
+        switch (e.doc->paras[e.cur.p].align) {
+            case AL_CENTER: return U("Center");
+            case AL_RIGHT: return U("Right");
+            case AL_JUSTIFY: return U("Full");
+            default: return U("Left");
+        }
+    }
+    void drawRibbon60(Screen& s) {
+        const Scheme& C = sch();
+        int y = ribbonY60();
+        s.fill(0, y, s.w, 1, U' ', C.menu);
+        int cols = std::max(1, (int)E().doc->paras[E().cur.p].ncols);
+        std::u32string f[] = {itou(zoom60) + U("%"), U("Normal"), U("Col ") + itou(cols), justName60(), U("Courier 10cpi"), U("12pt")};
+        int w[] = {6, 12, 7, 9, 20, 6};
+        int x = 1;
+        for (int i = 0; i < 6; ++i) {
+            if (x + w[i] + 2 > s.w) break;
+            s.fill(x, y, w[i], 1, U' ', C.text);
+            s.text(x, y, f[i], C.text, w[i] - 1);
+            s.put(x + w[i] - 1, y, 0x2193, C.text);  // the list arrow
+            x += w[i] + 2;
+        }
+    }
+    // the font on the status line
+    std::u32string font60() {
+        uint8_t a = E().attrAtCursor();
+        std::u32string f = U("Courier 10cpi");
+        if (a & A_BOLD) f += U(" Bold");
+        if (a & A_ITALIC) f += U(" Italic");
+        return f;
+    }
+    void quickSave60() {
+        Editor& e = E();
+        if (e.doc->path.empty()) { saveAs(nullptr); return; }
+        std::wstring err;
+        if (!A.save(e, e.doc->path, err)) sayErr(err);
+        else say(U("Document saved: ") + upper(e.doc->path));
+    }
+    void about60() {
+        menu51("WordPerfect 6.0 for DOS (look) - after WordPerfect Corporation, 1993.  RetroWrite: 1 ~O~K: 0",
+               [](char32_t) {});
+    }
     bool blockOn() { return E().selOn && E().selSticky; }
     void na(const char* what) { msg = U(what) + U(" is not available in RetroWrite"); }
     void na() { say("Not available in RetroWrite"); }
@@ -4276,7 +4424,11 @@ private:
         if (mode == M_SPELL) { drawSpell(s, textRows); return; }
         drawStatus(s, y0 + textRows);
         if (reveal) drawReveal(s, y0 + textRows + 1);
-        if (y0 || barOn) drawBar(s);
+        if (v60 && mode == M_EDIT) {
+            if (buttons60) drawButtons60(s);
+            if (ribbon60) drawRibbon60(s);
+        }
+        if ((v60 ? pull60 && mode == M_EDIT : y0) || barOn) drawBar(s);
         if (barOn) {
             s.curOn = false;
             if (mOpen >= 0) {
@@ -4324,6 +4476,7 @@ private:
         else if (movePending) left = U("Move cursor; press Enter to retrieve.");
         else if (mode == M_NOTE) left = noteTitle51() + U(": Press Exit when done");
         else if (!indicators().empty()) left = indicators();
+        else if (v60) left = font60();
         else if (!e.doc->path.empty() && fnStatus) {
             left = upper(e.doc->path);
             if (e.doc->fmt == FMT_TXT || e.doc->follow) left += U("  ") + A.encLabel(e);
@@ -4383,7 +4536,7 @@ private:
         }
         const char* h = "(Press F3 for Help)";
         int hx = s.w - (int)strlen(h) - 1;
-        if (hx > barX((int)m.size() - 1) + 10) s.text(hx, 0, h, C.menu);
+        if (!v60 && hx > barX((int)m.size() - 1) + 10) s.text(hx, 0, h, C.menu);
         if (barSep && barAlways) s.fill(0, 1, s.w, 1, 0x2500, C.text);
     }
     void pullRect(const PMenu& M, int x0, int y0, int& x, int& y, int& w, int& h) const {
@@ -4571,6 +4724,10 @@ private:
             openBar();
             return true;
         }
+        if (v60 && pr.type == Prompt::NONE && mode == M_EDIT && !familyMove && key60(k)) {
+            eatChar = true;
+            return true;
+        }
         if (mode == M_FORM && pr.type == Prompt::NONE) {
             msg.clear();
             formKey(k);
@@ -4592,6 +4749,58 @@ private:
             }
         }
         return false;
+    }
+
+    // WordPerfect 6.0's own keys: Ctrl+B/I/U, the Windows-style Ctrl+X/C/V/Z, F10 Save As,
+    // Ctrl+F12 Save, Shift+F10 Open, F5 File Manager, Alt+letter opens that menu
+    bool key60(const Key& k) {
+        Editor& e = E();
+        msg.clear();
+        if (k.ctrl && !k.alt) {
+            switch (k.vk) {
+                case 'B': cmd51(C_F_BOLD); return true;
+                case 'I': cmd51(C_F_ITALIC); return true;
+                case 'U': cmd51(C_F_UNDER); return true;
+                case 'Z': e.undo(); return true;
+                case 'X': if (e.hasSel()) { A.cut(e); } return true;
+                case 'C': if (e.hasSel()) { A.copy(e); e.endSel(); } return true;
+                case 'V': A.paste(e); return true;
+                case 'N': cmd51(C_NEW); return true;
+                case 'O': cmd51(C_OPEN); return true;
+                case 'S': quickSave60(); return true;
+                case 'P': cmd51(C_PRINT); return true;
+                case 'F': cmd51(C_S_FWD); return true;
+                case 'R': cmd51(C_S_REPL); return true;
+                case 'G': cmd51(C_GOTO); return true;
+                case 'A': selectAll60(); return true;
+                default: break;
+            }
+            if (k.vk == FK(12) && !k.shift) { quickSave60(); return true; }
+            return false;
+        }
+        if (k.alt && !k.ctrl && !k.shift && k.vk >= 'A' && k.vk <= 'Z' && pull60) {
+            const auto& m = bar51();
+            for (int i = 0; i < (int)m.size(); ++i)
+                if (hotOf51(m[i].title) == (char)k.vk) {
+                    openBar();
+                    openMenu(i);
+                    return true;
+                }
+            return false;
+        }
+        if (!k.ctrl && !k.alt) {
+            if (k.vk == FK(10) && !k.shift) { saveAs(nullptr); return true; }
+            if (k.vk == FK(10) && k.shift) { cmd51(C_OPEN); return true; }
+            if (k.vk == FK(5) && !k.shift) { cmd51(C_FILEMGR); return true; }
+            if (k.vk == FK(12) && !k.shift) { e.selOn && e.selSticky ? e.endSel() : e.startSel(true); return true; }
+        }
+        return false;
+    }
+    void selectAll60() {
+        Editor& e = E();
+        e.docHome(false);
+        e.startSel(true);
+        e.docEnd(true);
     }
 
     // F-keys that differ from 4.2; false = use the 4.2 behaviour
@@ -4771,6 +4980,27 @@ private:
             case C_MERGE: mergePrompt(); break;
             case C_F_REDLN: redlineStrike(A_INS); break;
             case C_F_STKOUT: redlineStrike(A_DEL); break;
+            case C_NEW: A.newDoc(); break;
+            case C_OPEN: case C_FILEMGR: listFilesPrompt(); break;
+            case C_CLOSE: exitSeq(); break;
+            case C_SAVEAS: saveAs(nullptr); break;
+            case C_EXITWP: exitSeq(); break;
+            case C_UNDO: e.undo(); break;
+            case C_V_BUTTONS: buttons60 = !buttons60; A.setOpt("wp60.buttonBar", buttons60); break;
+            case C_V_RIBBON: ribbon60 = !ribbon60; A.setOpt("wp60.ribbon", ribbon60); break;
+            case C_V_PULL: pull60 = !pull60; A.setOpt("wp60.menuBar", pull60); break;
+            case C_W_NEXT: case C_W_PREV: switchDoc(); break;
+            case C_ABOUT: about60(); break;
+            case C_F_DBLUND: boldOrUnder(A_UNDER); break;
+            case C_ZOOM:
+                menu51("Zoom: 1 ~5~0%; 2 ~7~5%; 3 ~1~00%; 4 1~2~5%; 5 1~5~0%; 6 ~2~00%: 0", [this](char32_t c) {
+                    static const int z[] = {50, 75, 100, 125, 150, 200};
+                    if (c >= U'1' && c <= U'6') {
+                        zoom60 = z[c - U'1'];
+                        say(U("Zoom ") + itou(zoom60) + U("% (shown in the ribbon; the text mode screen stays 80 columns)"));
+                    }
+                });
+                break;
             default: na(); break;
         }
     }
@@ -5623,7 +5853,7 @@ private:
                     std::string n = std::string(themeName(i)) + " (" + themeYear(i) + ")";
                     std::string lab = n;
                     fRow(s, 2 + i, k, "", U(""));
-                    s.text(9, 2 + i, lab.c_str(), i == TH_WP51 ? C.bold : C.text);
+                    s.text(9, 2 + i, lab.c_str(), i == A.set.theme ? C.bold : C.text);
                     hits.back().hot = k;
                 }
                 break;
@@ -5940,7 +6170,7 @@ private:
             int d = k.vk == VK_UP ? -1 : 1;
             if (f == FM_COLORS) {
                 c51 = (c51 + d + kNumSchemes51) % kNumSchemes51;
-                A.setOpt("wp51.colors", c51);
+                A.setOpt(v60 ? "wp60.colors" : "wp51.colors", c51);
             } else if (f == FM_KBD) kbdSel = std::clamp(kbdSel + d, 0, 4);
             else if (f == FM_STYLES) styleSel = std::clamp(styleSel + d, 1, std::max(1, (int)A.ed().doc->styles.size() - 1));
         }
@@ -6095,7 +6325,7 @@ private:
             case FM_COLORS:
                 if (u >= U'1' && u < (char32_t)(U'1' + kNumSchemes51)) {
                     c51 = (int)(u - U'1');
-                    A.setOpt("wp51.colors", c51);
+                    A.setOpt(v60 ? "wp60.colors" : "wp51.colors", c51);
                 }
                 break;
             case FM_MENUOPT:
@@ -6496,7 +6726,7 @@ private:
                 break;
             case FM_LOOK: {
                 int i = (u >= U'1' && u <= U'9') ? (int)(u - U'1') : (u >= U'A' && u <= U'Z') ? 9 + (int)(u - U'A') : -1;
-                if (i >= 0 && i < TH_COUNT && i != TH_WP51) {
+                if (i >= 0 && i < TH_COUNT && i != A.set.theme) {
                     A.switchTheme(i);  // destroys this theme: nothing may follow
                     return;
                 }
@@ -7783,3 +8013,5 @@ void WPTheme::insertDate() {
 Theme* makeWPTheme(App& a) { return new WPTheme(a); }
 
 Theme* makeWP51Theme(App& a) { return new WPTheme(a, true); }
+
+Theme* makeWP60Theme(App& a) { return new WPTheme(a, true, true); }

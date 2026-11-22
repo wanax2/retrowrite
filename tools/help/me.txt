@@ -1,0 +1,21 @@
+TITLE: Multi-Edit 6 (1991)
+F1: yes
+
+Multi-Edit, from American Cybernetics, was a popular programmer's
+editor for DOS: many files in overlapping windows, a large macro
+language, compiler support and pull-down menus.
+
+## In RetroWrite
+This look is built from what is remembered of Multi-Edit rather than
+from a copy of it: a grey menu bar (File Edit Search Block Text Macro
+Window Other Help), the file in a double-framed blue window with its
+window number and name in the top border and a scroll bar, and a status
+line with the line, column and the Insert, Indent and word-wrap modes.
+F10, or Alt and a menu's letter, opens the menus.
+
+## Keys
+F2  save           F3  load a file     Alt-F3  close the window
+F5  search         Ctrl-F5  again      F6  replace
+F7  mark lines     Ctrl-Y  delete line Alt-Bksp  undo
+Alt-N  next window Alt-0  window list  Alt-G  go to line
+Alt-X  exit        F10  the menus

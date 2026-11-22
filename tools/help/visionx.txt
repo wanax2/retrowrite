@@ -1,0 +1,27 @@
+TITLE: ViSiON-X 1.10 (1994)
+F1: yes
+
+ViSiON-X, written by Ryec, was a BBS program of the early 1990s known for
+its looks: ANSI menus, an "ultra cool" Waiting For Caller screen, a Matrix
+in front of the board where callers logged in or applied, rumors,
+one-liners, voting and real-time multinode chat.
+
+## In RetroWrite
+This is the WWIV board RetroWrite runs (its own users, message bases and
+file areas, in %APPDATA%\RetroWrite\VisionX), answering calls as ViSiON-X.
+The sysop's screen shows the Waiting For Caller screen with the day's
+figures; Space logs on locally, F fast-logs on as the sysop. Callers meet
+the Matrix: Login, Apply (a new account), Check access, Page, Hangup. The
+Main, Message, Transfer and E-mail menus use the letters of ViSiON-X's
+documentation and are hot keys; the bottom line of the sysop's screen
+shows who is on. It takes calls by Telnet (port 2325) or modem. The screens
+are RetroWrite's own, drawn after ViSiON-X's documentation; nothing of the
+program itself is used.
+
+## Keys
+Main:  M messages  T transfers  E e-mail  F feedback  C chat  J jump
+       conference  R rumors  O one-liners  V voting  W last callers
+       Y your status  S system stats  K konfig  G goodbye  /O off quick
+Message:  R read  P post  N newscan  A area  K kill  + / - next / previous
+Transfer: L list  D download  U upload  N newscan  S search  B batch
+WFC:   Space log on  F fast logon  A answer  C setup  U users  Q quit

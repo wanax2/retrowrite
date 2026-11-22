@@ -63,7 +63,7 @@ std::u32string UC(const std::string& cp) { return fromCodepage(cp, 437); }
 
 class WwivTheme : public Theme, public Host {
 public:
-    explicit WwivTheme(App& a, bool pcbLook = false) : A(a), bbs(D, *this), isPcb(pcbLook) {
+    explicit WwivTheme(App& a, bool pcbLook = false, int flavorLook = 0) : A(a), bbs(D, *this), isPcb(pcbLook), flavor(flavorLook) {
         static std::thread t(tickLoop);
         static bool started = false;
         if (!started) {
@@ -77,7 +77,8 @@ public:
             DWORD len = 256;
             if (GetUserNameW(n, &len)) sysop = wToUtf8(n);
         }
-        std::string folder = appData() + (isPcb ? "\\RetroWrite\\PCBoard" : "\\RetroWrite\\WWIV");
+        static const char* const kFolders[] = {"WWIV", "VisionX", "Telegard", "Renegade", "Wildcat"};
+        std::string folder = appData() + "\\RetroWrite\\" + (isPcb ? std::string("PCBoard") : std::string(kFolders[std::clamp(flavor, 0, 4)]));
         CreateDirectoryW(utf8ToW(appData() + "\\RetroWrite").c_str(), nullptr);
         opened = D.open(folder, sysop.empty() ? "The Sysop" : sysop, err);
         if (!opened) note = "Can't open the BBS in " + folder + ": " + err;
@@ -100,7 +101,19 @@ public:
             D.cfg.telnetPort = 2324;
             D.saveConfig();
         }
+        if (opened && flavor && D.cfg.telnetPort == 2323) {  // and the others on 2325 ... 2328
+            D.cfg.telnetPort = 2324 + flavor;
+            D.saveConfig();
+        }
+        if (opened && flavor && !D.subs.empty() && !D.subs[0].msgs.empty() && D.subs[0].msgs[0].title == "Welcome to the board!") {
+            static const char* const kNames[] = {"", "ViSiON-X", "Telegard", "Renegade", "Wildcat!"};
+            D.subs[0].msgs[0].text = {std::string("Welcome! This is a ") + kNames[flavor] + " board, running inside RetroWrite.", "",
+                                      "? shows each menu's commands. The Message and File menus have their",
+                                      "own letters; Q goes back to the main menu, G says goodbye.", "", "- the sysop"};
+            D.saveSub(0);
+        }
         bbs.pcb = isPcb;
+        bbs.flavor = flavor;
         if (opened) bbs.start();
     }
     ~WwivTheme() override {
@@ -108,7 +121,10 @@ public:
         bbs.stop();
         if (conn) conn->close();
     }
-    const wchar_t* name() const override { return isPcb ? L"PCBoard" : L"WWIV"; }
+    const wchar_t* name() const override {
+        static const wchar_t* const kNames[] = {L"WWIV", L"ViSiON-X", L"Telegard", L"Renegade", L"Wildcat!"};
+        return isPcb ? L"PCBoard" : kNames[std::clamp(flavor, 0, 4)];
+    }
     bool idle() const override { return true; }
     void onActivate() override {
         gTickWnd = A.hwnd;
@@ -471,6 +487,7 @@ private:
     Data D;
     Bbs bbs;
     bool isPcb = false;
+    int flavor = 0;  // ViSiON-X, Telegard, Renegade, Wildcat! (wwiv::FL_...)
     bool opened = false, touched = false;
     std::string note;
     // the line
@@ -494,3 +511,7 @@ private:
 
 Theme* makeWwivTheme(App& a) { return new WwivTheme(a); }
 Theme* makePcboardTheme(App& a) { return new WwivTheme(a, true); }
+Theme* makeVisionXTheme(App& a) { return new WwivTheme(a, false, wwiv::FL_VISIONX); }
+Theme* makeTelegardTheme(App& a) { return new WwivTheme(a, false, wwiv::FL_TELEGARD); }
+Theme* makeRenegadeTheme(App& a) { return new WwivTheme(a, false, wwiv::FL_RENEGADE); }
+Theme* makeWildcatTheme(App& a) { return new WwivTheme(a, false, wwiv::FL_WILDCAT); }

@@ -1,0 +1,22 @@
+TITLE: Turbo Basic 1.1 (1987)
+F1: yes
+
+Turbo Basic, from Borland, was a fast compiling BASIC in the style of
+Turbo Pascal - an editor, a compiler and a run screen in one program -
+written by Robert Zale and later sold as PowerBASIC.
+
+## In RetroWrite
+The main menu runs across the top (File Edit Run Compile Options Setup
+Window Debug); the Edit window shows the line, column, the modes and
+the file name on its first line, and the Message and Trace windows sit
+under it. Alt+C compiles: the program is checked and the result goes to
+the Message window. Alt+R compiles and runs it on the user screen. The
+programs run on RetroWrite's own BASIC, the one behind the QBasic look,
+so QBasic programs (and most Turbo Basic ones) work: PRINT, INPUT,
+COLOR, LOCATE, graphics, SOUND and PLAY, files.
+
+## Keys
+Alt-R  run          Alt-C  compile      Alt-F5  the user screen
+F2  save            F3  load            F6  next file
+F7  go to line      F10  the main menu  Alt-X  quit
+Ctrl+Break  stop a running program

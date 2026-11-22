@@ -1,0 +1,21 @@
+TITLE: Crosstalk XVI (1983)
+F1: yes
+
+Crosstalk XVI, from Microstuf, was one of the first communications programs
+for the IBM PC, known for its status screen and its two-letter commands.
+
+## In RetroWrite
+Crosstalk starts at its status screen: the settings (NAme, NUmber, SPeed,
+DUplex, EMulate, CApture, SCript) with their command letters in capitals,
+and the "Command?" prompt. Two letters are enough. Esc goes between the
+terminal and the command prompt. Calls go out by Telnet (DIal host:port)
+or the modem (DIal M:phone), with the same transfers, capture, scripts and
+dialing directory as the other communications looks. Built from memory of
+the program.
+
+## Keys
+DIal address   GO (to the terminal)   BYe (hang up)
+SEnd / RQuest  upload / download      CApture  on / off
+DUplex  full / half    EMulate  the next emulation   LIst  the directory
+SCript name    CLear the screen   SPeed (the setup)   HElp   QUit
+Esc  terminal <-> command prompt      Alt-V  the editor

@@ -1,4 +1,4 @@
-RETROWRITE 1.53  -  a suite of retro DOS and OS/2 programs for Windows x64
+RETROWRITE 1.56  -  a suite of retro DOS and OS/2 programs for Windows x64
 ======================================================================
 
 RetroWrite brings back the programs of the DOS and OS/2 PC, each as a
@@ -8,24 +8,31 @@ one), Ctrl-Shift-T steps to the next, Ctrl-Shift-F1 is the help for the
 look you are in. The word-processor and editor looks all edit the same
 open documents.
 
-  DOS word processors   WordPerfect 4.2 and 5.1, WordStar 3.3, Microsoft
-                        Word 5, PC-Write 3, DisplayWrite 4, MultiMate,
-                        PFS:Write, XyWrite III Plus
-  Programmer's editors  Turbo C++, Turbo Pascal 5.5, QBasic (it runs the
-                        programs), Brief, Norton Editor, QEdit, MS-DOS
+  DOS word processors   WordPerfect 4.2, 5.1 and 6.0, WordStar 3.3 and 7,
+                        Microsoft Word 5, PC-Write 3, DisplayWrite 4,
+                        MultiMate, PFS:Write, Professional Write 2,
+                        Volkswriter 3, Leading Edge Word Processor,
+                        XyWrite III Plus
+  Programmer's editors  Turbo C++, Turbo Pascal 5.5, QBasic and Turbo
+                        Basic (they run the programs), Brief, Norton
+                        Editor, Multi-Edit, QEdit, KEDIT, SPF/PC, MS-DOS
                         Editor, Edlin, vi
-  Spreadsheets          VisiCalc, Lotus 1-2-3, Quattro Pro
-  Databases             dBASE III PLUS, dBASE IV, Paradox 3.5, FoxPro 2, Q&A
+  Spreadsheets          VisiCalc, SuperCalc 5, Lotus 1-2-3, Quattro Pro
+  Databases             dBASE III PLUS, dBASE IV, Paradox 3.5, FoxPro 2, Q&A,
+                        Clipper Summer '87 (compile, link and run .PRGs)
   Integrated            Lotus Symphony, Framework II, Microsoft Works 2,
                         PFS:First Choice
   Shells and utilities  XTree Gold, PC Tools Deluxe, Lotus Magellan, Norton
-                        Commander, File Commander/2, DESQview 2 (runs the other DOS looks in
-                        windows), Norton Utilities
+                        Commander, File Commander/2, SHEZ (a PKZIP shell),
+                        DESQview 2 (runs the other DOS looks in windows),
+                        Norton Utilities, Fastback Plus (backups)
   Personal              Quicken 4, Lotus Agenda, Harvard Graphics
-  Communications        PC-Talk III, ProComm, ProComm Plus, QModem,
-                        QModemPro, Telix, Telemate (Telnet, modems, Zmodem)
-  Bulletin boards       WWIV 4.12 and PCBoard 14.5: working boards that
-                        take calls by Telnet or modem
+  Communications        PC-Talk III, Crosstalk XVI, ProComm, ProComm Plus,
+                        QModem, QModemPro, Telix, Telemate (Telnet, modems,
+                        Zmodem)
+  Bulletin boards       WWIV 4.12, PCBoard 14.5, ViSiON-X, Telegard,
+                        Renegade and Wildcat! 3: working boards that take
+                        calls by Telnet or modem
   OS/2                  the Workplace Shell desktop and command prompts,
                         the Productivity applets, System Editor, EPM,
                         WordPerfect 5.2, 1-2-3/G, Mesa 2, IBM Works,
@@ -276,6 +283,50 @@ TABLES, COLUMNS, TAB STOPS, FOOTNOTES (1.6)
   vi               :syntax on|off, :set nu, :set matchparen, % to the
                    partner bracket; :sp / :new / ^W s split, ^W w next
                    window, :close :only; :ls and :b n buffers.
+
+NEW IN 1.56 - BOARDS, A SPREADSHEET, COMMUNICATIONS, ARCHIVES, BACKUPS
+  * ViSiON-X (/visionx), Telegard (/telegard), Renegade (/renegade) and
+    Wildcat! 3 (/wildcat): the WWIV board run as each of them - their
+    Waiting For Caller screens, logons (ViSiON-X's Matrix: Login, Apply,
+    Check access ...), hot-key menus and prompts, rumors and one-liners.
+    Each keeps its own board and answers on its own Telnet port (2325-2328).
+  * SuperCalc 5 (/supercalc): the sheet over three status lines, its /
+    letters, SUM(A1:A5) formulas, 1-2-3 .WK1 files.
+  * Crosstalk XVI (/crosstalk): the status screen and the two-letter
+    "Command?" prompt (DIal, GO, BYe, SEnd, RQuest, CApture ...).
+  * SHEZ (/shez): a PKZIP shell - open, view, extract, test, add to and
+    delete from .ZIP archives.
+  * Fastback Plus (/fastback): back up a folder into a backup set, restore
+    it (all or tagged files), compare it with the disk.
+  * ViSiON-X follows its documentation; the others are built from memory.
+
+NEW IN 1.55 - MORE PROGRAMMER'S TOOLS
+  * Turbo Basic 1.1 (/tb): Borland's IDE around the BASIC behind the QBasic
+    look - the Edit, Message and Trace windows; Alt+C compiles, Alt+R runs.
+  * Clipper Summer '87 (/clipper): a DOS prompt where CLIPPER compiles a
+    .PRG, PLINK86 FI links it and its name runs it on the dBASE engine;
+    PE edits it.
+  * KEDIT 5 (/kedit) and SPF/PC 2 (/spf): the mainframe editors on the PC -
+    a command line (LOCATE, CHANGE, FIND, SORT, FILE, SAVE ...), prefix and
+    line commands (I, D/DD, C/CC and M/MM with F/P or A/B, repeat, UC/LC),
+    KEDIT's current line and SPF's line numbers and PF keys.
+  * Multi-Edit 6 (/me): menu bar, a numbered framed window, F2 save, F3
+    load, F5/F6 search and replace.
+  * Multi-Edit, KEDIT and SPF/PC are built from memory of their screens.
+
+NEW IN 1.54 - MORE DOS WORD PROCESSORS
+  * WordPerfect 6.0 for DOS (/wp60): 5.1 with 6.0's text-mode screen - the
+    menu bar always on top (File Edit View Layout Tools Font Graphics
+    Window Help), the button bar, the ribbon (View menu), the font on the
+    status line, and the Ctrl+B/I/U, Ctrl+X/C/V/Z, F10 Save As, Ctrl+F12
+    Save, Shift+F10 Open and F5 File Manager keys.
+  * WordStar 7 (/ws7): the menu bar and the status line above the ruler,
+    WordStar 7's function keys (F9 save, F10 save and close); each menu
+    item shows and runs the ^K/^Q/^O/^P keys it stands for.
+  * Professional Write 2 (/prowrite), Volkswriter 3 (/volks) and the
+    Leading Edge Word Processor (/leading): menu bars, Volkswriter's Esc
+    command menu and ruler, Leading Edge's two-line function-key template.
+    These three are built from memory of their screens, not from copies.
 
 NEW IN 1.53
   * Outlook: mail is written in the word processor or editor you chose

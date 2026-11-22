@@ -222,8 +222,24 @@ void dbaseInitEngineImpl(App& A) {
 
 class DBaseTheme : public LookBase {
 public:
-    explicit DBaseTheme(App& a, bool foxPro = false) : LookBase(a), X(engine()), fox(foxPro) {
+    explicit DBaseTheme(App& a, bool foxPro = false, bool clipper = false) : LookBase(a), X(engine()), fox(foxPro), clip(clipper) {
         dbaseInitEngine(A);
+        if (clip) {  // a DOS prompt: no status bar, plain grey on black
+            savedStatus = X.status;
+            X.status = false;
+            X.con.attr = 0x07;
+            X.con.attrHi = 0x70;
+            X.con.clear();
+            X.con.row = X.con.col = 0;
+            X.con.out("Clipper Summer '87 (a RetroWrite look after Nantucket's Clipper, 1987)");
+            X.con.newline();
+            X.con.out("CLIPPER name compiles NAME.PRG, PLINK86 FI name links it, and then NAME runs it.");
+            X.con.newline();
+            X.con.out("PE name edits a program; DIR, TYPE, CLS and EXIT work too.");
+            X.con.newline();
+            X.con.newline();
+            return;
+        }
         // FoxPro's desktop is white on blue; dBASE's screen is the user's choice (dbase.screen)
         uint8_t want = fox || A.opt("dbase.screen", 0) == 1 ? 0x1F : 0x07;
         if (X.con.attr != want) {
@@ -234,7 +250,10 @@ public:
         }
         if (fox) X.con.attrHi = 0x30;
     }
-    const wchar_t* name() const override { return fox ? L"FoxPro 2" : L"dBASE III PLUS"; }
+    ~DBaseTheme() override {
+        if (clip) X.status = savedStatus;
+    }
+    const wchar_t* name() const override { return clip ? L"Clipper" : fox ? L"FoxPro 2" : L"dBASE III PLUS"; }
     bool idle() const override { return mode == M_DOT && !X.running() && X.req.type == xb::RQ_NONE; }
     bool requestClose() override {
         quitAll();
@@ -245,6 +264,9 @@ public:
 private:
     xb::Engine& X;
     bool fox = false;              // FoxPro 2: the menu bar, the desktop and the Command window
+    bool clip = false;             // Clipper: a DOS prompt where programs are compiled, linked and run
+    bool savedStatus = true;
+    std::map<std::string, bool> clipCompiled, clipLinked;  // NAME -> compiled into NAME.OBJ / linked into NAME.EXE
     int foxMenu = -1, foxItem = 0;
     bool foxBar = false;
     std::vector<int> foxMenuX;
@@ -340,12 +362,14 @@ private:
                 drawConsole(s);
             }
             s.fill(0, y, W, 1, U' ', cStd());
-            s.text(0, y, U(". "), cStd());
-            int room = W - 3;
+            std::u32string pro = clip ? U8(clipPrompt()) : U(". ");
+            int px = (int)pro.size();
+            s.text(0, y, pro, cStd());
+            int room = W - px - 1;
             int scroll = std::max(0, ccur - room + 1);
-            s.text(2, y, cmd.substr(std::min((size_t)scroll, cmd.size())), cStd(), room);
+            s.text(px, y, cmd.substr(std::min((size_t)scroll, cmd.size())), cStd(), room);
             s.curOn = true;
-            s.curX = 2 + ccur - scroll;
+            s.curX = px + ccur - scroll;
             s.curY = y;
             s.curBlock = !insertMode;
         } else if (mode == M_LINE) {
@@ -374,6 +398,16 @@ private:
             case VK_RETURN: {
                 eatChar = true;
                 std::string c = S8(cmd);
+                if (clip) {
+                    X.con.out(clipPrompt() + c);
+                    X.con.newline();
+                    cmd.clear();
+                    ccur = 0;
+                    histPos = -1;
+                    msg.clear();
+                    clipperCommand(c);
+                    return;
+                }
                 if (!fox) {
                     X.con.out(". " + c);
                     X.con.newline();
@@ -411,6 +445,7 @@ private:
             ccur = 0;
             return;
         }
+        if (clip) return;  // DOS has no function-key commands
         // function keys type their commands (dBASE III PLUS defaults)
         static const char* fk[] = {nullptr, "HELP", "ASSIST", "LIST", "DIR", "DISPLAY STRUCTURE", "DISPLAY STATUS",
                                    "DISPLAY MEMORY", "DISPLAY", "APPEND", "EDIT"};
@@ -659,6 +694,153 @@ private:
     void runCommand(const std::string& c) {
         X.command(c);
         pump();
+    }
+
+    // ============================================================ Clipper: the DOS prompt
+    std::string clipPrompt() const {
+        std::string d = X.defaultDir.empty() ? std::string("C:") : X.defaultDir;
+        for (auto& ch : d) ch = (char)toupper((unsigned char)ch);
+        if (d.size() == 2 && d[1] == ':') d += "\\";
+        return d + ">";
+    }
+    static std::string upperWord(const std::string& w) {
+        std::string u = w;
+        for (auto& ch : u) ch = (char)toupper((unsigned char)ch);
+        return u;
+    }
+    // NAME of "name", "name.prg", "c:\dir\name.exe"
+    static std::string baseName(const std::string& w) {
+        std::string b = w;
+        size_t sl = b.find_last_of("\\/:");
+        if (sl != std::string::npos) b = b.substr(sl + 1);
+        size_t dot = b.find('.');
+        if (dot != std::string::npos) b = b.substr(0, dot);
+        return upperWord(b);
+    }
+    void clipOut(const std::string& line) {
+        X.con.out(line);
+        X.con.newline();
+    }
+    void clipperCommand(const std::string& line) {
+        std::vector<std::string> w;
+        {
+            std::string t;
+            for (char ch : line) {
+                if (ch == ' ' || ch == '\t') {
+                    if (!t.empty()) w.push_back(t);
+                    t.clear();
+                } else t += ch;
+            }
+            if (!t.empty()) w.push_back(t);
+        }
+        if (w.empty()) return;
+        std::string c0 = upperWord(w[0]);
+        std::string arg = w.size() > 1 ? w[1] : "";
+        if (c0 == "EXIT") {
+            quitAll();
+            return;
+        }
+        if (c0 == "CLS") {
+            runCommand("CLEAR");
+            return;
+        }
+        if (c0 == "DIR") {
+            runCommand("DIR " + (arg.empty() ? std::string("*.*") : arg));
+            return;
+        }
+        if (c0 == "TYPE") {
+            if (arg.empty()) clipOut("Required parameter missing");
+            else runCommand("TYPE " + arg);
+            return;
+        }
+        if (c0 == "PE" || c0 == "EDIT" || c0 == "NE" || c0 == "Q") {
+            if (arg.empty()) {
+                clipOut("Usage: PE filename");
+                return;
+            }
+            std::string f = arg.find('.') == std::string::npos ? arg + ".PRG" : arg;
+            runCommand("MODIFY COMMAND " + f);
+            return;
+        }
+        if (c0 == "CLIPPER") {
+            if (arg.empty()) {
+                clipOut("Usage: CLIPPER <file>[.PRG]  - compiles the program into an object file");
+                return;
+            }
+            std::string name = baseName(arg);
+            std::string path = X.fullPath(arg, ".PRG");
+            std::wstring wp = utf8ToW(path);
+            std::string data;
+            if (!readFileBytes(wp, data)) {
+                clipOut("Can't open " + name + ".PRG");
+                return;
+            }
+            clipOut("Clipper Summer '87 (a RetroWrite look)");
+            clipOut("Compiling " + name + ".PRG");
+            int lines = 0, symbols = 0, consts = 0;
+            std::map<std::string, bool> seen;
+            std::string word;
+            bool inStr = false;
+            for (char ch : data) {
+                if (ch == '\n') ++lines;
+                if (ch == '"' || ch == '\'') {
+                    if (!inStr) ++consts;
+                    inStr = !inStr;
+                }
+                if (!inStr && (isalnum((unsigned char)ch) || ch == '_')) word += (char)toupper((unsigned char)ch);
+                else {
+                    if (!word.empty() && !isdigit((unsigned char)word[0]) && !seen[word]) {
+                        seen[word] = true;
+                        ++symbols;
+                    }
+                    if (!word.empty() && isdigit((unsigned char)word[0])) ++consts;
+                    word.clear();
+                }
+            }
+            clipOut("Code size " + std::to_string(lines * 19 + 64) + ", Symbols " + std::to_string(symbols) +
+                    ", Constants " + std::to_string(consts));
+            clipCompiled[name] = true;
+            clipLinked.erase(name);
+            return;
+        }
+        if (c0 == "PLINK86" || c0 == "RTLINK" || c0 == "TLINK" || c0 == "LINK") {
+            std::string target;
+            for (size_t i = 1; i < w.size(); ++i) {
+                std::string u = upperWord(w[i]);
+                if ((u == "FI" || u == "FILE") && i + 1 < w.size()) {
+                    target = w[i + 1];
+                    break;
+                }
+                if (u != "LIB" && target.empty() && u.find(',') == std::string::npos) target = w[i];
+            }
+            if (target.empty()) {
+                clipOut("Usage: PLINK86 FI <file>  - links the object file with CLIPPER.LIB into an .EXE");
+                return;
+            }
+            std::string name = baseName(target);
+            if (!clipCompiled.count(name)) {
+                clipOut("ERROR: file not found: " + name + ".OBJ  (compile it first: CLIPPER " + name + ")");
+                return;
+            }
+            clipOut("Linking " + name + ".OBJ + CLIPPER.LIB + EXTEND.LIB");
+            clipOut(name + ".EXE linked");
+            clipLinked[name] = true;
+            return;
+        }
+        // a program: NAME or NAME.EXE
+        std::string name = baseName(w[0]);
+        if (clipLinked.count(name)) {
+            runCommand("CLEAR");
+            runCommand("DO " + name);
+            return;
+        }
+        if (clipCompiled.count(name)) clipOut("Bad command or file name  (link it first: PLINK86 FI " + name + ")");
+        else {
+            std::wstring wp = utf8ToW(X.fullPath(name, ".PRG"));
+            std::string dummy;
+            if (readFileBytes(wp, dummy)) clipOut("Bad command or file name  (compile and link it: CLIPPER " + name + ", PLINK86 FI " + name + ")");
+            else clipOut("Bad command or file name");
+        }
     }
     // runs the program (a time slice) and takes up whatever the engine waits for
     void pump() {
@@ -2996,5 +3178,6 @@ private:
 
 Theme* makeDBaseTheme(App& a) { return new DBaseTheme(a); }
 Theme* makeFoxProTheme(App& a) { return new DBaseTheme(a, true); }
+Theme* makeClipperTheme(App& a) { return new DBaseTheme(a, false, true); }
 xb::Engine& dbaseEngine() { return engine(); }
 void dbaseInitEngine(App& a) { dbaseInitEngineImpl(a); }

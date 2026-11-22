@@ -1,0 +1,21 @@
+TITLE: Telegard 2.7 (1992)
+F1: yes
+
+Telegard grew out of the WWIV source code in the late 1980s and became
+one of the most widely used free BBS programs; many later programs,
+Renegade among them, came from it.
+
+## In RetroWrite
+The WWIV board RetroWrite runs (in %APPDATA%\RetroWrite\Telegard, Telnet
+port 2326), answering calls as Telegard: its Waiting For Call screen, the
+"NN:" logon (a name, a user number or NEW), the "Main Menu [Time Left]
+(?=Help) :" prompt and the Message and File sections with their letters.
+Built from memory of the program.
+
+## Keys
+Main:  M message section  F file section  E / R enter / read e-mail
+       B BBS list  C chat  O doors  T text files  U users  L last callers
+       V voting  A auto-message  Y your stats  D defaults  % feedback
+       G goodbye
+Messages: R read  P post  N new scan  A change base  ] [ next / previous
+Files:    L list  D download  U upload  N new  S search  F find  B batch

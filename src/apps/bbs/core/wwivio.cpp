@@ -1216,7 +1216,7 @@ void Session::valCurUser() {
 
 // ================================================================== the top of the screen
 void Session::tleft(bool x) {
-    if (B.pcb) {
+    if (B.pcb || B.flavor) {
         if (x && useron && nsl() == 0.0) {
             outstr("\r\nTime expired.\r\n");
             hangup = true;
@@ -1268,6 +1268,10 @@ void Session::tleft(bool x) {
 void Session::topscreen() {
     if (B.pcb) {  // PCBoard: its status lines at the bottom instead
         pcbStatus();
+        return;
+    }
+    if (B.flavor) {  // the other programs: one status line at the bottom
+        flStatus();
         return;
     }
     switch (topdata) {

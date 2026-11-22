@@ -79,6 +79,10 @@ enum ThemeId {
     TH_NE, TH_MAGELLAN, TH_TELEMATE,                 // 1.48: Norton Editor, Lotus Magellan, Telemate
     TH_WPOS2, TH_MESA, TH_FC2,                       // 1.49: WordPerfect 5.2 for OS/2, Mesa 2, File Commander/2
     TH_GEMPAINT,                                     // 1.50: GEM Paint
+    TH_WP60, TH_WS7, TH_PROWRITE, TH_VOLKS, TH_LEADING,  // 1.54: WordPerfect 6.0, WordStar 7, Professional Write,
+                                                     //       Volkswriter 3, Leading Edge Word Processor
+    TH_MULTIEDIT, TH_KEDIT, TH_SPF, TH_TBASIC, TH_CLIPPER,  // 1.55: Multi-Edit, KEDIT, SPF/PC, Turbo Basic, Clipper
+    TH_SUPERCALC, TH_CROSSTALK, TH_VISIONX, TH_TELEGARD, TH_RENEGADE, TH_WILDCAT, TH_SHEZ, TH_FASTBACK,  // 1.56
     TH_COUNT                                         // ids are stable; see looks.cpp for the order shown
 };
 

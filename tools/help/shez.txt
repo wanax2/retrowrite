@@ -1,0 +1,21 @@
+TITLE: SHEZ (1988)
+F1: yes
+
+SHEZ, by Jim Derr, was a shell for PKZIP and the other DOS archivers: it
+listed a folder's files and archives, opened an archive to show what was
+in it, and extracted, viewed, added and deleted members without typing
+PKZIP's command lines.
+
+## In RetroWrite
+The files of a folder are listed with folders first, then the archives,
+then the rest. Enter opens a folder or a .ZIP. In an archive the members
+show with their size, packed size, ratio and date; V views one, E extracts
+the tagged members (or the one under the bar), T tests every member, D
+deletes members. Outside, A adds the tagged files to an archive and E
+extracts a whole archive. Archives are real .ZIP files. Built from memory of
+the program.
+
+## Keys
+Enter  open          V  view           Space  tag
+A  add to archive    E  extract        T  test     D  delete
+Esc / Backspace  back up a level        R  reread the folder    Q  quit

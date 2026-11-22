@@ -556,17 +556,19 @@ void Session::pcbLogon() {
     pl("Scanning the message base for mail ...");
     if (w) {
         pcbColor(C_YELLOW);
-        pl("There " + std::string(w == 1 ? "is 1 message" : "are " + S(w) + " messages") + " addressed to you (Y reads them).");
+        pl("There " + std::string(w == 1 ? "is 1 message" : "are " + S(w) + " messages") + " addressed to you" + (B.flavor ? std::string(".") : std::string(" (Y reads them).")));
     } else pl("No mail is waiting for you.");
     pcbColor(C_NORM);
     D.saveStatus();
 }
 void Session::pcbNews() {
     pcbColor(C_YELLOW);
-    pl("NEWS - " + D.cfg.systemName);
+    pl((B.flavor ? "News - " : "NEWS - ") + D.cfg.systemName);
     pcbColor(C_NORM);
     std::string news = D.readText(D.gfiles() + "NEWS.TXT");
-    if (news.empty()) {
+    if (news.empty() && B.flavor) {
+        pl("  Welcome! ? shows the commands of each menu.");
+    } else if (news.empty()) {
         pl("  Welcome! Messages are under (R)ead and (E)nter, files under (F), (D) and (U).");
         pl("  Conferences: (J)oin one - each has its own messages. (H) lists every command.");
     } else {

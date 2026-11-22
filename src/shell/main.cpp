@@ -742,17 +742,6 @@ bool App::print(Editor& e, int pageFrom, int pageTo, bool dialog, std::wstring& 
     printLayout(d, lay);
     int pages = lay.pages();
     int from = pageFrom > 0 ? pageFrom : 1, to = pageTo > 0 ? pageTo : pages;
-#ifdef RW_LINUX
-    {  // no GDI printers here: the document goes out as PDF, to the default (CUPS) printer, or to
-       // the PDF viewer when no printer is set up (see linux/winlin.cpp)
-        (void)dialog;
-        wchar_t tmp[MAX_PATH] = L"";
-        GetTempPathW(MAX_PATH, tmp);
-        std::wstring pdf = std::wstring(tmp) + L"RetroWrite-print-" + std::to_wstring(GetCurrentProcessId()) + L".pdf";
-        if (!exportPdf(pdf, d, err)) return false;
-        return rwPrintPdf(pdf.c_str(), (pageFrom > 0 || pageTo > 0) ? from : 0, to, err);
-    }
-#endif
     bool cancelled = false;
     HDC dc = printerDC(dialog, pages, from, to, cancelled);
     if (!dc) {

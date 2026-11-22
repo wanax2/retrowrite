@@ -1,0 +1,21 @@
+TITLE: SuperCalc 5 (1988)
+F1: yes
+
+SuperCalc, first sold by Sorcim in 1980 and later by Computer Associates,
+was VisiCalc's early rival and lived on through version 5 for DOS, which
+read and wrote Lotus 1-2-3 worksheets.
+
+## In RetroWrite
+The worksheet fills the screen; under it are SuperCalc's three lines: the
+current cell with its contents (Text= or Form=), the prompt line, and the
+entry line. Formulas are written SuperCalc's way, without @ and with a
+colon for ranges: SUM(B5:D5), AVERAGE(A1:A9). Files are 1-2-3 .WK1
+worksheets in %APPDATA%\RetroWrite\SuperCalc (a BUDGET.WK1 to start with),
+so the Lotus 1-2-3 and Quattro Pro looks open them too.
+
+## Keys
+/  the commands: A Arrange  B Blank  C Copy  D Delete  E Edit  F Format
+   G Global  I Insert  L Load  M Move  O Output  Q Quit  R Replicate
+   S Save  T Title  W Window  Z Zap
+=  go to a cell     !  recalculate     ;  the other window
+"  a text entry     ?  help on the prompt line

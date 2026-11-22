@@ -42,7 +42,12 @@ src/
       look.h     LookBase: shared helpers for DOS looks (prompts, drawText ...)
       menulook.h MenuLook: an editor driven by an Alt-key table, pop-up boxes, an optional
                  menu bar and framed window (QModem, PC-Talk, ProComm, MS-DOS Editor, PFS:Write)
-      dos/       WordPerfect 4.2/5.1, WordStar, Word 5, PC-Write, DisplayWrite, MultiMate,
+      dos/       WordPerfect 4.2/5.1/6.0 (wp.cpp; 6.0 = v60: barMenus60, button bar, ribbon, key60),
+                 WordStar 3.3/7 (ws.cpp; 7 = v7: ws7Menus run the ^K/^Q/^O/^P keystrokes),
+                 prowrite.cpp: Professional Write, Volkswriter, Leading Edge (one MenuLook, 3 variants),
+                 multiedit.cpp: Multi-Edit (a MenuLook); hostedit.cpp: KEDIT and SPF/PC (a LookBase that draws
+                 its own lines: command line, prefix/line commands run on Enter, one paragraph per line),
+                 Word 5, PC-Write, DisplayWrite, MultiMate,
                  XyWrite, PFS:Write, Turbo C, Brief, QEdit, MS-DOS Editor, Edlin, vi; ne.cpp: the
                  Norton Editor (a MenuLook, K_NE: F3 file commands, F4 line blocks kept as
                  paragraph numbers, the condensed display of the lines starting in column 1)
@@ -81,7 +86,8 @@ src/
                  FORM / COMM; DOC text is stored as one long label per paragraph down a column,
                  FORM records in a database range, COMM is the term/ Session)
                  dos/visicalc.cpp: VisiCalc on the same Sheet - its own cell formats, labels that
-                 don't spill, the /R N-or-R replication, split windows, .VC files
+                 don't spill, the /R N-or-R replication, split windows, .VC files; with sc set,
+                 SuperCalc 5 (three lines at the bottom, its / letters, SUM(A1:A5) formulas, .WK1 files)
                  os2/pmsheet.cpp: a worksheet on the OS/2 canvas (grid, entry and POINT mode, End keys,
                  charts of a Sheet's graph settings, Works-style =SUM(A1:B2) formulas), shared by
                  os2/lotusg.cpp: Lotus 1-2-3/G - a PM desktop of worksheet windows (each a file with
@@ -117,6 +123,9 @@ src/
                  pcbsess.cpp - PCBoard 14.5 (Bbs::pcb): its own Call Waiting loop, logon, command
                  prompt and commands on the same Session primitives and Data (in ...\PCBoard);
                  conferences are the subs, receiver-only messages are E-mail.
+                 flavsess.cpp - ViSiON-X, Telegard, Renegade, Wildcat! (Bbs::flavor = FL_...): one
+                 WFC / logon / hot-key menu loop with per-program screens and menu tables (FMenu) whose
+                 actions call the WWIV Session functions (qscan, post, readmail, download ...).
                  tests/test_wwiv.cpp drives whole calls by keystroke, Telnet callers and transfers.
                  dos/wwivlook.cpp: paints Session's cells, maps keys to BIOS scan codes, runs the line
                  (a term ListenConn for Telnet, or a COM port modem) and applies document hooks on the
@@ -140,7 +149,8 @@ src/
                  arguments, records, PRINT USING, INPUT, files, ON ERROR; text and graphics screens
                  with PSET / LINE / CIRCLE / PAINT / DRAW / GET / PUT; PLAY); tests/test_qb.cpp.
                  dos/qbasic.cpp: an LF_OS2 look that draws the 80 x 25 text screen itself (the
-                 editor is a MenuLook, K_QBASIC) so program graphics can be shown in pixels
+                 editor is a MenuLook, K_QBASIC) so program graphics can be shown in pixels;
+                 with tb set it is Turbo Basic (tbMenus, Edit/Message/Trace windows, Q_COMPILE)
     desqview/    DESQview 2. dos/desqview.cpp: a Theme that hosts other DOS Themes, one per window,
                  each drawing on its own Screen (shown clipped, scrolled, or zoomed to the whole
                  screen); Big DOS is a DosBox Theme on os2cmd::Shell (msdos). While a hosted look
@@ -194,7 +204,8 @@ src/
                  and .PRG programs (dbengine.cpp); no UI, writes into a Console text grid and
                  stops with a Request (BROWSE, READ, WAIT ...) for the look to serve, then
                  resume(). Tested natively by tests/test_db.cpp. dos/dbase.cpp: dBASE III PLUS
-                 (and, with foxPro set, FoxPro 2's desktop: menu bar, Command window, results)
+                 (and, with foxPro set, FoxPro 2's desktop: menu bar, Command window, results;
+                 with clipper set, a DOS prompt: clipperCommand - CLIPPER, PLINK86, PE, NAME runs DO NAME)
                  dos/dbase4cc.cpp: the dBASE IV Control Center on the same engine (dbaseEngine()):
                  panels of the catalog, Browse/Edit, structure design, QBE queries turned into
                  SET FILTER expressions, forms, column reports and labels
@@ -217,7 +228,8 @@ src/
     fc/          First Choice. core/: fc::Db - the PFS forms database (a form parsed into fields by
                  its "Label:"s, records, PFS search criteria, sort, the .FOL text format) (fcdb.cpp);
                  tests/test_fc.cpp. dos/firstchoice.cpp: the Main Menu look, which also uses the
-                 Editor, sheet::Sheet and term/'s Session
+                 Editor, sheet::Sheet and term/'s Session. dos/archive.cpp: SHEZ (a ZIP shell) and
+                 Fastback Plus (backup sets as .ZIPs with a FASTBACK.CAT catalog), on miniz
     qa/          Q&A. core/: qa::Assistant - the Intelligent Assistant: an English request about an
                  fc::Db (field names and plurals, taught synonyms, values in the file, state names,
                  more than / less than / between, how many, total, average, highest, lowest, sorted

@@ -1,0 +1,28 @@
+TITLE: WordPerfect 6.0 for DOS (1993)
+F1: yes
+
+WordPerfect 6.0 for DOS, from WordPerfect Corporation, was the last big
+DOS release of the word processor. It kept 5.1's function keys and
+codes and added a graphics mode, a button bar, a ribbon, pull-down menus
+that stay on the screen, several document windows and Windows-style
+Ctrl keys.
+
+## In RetroWrite
+This look is WordPerfect 5.1 in its text mode with 6.0's screen: the
+menu bar (File Edit View Layout Tools Font Graphics Window Help) is
+always on the top line, the button bar under it, and the status line
+shows the font with Doc, Pg, Ln and Pos. Alt and a menu's letter, or a
+click, opens a menu. View turns the Button Bar, the Ribbon (zoom,
+columns, justification, font) and the Pull-Down Menus on or off. All of
+5.1's keys still work: F7 exits, Shift+F7 prints, Alt+F3 reveals codes.
+Graphics mode and page mode are not available.
+
+## Keys
+F10  save as              Ctrl+S or Ctrl+F12  save
+Shift+F10  open           F5  file manager
+Ctrl+B / Ctrl+I / Ctrl+U  bold / italics / underline
+Ctrl+X / Ctrl+C / Ctrl+V  cut / copy / paste
+Ctrl+Z  undo              Ctrl+A  select all
+Ctrl+F  search            Ctrl+R  replace     Ctrl+G  go to
+F12  block on / off       Alt+=  the menu bar from the keyboard
+F7  exit                  F3  help (as in 5.1)
