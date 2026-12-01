@@ -50,6 +50,19 @@ Theme* makePcboardTheme(App& a);       // apps/bbs/dos/wwivlook.cpp (the board r
 Theme* makeNortonEditorTheme(App& a);  // apps/write/dos/ne.cpp
 Theme* makeMagellanTheme(App& a);      // apps/magellan/dos/magellan.cpp
 Theme* makeTelemateTheme(App& a);      // apps/term/dos/qmodem.cpp
+Theme* makeWin31Theme(App& a);         // apps/win31/win/win31.cpp
+Theme* makeNotepadTheme(App& a);       // apps/write/os2/os2edit.cpp (as Windows 3.1 Notepad)
+Theme* makeWrite31Theme(App& a);       // apps/write/os2/describe.cpp (as Windows 3.1 Write)
+Theme* makeGemDrawTheme(App& a);       // apps/gem/gem/gemdraw.cpp
+Theme* makeFirstWordTheme(App& a);     // apps/gem/gem/gemdesk.cpp (GEM Write as 1st Word Plus)
+Theme* makeWord55Theme(App& a);        // apps/write/dos/word55.cpp
+Theme* makeExcelOS2Theme(App& a);      // apps/sheet/os2/lotusg.cpp (the PM worksheet desktop as Excel 2.2)
+Theme* makeMultiplanTheme(App& a);     // apps/sheet/dos/visicalc.cpp (R1C1 cells, the command menu, SYLK files)
+Theme* makeSprintTheme(App& a);        // apps/write/dos/sprint.cpp
+Theme* makeWS2000Theme(App& a);        // apps/write/dos/ws2000.cpp
+Theme* makePCFileTheme(App& a);        // apps/db/dos/pcfile.cpp
+Theme* makeOutlineTheme(App& a);       // apps/write/dos/pcoutline.cpp
+Theme* makeIconEditTheme(App& a);      // apps/icon/os2/iconedit.cpp
 Theme* makeWPOS2Theme(App& a);         // apps/write/os2/describe.cpp (the WYSIWYG view as WordPerfect)
 Theme* makeMesaTheme(App& a);          // apps/sheet/os2/lotusg.cpp (the PM worksheet desktop as Mesa 2)
 Theme* makeFC2Theme(App& a);           // apps/nc/dos/nc.cpp (the Commander for OS/2)
@@ -80,8 +93,11 @@ const std::vector<LookInfo>& looks() {
         {TH_WP51, "wp51", "", "WordPerfect 5.1", "1989", APP_WRITE, LF_DOS, "DOS word processors", makeWP51Theme},
         {TH_WP60, "wp60", "wp6|wordperfect6", "WordPerfect 6.0", "1993", APP_WRITE, LF_DOS, "DOS word processors", makeWP60Theme},
         {TH_WS, "ws", "wordstar", "WordStar 3.3", "1983", APP_WRITE, LF_DOS, "DOS word processors", makeWSTheme},
+        {TH_WS2000, "ws2000", "ws2k|wordstar2000|wstar2000", "WordStar 2000", "1984", APP_WRITE, LF_DOS, "DOS word processors", makeWS2000Theme},
         {TH_WS7, "ws7", "wordstar7|ws70", "WordStar 7", "1992", APP_WRITE, LF_DOS, "DOS word processors", makeWS7Theme},
         {TH_WD, "word", "msword|wd", "Microsoft Word 5", "1989", APP_WRITE, LF_DOS, "DOS word processors", makeWDTheme},
+        {TH_SPRINT, "sprint", "borlandsprint|spr", "Sprint", "1987", APP_WRITE, LF_DOS, "DOS word processors", makeSprintTheme},
+        {TH_WORD55, "word55", "w55|msword55|word5.5", "Microsoft Word 5.5", "1990", APP_WRITE, LF_DOS, "DOS word processors", makeWord55Theme},
         {TH_PCW, "pcw", "pcwrite", "PC-Write 3", "1987", APP_WRITE, LF_DOS, "DOS word processors", makePCWTheme},
         {TH_DW, "dw", "displaywrite", "IBM DisplayWrite 4", "1986", APP_WRITE, LF_DOS, "DOS word processors", makeDWTheme},
         {TH_MM, "mm", "multimate", "MultiMate Advantage", "1985", APP_WRITE, LF_DOS, "DOS word processors", makeMMTheme},
@@ -108,6 +124,8 @@ const std::vector<LookInfo>& looks() {
         {TH_OS2E, "os2e", "os2edit|e", "OS/2 System Editor", "1992", APP_WRITE, LF_OS2, "OS/2", makeOS2EditTheme},
         {TH_EPM, "epm", "enhancededitor|epm6", "EPM (Enhanced Editor)", "1992", APP_WRITE, LF_OS2, "OS/2", makeEPMTheme},
         {TH_WPOS2, "wpos2", "wp52|wordperfectos2|wpo|wp52os2", "WordPerfect 5.2 for OS/2", "1992", APP_WRITE, LF_OS2, "OS/2", makeWPOS2Theme},
+        {TH_EXCELOS2, "excel", "excelos2|xl|excel22|msexcel", "Microsoft Excel 2.2 for OS/2", "1989", APP_SHEET, LF_OS2, "OS/2", makeExcelOS2Theme},
+        {TH_ICONEDIT, "iconedit", "icon|icons|iconeditor|os2icon", "OS/2 Icon Editor", "1992", APP_PAINT, LF_OS2, "OS/2", makeIconEditTheme},
         {TH_MESA, "mesa", "mesa2|athena", "Mesa 2", "1994", APP_SHEET, LF_OS2, "OS/2", makeMesaTheme},
         {TH_LOTUSG, "123g", "lotusg|1-2-3/g|123/g", "Lotus 1-2-3/G", "1991", APP_SHEET, LF_OS2, "OS/2", makeLotusGTheme},
         {TH_IBMWORKS, "works", "ibmworks|bonuspak", "IBM Works", "1994", APP_FRAMES, LF_OS2, "OS/2", makeIBMWorksTheme},
@@ -116,8 +134,14 @@ const std::vector<LookInfo>& looks() {
         {TH_FC2, "fc2", "filecommander|fcos2|filecommander2", "File Commander/2", "1995", APP_FILES, LF_DOS, "OS/2", makeFC2Theme},
         {TH_OS2DESK, "os2desk", "wps|workplace|os2|desktop|cmd|os2cmd", "OS/2 Desktop", "1993", APP_FILES, LF_OS2, "OS/2", makeOS2DeskTheme},
         {TH_PRODUCTIVITY, "productivity", "prod|os2prod|applets|planner|os2applets", "OS/2 Productivity", "1993", APP_PIM, LF_OS2, "OS/2", makeProductivityTheme},
+        // Windows 3.1
+        {TH_WIN31, "win31", "win|windows|progman|winfile|filemanager|programmanager|win3", "Windows 3.1 (Program Manager)", "1992", APP_FILES, LF_OS2, "Windows 3.1", makeWin31Theme},
+        {TH_NOTEPAD, "notepad31", "np31|winnotepad", "Notepad", "1992", APP_WRITE, LF_OS2, "Windows 3.1", makeNotepadTheme},
+        {TH_WRITE31, "write", "write31|mswrite|wri", "Write", "1992", APP_WRITE, LF_OS2, "Windows 3.1", makeWrite31Theme},
         {TH_VENTURA, "ventura", "vp|ventura2|venturapublisher", "Ventura Publisher 2", "1988", APP_DTP, LF_OS2, "GEM", makeVenturaTheme},
         {TH_GEMPAINT, "gempaint", "paint|gpaint|img", "GEM Paint", "1986", APP_PAINT, LF_OS2, "GEM", makeGemPaintTheme},
+        {TH_GEMDRAW, "gemdraw", "draw|gdraw|gemdrawplus", "GEM Draw", "1987", APP_PAINT, LF_OS2, "GEM", makeGemDrawTheme},
+        {TH_FIRSTWORD, "1stword", "1stwordplus|firstword|1st|fwp|1stwp", "1st Word Plus", "1988", APP_WRITE, LF_OS2, "GEM", makeFirstWordTheme},
         {TH_GEMDESK, "gem", "gemdesk|gemdesktop|gemwrite|gem3|drgem", "GEM Desktop", "1988", APP_FILES, LF_OS2, "GEM", makeGemDeskTheme},
         // OS/2 word processors: Amber Pro, the suite's graphical word processor (AmberPro\AmberPro.exe)
         {TH_AMIPRO, "amipro", "ami", "Ami Pro 3 (Amber Pro)", "1993", APP_WRITE, LF_EXTERNAL, "OS/2 word processors - Amber Pro", nullptr, "amipro"},
@@ -125,6 +149,7 @@ const std::vector<LookInfo>& looks() {
         {TH_DESCRIBE, "describe", "", "DeScribe 5 (Amber Pro)", "1996", APP_WRITE, LF_EXTERNAL, "OS/2 word processors - Amber Pro", nullptr, "describe"},
         // DOS spreadsheets: the spreadsheet app (its own worksheet, apps/sheet)
         {TH_VISICALC, "visicalc", "vc|visi", "VisiCalc", "1981", APP_SHEET, LF_DOS, "DOS spreadsheets", makeVisiCalcTheme},
+        {TH_MULTIPLAN, "multiplan", "mp|mplan|multiplan4|sylk", "Microsoft Multiplan", "1982", APP_SHEET, LF_DOS, "DOS spreadsheets", makeMultiplanTheme},
         {TH_SUPERCALC, "supercalc", "sc5|supercalc5|scalc", "SuperCalc 5", "1988", APP_SHEET, LF_DOS, "DOS spreadsheets", makeSuperCalcTheme},
         {TH_LOTUS, "123", "lotus|lotus123|l123|1-2-3", "Lotus 1-2-3", "1985", APP_SHEET, LF_DOS, "DOS spreadsheets", makeLotusTheme},
         {TH_QUATTRO, "qpro", "quattro|quattropro|qp", "Quattro Pro", "1989", APP_SHEET, LF_DOS, "DOS spreadsheets", makeQuattroTheme},
@@ -148,11 +173,13 @@ const std::vector<LookInfo>& looks() {
         {TH_DBASE4, "dbase4", "db4|dbaseiv|controlcenter|cc", "dBASE IV", "1988", APP_DB, LF_DOS, "DOS databases", makeDBase4Theme},
         {TH_PARADOX, "paradox", "pdox|px|paradox3", "Paradox 3.5", "1990", APP_DB, LF_DOS, "DOS databases", makeParadoxTheme},
         {TH_FOXPRO, "foxpro", "fox|foxpro2|fp", "FoxPro 2", "1991", APP_DB, LF_DOS, "DOS databases", makeFoxProTheme},
+        {TH_PCFILE, "pcfile", "pcf|pc-file|buttonware|pcfile5", "PC-File 5", "1990", APP_DB, LF_DOS, "DOS databases", makePCFileTheme},
         {TH_CLIPPER, "clipper", "clip|summer87|nantucket", "Clipper Summer '87", "1987", APP_DB, LF_DOS, "DOS databases", makeClipperTheme},
         {TH_QA, "qa", "q&a|qanda|symantec", "Q&A 4", "1991", APP_DB, LF_DOS, "DOS databases", makeQATheme},
         // DOS personal finance
         {TH_QUICKEN, "quicken", "qk|q4|intuit", "Quicken 4", "1990", APP_MONEY, LF_DOS, "DOS personal finance", makeQuickenTheme},
         // DOS personal information managers
+        {TH_OUTLINE, "outline", "pcoutline|pco|pc-outline|outliner", "PC-Outline", "1986", APP_WRITE, LF_DOS, "DOS personal information managers", makeOutlineTheme},
         {TH_AGENDA, "agenda", "lotusagenda|ag|pim", "Lotus Agenda", "1988", APP_PIM, LF_DOS, "DOS personal information managers", makeAgendaTheme},
         // DOS presentation graphics
         {TH_HARVARD, "harvard", "hg|harvardgraphics", "Harvard Graphics", "1986", APP_WRITE, LF_DOS, "DOS presentation graphics", makeHarvardTheme},

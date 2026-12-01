@@ -12,6 +12,12 @@
 #include "canvas.h"
 #include "input.h"
 
+// the look of the controls: OS/2 Presentation Manager, or Windows 3.1 (white menus, a black
+// sizing border, the system menu's "spacebar", arrow minimize / maximize buttons). A look sets it
+// at the start of its paint (the Windows looks restore PMS_OS2 when they are left).
+enum PmStyle { PMS_OS2 = 0, PMS_WIN31 = 1 };
+extern int pmStyle;
+
 struct PmRect {
     int x = 0, y = 0, w = 0, h = 0;
     bool in(int px, int py) const { return px >= x && py >= y && px < x + w && py < y + h; }

@@ -17,6 +17,7 @@
 #include "util.h"
 #include "vgafont.h"
 #include "canvas_gdi.h"
+#include "pmui.h"
 #include "install.h"
 #include "third_party/miniz.h"
 #include <array>
@@ -350,6 +351,7 @@ void renderCellsOver(uint32_t* bits, int pw, int ph, const Screen& scr, int os) 
         }
 }
 
+
 void paintPM(HDC dc) {
     RECT rc;
     GetClientRect(gWnd, &rc);
@@ -357,6 +359,7 @@ void paintPM(HDC dc) {
     gCanvas->resize(rc.right, rc.bottom, pmScale(rc.bottom));
     gCanvas->caretOn = gBlinkOn;
     gCanvas->unclip();
+    pmStyle = 0;  // looks that want the Windows 3.1 style set it in paint
     gApp->theme->paint(*gCanvas);
     gCanvas->unclip();
     if (anyOverlay()) {
@@ -1367,9 +1370,15 @@ bool App::openInSuiteProgram(int lookId) {
     if (!l) return false;
     std::wstring exe = amberProPath(true);
     if (exe.empty()) {
-        MessageBoxW(gWnd, L"Amber Pro was not found.\n\nIt comes with the RetroWrite suite: the AmberPro folder belongs next to "
-                          L"RetroWrite.exe. You can also give its location in RetroWrite.ini, section [RetroWrite], "
-                          L"AmberPro=C:\\path\\AmberPro.exe.",
+        bool packed = FindResourceW(nullptr, MAKEINTRESOURCEW(3), (LPCWSTR)RT_RCDATA) != nullptr;
+        MessageBoxW(gWnd,
+                    packed ? L"Amber Pro could not be unpacked to %LOCALAPPDATA%\\RetroWrite\\AmberPro.\n\n"
+                             L"Close Amber Pro if it is running, check that the folder can be written to (an antivirus "
+                             L"program may be holding it), and try again."
+                           : L"This RetroWrite.exe was built without Amber Pro inside it (res\\amberpro.zip was missing "
+                             L"when it was built).\n\nUse the RetroWrite.exe from a release zip, put an AmberPro folder "
+                             L"next to RetroWrite.exe, or give its location in RetroWrite.ini, section [RetroWrite], "
+                             L"AmberPro=C:\\path\\AmberPro.exe.",
                     L"RetroWrite", MB_ICONINFORMATION);
         return false;
     }
@@ -1565,6 +1574,8 @@ void extPrepare(App& a);
 void extTick(App& a);
 int extExitCode(App& a);
 
+static int gStartExternal = -1;  // /amipro /wordpro /describe: open the document in Amber Pro once the window is up
+
 struct OpenReq {
     std::wstring path;
     int line = 0;
@@ -1590,6 +1601,7 @@ static void parseArgs(const std::vector<std::wstring>& args, std::vector<OpenReq
         if (la.size() > 1 && (la[0] == L'/' || la[0] == L'-') && lookByKey(la)) {
             if (lookByKey(la)->family != LF_EXTERNAL) theme = lookByKey(la)->id;  // /amipro etc. are Amber Pro's
             else if (lookByKey(la)->id == TH_DESCRIBE && App::amberProPath().empty()) theme = TH_DESCRIBEN;
+            else gStartExternal = lookByKey(la)->id;
         }  // /wp51 /tc /os2e ...
         else if (la == L"/new" || la == L"-new" || la == L"-multiinst") newWin = true;
         else if (la == L"/notepad" || la == L"/z") skipNext = notepadMode = true;  // IFEO passes notepad's path first
@@ -2120,6 +2132,10 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show) {
     bool wantFull = app.set.fullscreen;
     app.set.fullscreen = false;
     if (!restored) ShowWindow(hw, show);
+    if (gStartExternal >= 0) {
+        app.openInSuiteProgram(gStartExternal);
+        gStartExternal = -1;
+    }
     if (wantFull) app.toggleFullscreen();
     updateTitle();
     if (!app.ext.on) extrasStartup();  // offers timed backups left over from a crash

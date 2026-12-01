@@ -1,0 +1,28 @@
+TITLE: Windows 3.1 - Program Manager and File Manager (1992)
+F1: yes
+
+Windows 3.1 made Windows the way most PCs started. You landed in the Program Manager: a window full of group windows (Main, Accessories, Games and whatever your programs installed), each holding program icons you double-clicked. The File Manager showed a disk as a tree of directories beside a list of files, with a bar of drive icons along the top. Many people still spent most of their day in DOS programs started from a DOS Applications group.
+
+## In RetroWrite
+The look opens on a teal desktop with the Program Manager. Its groups are:
+Main - File Manager, Control Panel (RetroWrite's settings), Print Manager (the Retro Printer), MS-DOS Prompt (a real command prompt in its own window), Windows Setup (the look picker) and Help.
+Accessories - Write and Notepad (RetroWrite's Windows 3.1 looks, on the shared document) and Clock (analog or digital).
+DOS Applications - WordPerfect 5.1, Lotus 1-2-3, dBASE IV, the MS-DOS Editor, QBasic, Norton Commander, PROCOMM PLUS and XTree Gold: each starts that RetroWrite look.
+StartUp waits minimized along the bottom.
+Group windows can be minimized, maximized, tiled (Shift+F4) and cascaded (Shift+F5). File > Run takes a RetroWrite look's name (WP51, 123, NOTEPAD...) or a Windows command line.
+
+The File Manager shows the real disks: click a drive or press Ctrl and its letter (Ctrl+C for C:). Enter on a folder opens it; on a text file (.TXT, .INI, .BAT, source code) it opens the file in Notepad; on a .WRI, .DOC or .RTF in Write; anything else opens with its Windows program. View chooses Name or All File Details and the sort order. File > Create Directory makes a folder. Whether the File Manager and Clock are open is remembered.
+
+## Keys
+Arrows  select an icon (or a letter: the next icon starting with it)
+Enter  start the selected program (or restore a minimized group)
+Ctrl+F6  next group window
+Ctrl+F4  minimize the group
+Shift+F4 / Shift+F5  tile / cascade the groups
+Alt+Tab or Ctrl+Tab  next window on the desktop
+Alt+F4  close the window (in Program Manager: exit Windows, which closes RetroWrite)
+File Manager: Tab  tree / file list   Backspace  up a level   F5  refresh
+F1  the window's own help
+
+## Its own help
+F1 in Program Manager or File Manager shows its keys; Help > About names the look. Ctrl+Shift+F1 shows this RetroWrite help.

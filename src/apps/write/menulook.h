@@ -84,7 +84,7 @@ inline Pal palette(int scheme, int kind) {
         p.statusSep = AT(BLACK, LIGHTGRAY);
         p.shadowOn = false;
         p.dbl = false;
-    } else if (kind == 4 || kind == 7 || kind == 9 || kind == 10 || kind == 12 || kind == 15) {  // MS-DOS Editor, PC Tools Notepads, QBasic, Professional Write: blue window, grey menus and dialogs
+    } else if (kind == 4 || kind == 7 || kind == 9 || kind == 10 || kind == 12 || kind == 15 || kind == 16 || kind == 17) {  // MS-DOS Editor, PC Tools Notepads, QBasic, Professional Write: blue window, grey menus and dialogs
         if (scheme == 0) {
             p.text = AT(LIGHTGRAY, BLUE);
             p.bold = AT(WHITE, BLUE);
@@ -198,7 +198,7 @@ struct MMenu {
 };
 
 enum Kind { K_QMODEM = 0, K_QMPRO, K_PCTALK, K_PROCOMM, K_DOSEDIT, K_PFS, K_TELIX, K_PCTOOLS, K_PCPLUS, K_QBASIC, K_NE, K_TELEMATE,
-           K_PROWRITE, K_VOLKS, K_LEADING, K_MULTIEDIT };
+           K_PROWRITE, K_VOLKS, K_LEADING, K_MULTIEDIT, K_WORD55, K_SPRINT, K_WS2000 };
 struct Brand {
     int kind;
     const char* opt;         // per-look option prefix
@@ -1191,7 +1191,7 @@ protected:
             x += Screen::hotLen(m[i].label) + 3;
         }
         std::u32string c = clock();
-        s.text(W - (int)c.size() - 1, 0, c, P.menu);
+        if (x + 1 < W - (int)c.size() - 1) s.text(W - (int)c.size() - 1, 0, c, P.menu);  // the clock, where it fits
     }
     int pullX = 0, pullY = 1, pullW = 0;
     void drawMenu(Screen& s) {

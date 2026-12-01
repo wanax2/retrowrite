@@ -1,4 +1,4 @@
-RETROWRITE 1.56  -  a suite of retro DOS and OS/2 programs for Windows x64
+RETROWRITE 1.63  -  a suite of retro DOS and OS/2 programs for Windows x64
 ======================================================================
 
 RetroWrite brings back the programs of the DOS and OS/2 PC, each as a
@@ -8,17 +8,19 @@ one), Ctrl-Shift-T steps to the next, Ctrl-Shift-F1 is the help for the
 look you are in. The word-processor and editor looks all edit the same
 open documents.
 
-  DOS word processors   WordPerfect 4.2, 5.1 and 6.0, WordStar 3.3 and 7,
-                        Microsoft Word 5, PC-Write 3, DisplayWrite 4,
+  DOS word processors   WordPerfect 4.2, 5.1 and 6.0, WordStar 3.3, 2000 and 7,
+                        Microsoft Word 5 and 5.5, PC-Write 3, DisplayWrite 4,
                         MultiMate, PFS:Write, Professional Write 2,
-                        Volkswriter 3, Leading Edge Word Processor,
+                        Volkswriter 3, Leading Edge Word Processor, Sprint,
                         XyWrite III Plus
   Programmer's editors  Turbo C++, Turbo Pascal 5.5, QBasic and Turbo
                         Basic (they run the programs), Brief, Norton
                         Editor, Multi-Edit, QEdit, KEDIT, SPF/PC, MS-DOS
                         Editor, Edlin, vi
-  Spreadsheets          VisiCalc, SuperCalc 5, Lotus 1-2-3, Quattro Pro
+  Spreadsheets          VisiCalc, Multiplan, SuperCalc 5, Lotus 1-2-3,
+                        Quattro Pro
   Databases             dBASE III PLUS, dBASE IV, Paradox 3.5, FoxPro 2, Q&A,
+                        PC-File,
                         Clipper Summer '87 (compile, link and run .PRGs)
   Integrated            Lotus Symphony, Framework II, Microsoft Works 2,
                         PFS:First Choice
@@ -26,7 +28,7 @@ open documents.
                         Commander, File Commander/2, SHEZ (a PKZIP shell),
                         DESQview 2 (runs the other DOS looks in windows),
                         Norton Utilities, Fastback Plus (backups)
-  Personal              Quicken 4, Lotus Agenda, Harvard Graphics
+  Personal              Quicken 4, Lotus Agenda, PC-Outline, Harvard Graphics
   Communications        PC-Talk III, Crosstalk XVI, ProComm, ProComm Plus,
                         QModem, QModemPro, Telix, Telemate (Telnet, modems,
                         Zmodem)
@@ -35,9 +37,12 @@ open documents.
                         calls by Telnet or modem
   OS/2                  the Workplace Shell desktop and command prompts,
                         the Productivity applets, System Editor, EPM,
-                        WordPerfect 5.2, 1-2-3/G, Mesa 2, IBM Works,
+                        the Icon Editor,
+                        WordPerfect 5.2, 1-2-3/G, Mesa 2, Excel 2.2, IBM Works,
                         Paradox for OS/2, DeScribe
-  GEM                   GEM Desktop, GEM Write, GEM Paint, Ventura Publisher 2
+  GEM                   GEM Desktop, GEM Write, GEM Paint, GEM Draw,
+                        1st Word Plus, Ventura Publisher 2
+  Windows 3.1           Program Manager, File Manager, Clock, Notepad, Write
 
 Files: opens and saves Word .DOCX, .RTF and plain text (.TXT, .C ...),
 reads Word 97-2003 .DOC (and saves .DOC as RTF, which Word opens),
@@ -61,7 +66,7 @@ INSTALL
      looks: /wp /wp51 /tc /tp /ws /word /pcw /dw /mm /xy /brief /qedit /vi /os2e /epm /123g /works
             /visicalc /123 (Lotus 1-2-3: RetroWrite.exe /123 budget.wk1) /qpro /symphony /framework /nc /xtree
             /firstchoice /msworks /paradox /quicken /qa /nu /telix /ventura /pdxos2 /describe4 /wwiv
-            /productivity /os2desk /pctools /foxpro /pcplus /desqview /gem /pcboard /qbasic
+            /win31 /notepad31 /write /gemdraw /1stword /word55 /excel /multiplan /sprint /ws2000 /pcfile /outline /iconedit /productivity /os2desk /pctools /foxpro /pcplus /desqview /gem /pcboard /qbasic
             /dbase (dBASE III PLUS: RetroWrite.exe /dbase people.dbf) /dbase4 /agenda
             /harvard ...
      file.txt:120  or  file.txt:120:5   open at line 120
@@ -212,6 +217,7 @@ SCREEN AND SETTINGS  (work in every look)
   Ctrl-Shift-B    compile / run the file, with its error messages
   Ctrl-Shift-K    SideKick (or tap Ctrl+Alt): notepad, calculator, calendar ...
   Ctrl-Shift-E    E-MAIL: signatures, quick replies, drafts
+  Ctrl-Shift-I    RETRO PRINTER: the document as printed on an old printer
   Alt-Enter       full screen (Turbo C also F11)
   Window size     more rows/columns appear as the window grows; WP Ctrl-F3,5
                   or Turbo C Options > 80x25 screen locks it to 80x25
@@ -283,6 +289,101 @@ TABLES, COLUMNS, TAB STOPS, FOOTNOTES (1.6)
   vi               :syntax on|off, :set nu, :set matchparen, % to the
                    partner bracket; :sp / :new / ^W s split, ^W w next
                    window, :close :only; :ls and :b n buffers.
+
+NEW IN 1.63 - PC-OUTLINE AND THE OS/2 ICON EDITOR
+  * PC-Outline (/outline): the outliner - headlines indented under one
+    another, + for a folded branch, Tab / Shift+Tab to demote and promote,
+    Ctrl+Up / Ctrl+Down to move a branch, Gray - / Gray + (F4 / F5) to fold
+    and unfold, F9 everything. The outline is the open document, a
+    paragraph a headline and its leading tabs its level, so outlines are
+    plain indented text files every other look reads.
+  * The OS/2 Icon Editor (/iconedit): sixteen colours plus Screen and
+    Inverse screen, the icon enlarged with a grid and at its real size,
+    pencil, line, box, filled box and fill, undo, flips and shifts, 32 x 32
+    or 16 x 16. Icons are saved as Windows .ICO files (Screen becomes the
+    transparent part) and as .BMP; .ICO and .BMP files open too.
+
+NEW IN 1.62 - WORDSTAR 2000 AND PC-FILE
+  * WordStar 2000 (/ws2000): MicroPro's mnemonic WordStar - ^C copy, ^D
+    delete, ^M move, ^F find, ^U undo, ^T text (bold, underline, italic),
+    ^L layout, ^Q quit - each opening its menu of letters in the panel at
+    the top, over the status line and the ruler. F2 hides the panel.
+  * PC-File (/pcfile): ButtonWare's shareware database on dBASE .DBF files -
+    the function-key menu, each record as a fill-in form, searches typed
+    into a blank form, the table view, sort, and a report into a RetroWrite
+    document. ADDRESS.DBF in %APPDATA%\RetroWrite\PC-File to start with.
+
+NEW IN 1.61 - MULTIPLAN AND SPRINT
+  * Microsoft Multiplan (/multiplan): the worksheet with numbered rows and
+    columns (R3C2), the command menu at the bottom (COMMAND: Alpha Blank
+    Copy Delete Edit Format Goto ...) chosen by first letter, and formulas
+    written Multiplan's way: SUM(R1C2:R5C2), R[-1]C*2. Sheets are SYLK
+    (.SLK) files, which Excel and other spreadsheets still open.
+  * Sprint (/sprint): Borland's word processor - the menu bar (File Edit
+    Insert Spell Typeset Utilities Window Customize Quit), white on blue,
+    the status line with the file, line, column and modes; F2 save, F3 load,
+    F5 search, F7 replace, Ctrl-B / Ctrl-I bold and italic, Alt-S spelling.
+
+NEW IN 1.60 - WORD 5.5 AND EXCEL FOR OS/2
+  * Microsoft Word 5.5 (/word55): Word for DOS with pull-down menus - File,
+    Edit, View, Insert, Format, Utilities, Macro, Window, Help - the
+    document in a framed window with its name and a scroll bar, the ruler,
+    and the status line with the page, line, column, the {BIU} formatting
+    at the cursor and the EX / OT / CL indicators. Ctrl+B / I / U bold,
+    italic, underline; Ctrl+L / C / R / J alignment; F7 spelling.
+  * Microsoft Excel 2.2 for OS/2 (/excel): the Presentation Manager
+    spreadsheet with Excel's menus and formula bar, each sheet (Sheet1,
+    Sheet2 ...) in a window of its own; formulas typed with =, F11 a new
+    chart, F12 save as. Sheets are 1-2-3 .WK1 or .CSV files.
+  * The menu bar clock of the menu-driven DOS looks no longer overlaps the
+    last menu when the bar is full.
+
+NEW IN 1.59 - GEM DRAW AND 1ST WORD PLUS
+  * GEM Draw (/gemdraw): GEM's object drawing program - lines with
+    arrowheads, polylines, rectangles, rounded rectangles, ovals and text,
+    each an object you can select again, move, size, restyle, bring to the
+    front or send back. Line widths, four line styles, GEM Paint's fill
+    patterns, Snap to Grid, Normal / Double Size, Undo. Drawings are GEM
+    metafiles (.GEM); File > Export makes a GEM .IMG picture (for GEM Paint
+    and Ventura) or an SVG. The GEM Desktop opens .GEM files in it, and its
+    Desk menu starts it.
+  * 1st Word Plus (/1stword): GST's GEM word processor on the shared
+    document - the ruler, the info line, the function key panel (F1 bold,
+    F2 underline, F3 italic ... F9 save, F10 quit to the GEM Desktop), and
+    its File, Edit, Style, Layout and Options menus.
+
+NEW IN 1.58 - WINDOWS 3.1
+  * Windows 3.1 (/win31): the Program Manager on a teal desktop, with its
+    Main, Accessories and DOS Applications groups (StartUp minimized).
+    Double-click an icon or press Enter: File Manager, Clock, Write and
+    Notepad open; the DOS programs (WordPerfect 5.1, Lotus 1-2-3, dBASE IV,
+    QBasic, Norton Commander ...) are the RetroWrite looks; Control Panel
+    is the settings, Print Manager the Retro Printer, Windows Setup the look
+    picker. Tile (Shift+F4), cascade (Shift+F5), File > Run.
+  * File Manager: the drive bar, the directory tree and the file list of the
+    real disks (Ctrl+C for drive C:, as it was); Enter opens a text file in
+    Notepad, a .WRI / .DOC / .RTF in Write, anything else with its program.
+  * Notepad (/notepad31): File, Edit, Search, Help; Word Wrap, F5 time and
+    date, F3 find next. Write (/write): Character, Paragraph and Document
+    menus, proportional type, >> marking each new page, Go To Page (F4).
+  * The OS/2 Desktop's Games folder is back (Klondike, Mahjongg, Reversi,
+    Chess, Scramble), with the native Linux build (linux/, LINUX-SETUP.md):
+    both now build from the same 1.58 source.
+  * The Windows 3.1 style - white menus, black sizing borders, navy title
+    bars, the system-menu box and arrow buttons - is drawn by the same
+    toolkit as the OS/2 looks.
+
+NEW IN 1.57 - THE TIMELINE AND THE RETRO PRINTER
+  * Ctrl-Shift-L, then Tab: the looks by year, 1976 (vi) to 1997, with a
+    timeline across the top; Left/Right jump a year (or a kind). The view
+    you used last is kept.
+  * Ctrl-Shift-I, the RETRO PRINTER: the document laid out as printing lays
+    it out and put on paper by an Epson FX-80 (9-pin dots), an Epson LQ-500
+    (24-pin letter quality), an HP LaserJet II or a Diablo 630 daisy wheel,
+    on greenbar tractor feed (bands, tractor holes, perforations), white
+    tractor feed or plain sheets, with a fresh or worn ribbon. Saved as a
+    PDF or PNG pictures in Documents\RetroWrite Prints (V views it, O opens
+    the folder).
 
 NEW IN 1.56 - BOARDS, A SPREADSHEET, COMMUNICATIONS, ARCHIVES, BACKUPS
   * ViSiON-X (/visionx), Telegard (/telegard), Renegade (/renegade) and
@@ -1598,6 +1699,30 @@ WORDPERFECT 4.2 MODE
   antonyms grouped by meaning (n, v, a, adv); bullet = a headword you can
   expand by pressing its letter; 1 Replace Word (then the letter),
   3 Look Up Word, 4 Clear Column, arrows move between/scroll columns.
+
+BUILDING FROM SOURCE
+  The source is at github.com/wanax2/retrowrite. Three ways to build it:
+
+  1. RetroWrite.exe for Windows, on Linux (Ubuntu/Debian; what the releases use):
+       sudo apt install g++-mingw-w64-x86-64 mingw-w64 zip
+       sh build.sh                     # builds build/RetroWrite.exe
+     The exe runs on Windows, or on Linux under Wine (sudo apt install wine).
+     With res/amberpro.zip in place (it is in the source) Amber Pro is packed
+     inside. tests/run_tests.sh runs the tests (needs wine too).
+
+  2. A native Linux program (no Wine), the same looks drawn with SDL2:
+       sudo apt install g++ pkg-config libsdl2-dev libfreetype-dev \
+            libfontconfig-dev libhunspell-dev hunspell-en-us \
+            fonts-liberation fonts-dejavu
+       sh linux/build.sh               # builds build/linux/retrowrite
+       sudo sh linux/install.sh        # optional: installs it with a menu entry
+       build/linux/retrowrite --win31  # any look by its key
+     Amber Pro, Windows printers and serial ports are not part of this build
+     (linux/README.md lists the differences). LINUX-SETUP.md and
+     setup-os2-desktop.sh turn a fresh Ubuntu into an OS/2 Warp-style desktop.
+
+  3. On Windows with Visual Studio 2022 or CMake + MinGW:
+       cmake -B build && cmake --build build --config Release
 
 TURBO C MODE
 ------------

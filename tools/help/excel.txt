@@ -1,0 +1,23 @@
+TITLE: Microsoft Excel 2.2 for OS/2 (1989)
+F1: yes
+
+Excel came to OS/2 in 1989 as one of the first big Presentation Manager applications, the same Excel 2.2 that ran on Windows 2: worksheets in windows inside Excel's own window, the formula bar under the menus, formulas typed with = (=SUM(A1:A9)), and charts made from a selection with F11. Microsoft kept an OS/2 Excel through version 3.0 in 1991.
+
+## In RetroWrite
+This look is RetroWrite's Presentation Manager spreadsheet (the one behind the 1-2-3/G and Mesa 2 looks) dressed as Excel: the menu bar (File, Edit, Formula, Format, Data, Chart, Options, Window, Help), the formula bar with the cell's name and its contents, and each sheet in its own window - Sheet1, Sheet2 ... - that can be moved, sized, arranged or cascaded. Type a number, text or a formula starting with =; point at cells with the arrow keys while typing a formula. Chart > New Chart (F11) charts the selection in a window of its own. Sheets are saved as 1-2-3 worksheets (.WK1), which Excel itself read and wrote, or as .CSV text.
+
+## Keys
+F10 or Alt  the menus
+Arrows, PgUp/PgDn, Tab, Ctrl+arrows, Ctrl+Home  move
+Shift+arrows or drag  select a range
+F2  edit the cell   F4  $ references while typing
+F3  define a name   F5  go to   F9  calculate now
+F11  new chart
+F12  save as   Shift+F12  save
+Del  clear   Shift+Del / Ctrl+Ins / Shift+Ins  the clipboard
+Ctrl+F6  next window
+Alt+F4  exit
+F1  the keys
+
+## Its own help
+F1 (or Help > Keyboard) lists the keys; Help > About Microsoft Excel names the look. Ctrl+Shift+F1 shows this RetroWrite help.

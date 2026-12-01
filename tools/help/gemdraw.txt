@@ -1,0 +1,28 @@
+TITLE: GEM Draw (1985-87)
+F1: yes
+
+GEM Draw was Digital Research's object drawing program for GEM, sold with GEM Paint and later grown into GEM Draw Plus. Where GEM Paint set pixels, GEM Draw kept every line, box, oval and piece of text as an object you could select again, move, size, restyle or delete, so diagrams, forms and organisation charts stayed editable. Drawings were saved as GEM metafiles (.GEM), which Ventura Publisher and GEM Output could place and print.
+
+## In RetroWrite
+The screen is GEM's: the menu bar (Desk, File, Edit, Arrange, Text), the tool palette down the left (the arrow, text, line, polyline, rectangle, rounded rectangle and oval), the line widths, line styles and arrowheads under it, the fill patterns along the bottom (the first box is hollow) and the page in a GEM window with scroll bars.
+Drag on the page to draw; Shift makes squares and circles and keeps lines to 45-degree steps. The polyline takes a click for each corner; double-click or Enter ends it. The text tool places text where you click; type, Enter for a new line; double-click a text with the arrow to type into it again.
+With the arrow: click an object to select it, Shift-click for more, drag a frame round several; drag to move them, drag a corner handle to size one. A line width, line style, arrowhead or pattern clicked while objects are selected is applied to them.
+Arrange has Bring to Front, Send to Back, Snap to Grid (8 pixels), Show Grid and Normal / Double Size. File saves GEM metafiles (.GEM) and exports the page as a GEM .IMG (or .BMP) picture - which GEM Paint and Ventura open - or as an SVG. Started from the GEM Desktop (double-click a .GEM, or Desk > GEM Draw), Quit goes back to the desktop.
+
+## Keys
+Ctrl+N / O / S  new, open, save
+Ctrl+Q  quit
+Ctrl+Z  undo
+Ctrl+X / C / V  cut, copy, paste
+Ctrl+D  duplicate
+Ctrl+A  select all
+Ctrl+F / Ctrl+B  bring to front / send to back
+Ctrl+1 / Ctrl+2  normal / double size
+Delete  delete the selection
+Arrows  nudge the selection a pixel (Shift: 8), or scroll
+PgUp / PgDn  scroll
+Esc  deselect
+F1  the keys
+
+## Its own help
+F1 (or Desk > Keys) shows a box of the keys; Desk > GEM Draw Info names the look. Ctrl+Shift+F1 shows this RetroWrite help.

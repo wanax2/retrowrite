@@ -23,6 +23,7 @@
 
 void venturaOpenChapter(const std::wstring& path);  // apps/ventura/gem/ventura.cpp
 void gemPaintOpen(const std::wstring& path);        // apps/gem/gem/gempaint.cpp (empty: no picture)
+void gemDrawOpen(const std::wstring& path);         // apps/gem/gem/gemdraw.cpp (empty: a new drawing)
 
 namespace {
 
@@ -48,7 +49,7 @@ const uint32_t W_ = gem::WHITE, B_ = gem::BLACK;
 
 enum Cmd {
     // the desktop
-    D_INFO = 1, D_CALC, D_CLOCK, D_PAINT,
+    D_INFO = 1, D_CALC, D_CLOCK, D_PAINT, D_DRAW,
     F_OPEN, F_SHOWINFO, F_NEWFOLDER, F_DELETE, F_FORMAT, F_OUTPUT, F_EXIT,
     V_ICONS, V_TEXT, V_NAME, V_DATE, V_SIZE, V_TYPE,
     O_INSTALLDISK, O_INSTALLAPP, O_PREFS, O_SAVE, O_DOS,
@@ -58,6 +59,8 @@ enum Cmd {
     W_FIND, W_FINDNEXT, W_REPLACE,
     W_NORMAL, W_BOLD, W_ITALIC, W_UNDER,
     W_LEFT, W_CENTER, W_RIGHT, W_JUSTIFY, W_PAGE,
+    // 1st Word Plus
+    W_FKEYS = 150, W_GOTOP, W_GOEND, W_WORDS, W_DELLINE, W_INSERT,
 };
 
 struct Ent {
@@ -79,7 +82,7 @@ IconKind kindOf(const Ent& e) {
 bool isDocument(const std::wstring& name) {
     static const wchar_t* ext[] = {L".txt", L".doc", L".docx", L".rtf", L".wp", L".wpd", L".wp5", L".ws", L".md", L".htm", L".html",
                                    L".ini", L".log", L".csv", L".c", L".cpp", L".h", L".pas", L".bas", L".asm", L".bat", L".me", L".1st",
-                                   L".gem", L".odt", L".xml", L".json", L".prg", L".msg", L".asc", L""};
+                                   L".odt", L".xml", L".json", L".prg", L".msg", L".asc", L""};
     std::wstring x = extOf(name);
     for (const wchar_t* e : ext)
         if (x == e) return true;
@@ -107,8 +110,13 @@ struct GWin {
 
 class GemDesk : public Theme {
 public:
-    explicit GemDesk(App& a) : A(a) {
+    explicit GemDesk(App& a, bool firstWord = false) : A(a), fwp(firstWord) {
         buildMenus();
+        if (fwp) {  // 1st Word Plus runs on its own: the document, no desktop
+            writing = true;
+            showFkeys = A.opt("1st.fkeys", 1) != 0;
+            return;
+        }
         textView = A.opt("gem.text", 0) != 0;
         sortBy = A.opt("gem.sort", 0);
         confirmDel = A.opt("gem.confirmdel", 1) != 0;
@@ -122,11 +130,12 @@ public:
         } else loadDesktop();
     }
     ~GemDesk() override {
+        if (fwp) return;
         gSession.have = true;
         for (int i = 0; i < 2; ++i) gSession.path[i] = win[i].open ? win[i].path : L"";
         gSession.act = act;
     }
-    const wchar_t* name() const override { return L"GEM Desktop"; }
+    const wchar_t* name() const override { return fwp ? L"1st Word Plus" : L"GEM Desktop"; }
     bool idle() const override { return !dlg && !curBar().active() && !acc; }
     bool requestClose() override {
         if (writing) {
@@ -142,6 +151,11 @@ public:
 
 private:
     App& A;
+    bool fwp = false;           // 1st Word Plus (GST, 1987): this editor with its menus and function keys
+    bool showFkeys = true;      // 1st Word Plus: the function key panel
+    int pendingLook = -1;       // switch looks once the event is over
+    std::vector<std::pair<int, int>> fkRects;  // 1st Word Plus: x, width of each function key box
+    int fkY = 0, fkH = 0;
     gem::MenuBar mbDesk, mbWrite;
     std::unique_ptr<gem::Dialog> dlg, pending;
     GWin win[2];
@@ -193,7 +207,8 @@ private:
     }
     void buildMenus() {
         auto desk = [](int info, const char* what) {
-            return gem::Menu{U"Desk", {it(what, info), sep(), it("Calculator", D_CALC), it("Clock", D_CLOCK), it("GEM Paint", D_PAINT)}};
+            return gem::Menu{U"Desk", {it(what, info), sep(), it("Calculator", D_CALC), it("Clock", D_CLOCK), it("GEM Paint", D_PAINT),
+                                       it("GEM Draw", D_DRAW)}};
         };
         mbDesk.menus = {
             desk(D_INFO, "Desktop Info..."),
@@ -227,6 +242,22 @@ private:
             {U"Format", {it("Flush Left", W_LEFT), it("Centered", W_CENTER), it("Flush Right", W_RIGHT), it("Justified", W_JUSTIFY), sep(),
                          it("Page Break", W_PAGE, "^Enter")}},
         };
+        if (fwp)
+            mbWrite.menus = {
+                gem::Menu{U"Desk", {it("1st Word Plus Info...", W_INFO), sep(), it("Calculator", D_CALC), it("Clock", D_CLOCK)}},
+                {U"File", {it("New", W_NEW), it("Open...", W_OPEN, "^O"), it("Save", W_SAVE, "F9"), it("Save As...", W_SAVEAS), sep(),
+                           it("Print...", W_PRINT, "^P"), sep(), it("Quit", W_QUIT, "F10")}},
+                {U"Edit", {it("Undo", W_UNDO, "Undo"), sep(), it("Cut Block", W_CUT, "^X"), it("Copy Block", W_COPY, "^C"),
+                           it("Paste Block", W_PASTE, "^V"), it("Delete Block", W_CLEAR, "Del"), it("Select All", W_SELALL, "^A"), sep(),
+                           it("Delete Line", W_DELLINE, "^Y"), it("Insert Mode", W_INSERT, "Ins"), sep(),
+                           it("Find...", W_FIND, "F5"), it("Find Again", W_FINDNEXT, "F6"), it("Replace...", W_REPLACE, "F7"), sep(),
+                           it("Go to Top", W_GOTOP, "^Home"), it("Go to End", W_GOEND, "^End")}},
+                {U"Style", {it("Normal", W_NORMAL, "F4"), sep(), it("Bold", W_BOLD, "F1"), it("Underlined", W_UNDER, "F2"),
+                            it("Italic", W_ITALIC, "F3")}},
+                {U"Layout", {it("Left", W_LEFT), it("Centre", W_CENTER), it("Right", W_RIGHT), it("Justify", W_JUSTIFY), sep(),
+                             it("Page Break", W_PAGE, "F8")}},
+                {U"Options", {it("Function Keys", W_FKEYS), it("Word Count", W_WORDS)}},
+            };
         mbWrite.onOpen = [this](int i) {
             Editor& e = A.ed();
             uint8_t at = e.attrAtCursor();
@@ -241,6 +272,8 @@ private:
                 if (m.id == W_RIGHT) m.checked = al == AL_RIGHT;
                 if (m.id == W_JUSTIFY) m.checked = al == AL_JUSTIFY;
                 if (m.id == W_CUT || m.id == W_COPY || m.id == W_CLEAR) m.disabled = !e.hasSel();
+                if (m.id == W_INSERT) m.checked = !e.overwrite;
+                if (m.id == W_FKEYS) m.checked = showFkeys;
             }
         };
     }
@@ -634,6 +667,24 @@ private:
         c.fill(0, 0, W, H, kDesk);
         mbWrite.draw(c, 0, W);
         int x = 0, y = mbH + 2 * p, ww = W, wh = H - y;
+        fkRects.clear();
+        if (fwp && showFkeys) {  // the function key panel along the bottom of the screen
+            fkH = chh + 4 * p;
+            fkY = H - fkH;
+            wh -= fkH + p;
+            static const char* names[10] = {"Bold", "Underline", "Italic", "Normal", "Find", "Again", "Replace", "Page", "Save", "Quit"};
+            int bw = W / 10;
+            c.fill(0, fkY - p, W, fkH + p, kDesk);
+            for (int i = 0; i < 10; ++i) {
+                int bx = i * bw + p, bwid = bw - 2 * p;
+                c.fill(bx, fkY, bwid, fkH - p, W_);
+                c.frame(bx, fkY, bwid, fkH - p, B_, p);
+                std::u32string t = U"F" + itou(i + 1);
+                gem::text(c, bx + cw / 2, fkY + 2 * p, t, B_, -1, true);
+                gem::text(c, bx + cw / 2 + (int)(t.size() + 1) * cw, fkY + 2 * p, U8(names[i]), B_, bwid - (int)(t.size() + 2) * cw);
+                fkRects.push_back({bx, bwid});
+            }
+        }
         c.fill(x, y, ww, wh, W_);
         c.frame(x, y, ww, wh, B_, p);
         int th = chh + 2 * p, bw = 2 * cw + 2 * p;
@@ -646,7 +697,8 @@ private:
         c.fill(x + ww - bw - p, y, p, th, B_);
         gem::glyph(c, x + ww - bw + cw / 2 + p, y + 2 * p, U'\x25C6', B_, p);
         std::u32string nm = e.doc->path.empty() ? U"UNTITLED.DOC" : upperU(WU(fileNameOf(e.doc->path)));
-        std::u32string t = U" GEM WRITE - " + nm + (e.doc->dirty ? U" *" : U"") + U" ";
+        if (fwp && e.doc->path.empty()) nm = U"UNTITLED.DOC";
+        std::u32string t = (fwp ? U" " : U" GEM WRITE - ") + nm + (e.doc->dirty ? U" *" : U"") + U" ";
         int tw = (int)t.size() * cw, tx = x + (ww - tw) / 2;
         c.fill(tx, y + p, tw, th - p, W_);
         gem::text(c, tx, y + 2 * p, t, B_);
@@ -665,6 +717,8 @@ private:
         int lip = line < (int)e.lay.lines.size() ? e.lay.lines[line].lineInPage : 1;
         std::u32string info = U"Page " + itou(pg) + U"   Line " + itou(lip) + U"   Column " + itou(e.curCol() + 1) +
                               (e.overwrite ? U"   Overwrite" : U"   Insert");
+        if (fwp) info = U"Page " + itou(pg) + U"  Line " + itou(lip) + U"  Col " + itou(e.curCol() + 1) + U"   " +
+                        (e.overwrite ? U"Overwrite" : U"Insert") + U"   1st Word Plus";
         if (!note.empty()) info += U"   \x2502  " + note;
         gem::text(c, x + cw, iy, info, B_, ww - 2 * cw);
         c.fill(x, iy + chh, ww, p, B_);
@@ -674,6 +728,7 @@ private:
         for (int i = 0; i <= e.lp.width; ++i) {
             char32_t ch = i == 0 ? U'[' : i == e.lp.width ? U']' : i % 5 == 0 ? U'\x25BC' : U'.';
             if (i % 10 == 0 && i > 0 && i < e.lp.width) ch = U'0' + (i / 10) % 10;
+            if (fwp) ch = i == 0 ? U'[' : i == e.lp.width ? U']' : i % e.lp.tab == 0 ? U'\x25BA' : U'-';
             gem::glyph(c, tx0 + i * cw, ry, ch, B_, p);
         }
         c.fill(x, ry + chh, ww, p, B_);
@@ -929,12 +984,17 @@ private:
         }
         if (extOf(e.name) == L".img") {  // a GEM picture: GEM Paint
             gemPaintOpen(path);
-            A.switchTheme(TH_GEMPAINT);  // this look is gone: nothing may follow
+            pendingLook = TH_GEMPAINT;  // switched once the event is over
+            return;
+        }
+        if (extOf(e.name) == L".gem") {  // a GEM metafile: GEM Draw
+            gemDrawOpen(path);
+            pendingLook = TH_GEMDRAW;
             return;
         }
         if (extOf(e.name) == L".chp") {  // a Ventura chapter: Ventura Publisher, which ran on GEM
             venturaOpenChapter(path);
-            A.switchTheme(TH_VENTURA);  // this look is gone: nothing may follow
+            pendingLook = TH_VENTURA;  // switched once the event is over
             return;
         }
         IconKind kind = kindOf(e);
@@ -1153,7 +1213,11 @@ private:
             case D_CLOCK: acc = acc == 2 ? 0 : 2; accX = accY = 0; return;
             case D_PAINT:
                 gemPaintOpen(L"");
-                A.switchTheme(TH_GEMPAINT);  // this look is gone: nothing may follow
+                pendingLook = TH_GEMPAINT;  // switched once the event is over
+                return;
+            case D_DRAW:
+                gemDrawOpen(L"");
+                pendingLook = TH_GEMDRAW;
                 return;
             case F_OPEN: {
                 auto v = selection();
@@ -1272,9 +1336,39 @@ private:
             case D_CLOCK: acc = acc == 2 ? 0 : 2; accX = accY = 0; return;
             case D_PAINT:
                 gemPaintOpen(L"");
-                A.switchTheme(TH_GEMPAINT);  // this look is gone: nothing may follow
+                pendingLook = TH_GEMPAINT;  // switched once the event is over
                 return;
-            case W_INFO: alert(1, U"GEM Write 1.1\nCopyright 1987 Digital Research"); return;
+            case D_DRAW:
+                gemDrawOpen(L"");
+                pendingLook = TH_GEMDRAW;
+                return;
+            case W_INFO:
+                if (fwp) alert(1, U"1st Word Plus\nGST Software, 1987-88\n\nA RetroWrite look, built\nfrom memory of the program.");
+                else alert(1, U"GEM Write 1.1\nCopyright 1987 Digital Research");
+                return;
+            case W_FKEYS: showFkeys = !showFkeys; A.setOpt("1st.fkeys", showFkeys); return;
+            case W_GOTOP: e.docHome(false); return;
+            case W_GOEND: e.docEnd(false); return;
+            case W_INSERT: e.overwrite = !e.overwrite; return;
+            case W_DELLINE:
+                e.lineHome(false);
+                e.lineEnd(true);
+                if (e.hasSel()) e.deleteSel();
+                e.del();
+                return;
+            case W_WORDS: {
+                long words = 0;
+                for (auto& pp : e.doc->paras) {
+                    bool in = false;
+                    for (auto& ch : pp.t) {
+                        bool sp = ch.c == U' ' || ch.c == U'\t';
+                        if (!sp && !in) ++words;
+                        in = !sp;
+                    }
+                }
+                alert(1, U"The document has\n" + commas(words) + U" words in " + commas(e.doc->paras.size()) + U"\nparagraphs.");
+                return;
+            }
             case W_NEW:
                 A.newDoc();
                 return;
@@ -1295,6 +1389,10 @@ private:
                 return;
             }
             case W_QUIT:
+                if (fwp) {  // back to the GEM Desktop it was started from
+                    askSave([this] { pendingLook = TH_GEMDESK; });
+                    return;
+                }
                 askSave([this] {
                     writing = false;
                     mbWrite.close();
@@ -1428,6 +1526,7 @@ private:
                 case 'P': writeCommand(W_PRINT); return;
                 case 'Q': writeCommand(W_QUIT); return;
                 case 'Z': writeCommand(W_UNDO); return;
+                case 'Y': if (fwp) writeCommand(W_DELLINE); return;
                 case 'X': writeCommand(W_CUT); return;
                 case 'C': case VK_INSERT: writeCommand(W_COPY); return;
                 case 'V': writeCommand(W_PASTE); return;
@@ -1443,6 +1542,11 @@ private:
         }
         if (k.alt) return;
         note.clear();
+        if (fwp && !k.ctrl && k.vk >= VK_F1 && k.vk <= VK_F10) {
+            static const int fk[10] = {W_BOLD, W_UNDER, W_ITALIC, W_NORMAL, W_FIND, W_FINDNEXT, W_REPLACE, W_PAGE, W_SAVE, W_QUIT};
+            writeCommand(fk[k.vk - VK_F1]);
+            return;
+        }
         switch (k.vk) {
             case VK_LEFT: e.left(sh); break;
             case VK_RIGHT: e.right(sh); break;
@@ -1474,6 +1578,32 @@ private:
 
 public:
     void onKey(const Key& k) override {
+        onKey0(k);
+        afterEvent();
+    }
+    void onChar(char32_t ch) override {
+        onChar0(ch);
+        afterEvent();
+    }
+    void onMouse(int x, int y, MouseEv ev) override {
+        if (fwp && writing && !dlg && !curBar().active() && ev == ME_DOWN && showFkeys && y >= fkY && y < fkY + fkH) {
+            static const int fk[10] = {W_BOLD, W_UNDER, W_ITALIC, W_NORMAL, W_FIND, W_FINDNEXT, W_REPLACE, W_PAGE, W_SAVE, W_QUIT};
+            for (int i = 0; i < (int)fkRects.size(); ++i)
+                if (x >= fkRects[i].first && x < fkRects[i].first + fkRects[i].second) writeCommand(fk[i]);
+            afterEvent();
+            return;
+        }
+        onMouse0(x, y, ev);
+        afterEvent();
+    }
+    void afterEvent() {
+        if (pendingLook >= 0) {
+            int id = pendingLook;
+            pendingLook = -1;
+            A.switchTheme(id);  // this look is gone: nothing may follow
+        }
+    }
+    void onKey0(const Key& k) {
         if (dlg) {
             dlg->key(k);
             return;
@@ -1488,7 +1618,7 @@ public:
         if (writing) writeKey(k);
         else deskKey(k);
     }
-    void onChar(char32_t ch) override {
+    void onChar0(char32_t ch) {
         if (dlg) {
             dlg->chr(ch);
             return;
@@ -1516,7 +1646,7 @@ public:
         GWin& w = win[act];
         w.top = std::max(0, w.top - lines);
     }
-    void onMouse(int x, int y, MouseEv ev) override {
+    void onMouse0(int x, int y, MouseEv ev) {
         if (dlg) {
             dlg->mouse(x, y, ev);
             return;
@@ -1753,3 +1883,4 @@ private:
 }  // namespace
 
 Theme* makeGemDeskTheme(App& a) { return new GemDesk(a); }
+Theme* makeFirstWordTheme(App& a) { return new GemDesk(a, true); }

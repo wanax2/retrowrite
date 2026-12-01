@@ -1,0 +1,21 @@
+TITLE: Write (Windows 3.1, 1992)
+F1: yes
+
+Write was the little word processor that came with Windows 1.0 to 3.11: proportional fonts on screen, bold, italic and underline, centred and justified paragraphs, headers and footers, and .WRI files. Its menus were File, Edit, Find, Character, Paragraph, Document and Help. Pages were not drawn: Write marked where each page began with >> in the left margin.
+
+## In RetroWrite
+This look shows the shared RetroWrite document the way Write did: white, in proportional type, with >> where each page starts and the page number in a box at the bottom left. Character has Regular (F5), Bold, Italic and Underline, and Reduce / Enlarge Font; Paragraph sets the alignment and indents; Document has the header, footer, the ruler and a page break. Find > Go To Page (F4) jumps to a page. The font and size are remembered between sessions.
+
+## Keys
+Alt+letter  a menu (F10 the menu bar)
+Ctrl+B / I / U  bold, italic, underline
+F5  regular (plain) text
+Ctrl+L / E / R / J  left, centred, right, justified
+Ctrl+Enter  page break
+F3  repeat last find   F4  go to page
+Ctrl+Z  undo   Ctrl+X / C / V  cut, copy, paste
+Alt+F4  exit
+F1  Write's keys
+
+## Its own help
+F1 (or Help > Contents) lists the keys; Help > About Write names the look. Ctrl+Shift+F1 shows this RetroWrite help.

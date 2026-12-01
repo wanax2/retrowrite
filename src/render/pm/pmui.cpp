@@ -74,8 +74,56 @@ void glyphArrow(Canvas& c, PmRect r, int dir, uint32_t col) {  // dir 0 up 1 dow
 
 }  // namespace
 
+int pmStyle = PMS_OS2;
+
 // ================================================================ frame window
+// Windows 3.1: a black-outlined grey sizing border with notches at the corners, the system menu
+// box with its bar, the title in the middle, minimize and maximize buttons with arrows
+static PmFrame winDrawFrame(Canvas& c, PmRect r, const std::u32string& title, bool active) {
+    PmFrame f;
+    int b = c.S(4), th = std::max(c.S(20), c.fontHeight(PMF_SYSTEM) + c.S(4));
+    c.fill(r.x, r.y, r.w, r.h, active ? 0xC0C0C0 : 0xC0C0C0);
+    c.frame(r.x, r.y, r.w, r.h, PM_BLACK);
+    c.frame(r.x + b - 1, r.y + b - 1, r.w - 2 * b + 2, r.h - 2 * b + 2, PM_BLACK);
+    // the corner notches of the sizing border
+    int n = th + b;
+    for (int k : {n, r.w - n})
+        if (k > 0 && k < r.w) {
+            c.fill(r.x + k, r.y, 1, b, PM_BLACK);
+            c.fill(r.x + k, r.y + r.h - b, 1, b, PM_BLACK);
+        }
+    for (int k : {n, r.h - n})
+        if (k > 0 && k < r.h) {
+            c.fill(r.x, r.y + k, b, 1, PM_BLACK);
+            c.fill(r.x + r.w - b, r.y + k, b, 1, PM_BLACK);
+        }
+    int ix = r.x + b, iy = r.y + b, iw = r.w - 2 * b;
+    f.sysMenu = {ix, iy, th, th};
+    f.maxBtn = {ix + iw - th, iy, th, th};
+    f.minBtn = {ix + iw - 2 * th, iy, th, th};
+    f.title = {ix + th, iy, iw - 3 * th, th};
+    c.fill(f.title.x, f.title.y, f.title.w, th, active ? 0x000080 : PM_WHITE);
+    c.textCentered(f.title.x, iy + (th - c.fontHeight(PMF_SYSTEM)) / 2, f.title.w, title, PMF_SYSTEM_BOLD, active ? PM_WHITE : PM_BLACK);
+    c.fill(f.title.x, iy + th - 1, f.title.w + 2 * th, 1, PM_BLACK);
+    // the system menu box: grey, with the white bar and its shadow
+    c.fill(f.sysMenu.x, f.sysMenu.y, th, th, 0xC0C0C0);
+    c.fill(f.sysMenu.x + th - 1, f.sysMenu.y, 1, th, PM_BLACK);
+    c.fill(f.sysMenu.x + th / 5, f.sysMenu.y + th / 2 - c.S(1), th * 3 / 5, c.S(3), PM_WHITE);
+    c.frame(f.sysMenu.x + th / 5, f.sysMenu.y + th / 2 - c.S(1), th * 3 / 5, c.S(3), PM_BLACK);
+    c.fill(f.sysMenu.x + th / 5 + c.S(1), f.sysMenu.y + th / 2 + c.S(2), th * 3 / 5, c.S(1), 0x808080);
+    for (PmRect* q : {&f.minBtn, &f.maxBtn}) {
+        c.fill(q->x, q->y, q->w, q->h, 0xC0C0C0);
+        c.frame(q->x, q->y, q->w, q->h, PM_BLACK);
+        c.bevel(q->x + 1, q->y + 1, q->w - 2, q->h - 3, true, std::max(1, c.S(1.5)));
+    }
+    glyphArrow(c, {f.minBtn.x, f.minBtn.y, f.minBtn.w, f.minBtn.h - 1}, 1, PM_BLACK);
+    glyphArrow(c, {f.maxBtn.x, f.maxBtn.y, f.maxBtn.w, f.maxBtn.h - 1}, 0, PM_BLACK);
+    f.client = {ix, iy + th, iw, r.h - 2 * b - th};
+    return f;
+}
+
 PmFrame pmDrawFrame(Canvas& c, PmRect r, const std::u32string& title, bool active) {
+    if (pmStyle == PMS_WIN31) return winDrawFrame(c, r, title, active);
     PmFrame f;
     int b = c.S(4), th = std::max(c.S(20), c.fontHeight(PMF_SYSTEM) + c.S(6));
     // sizing border: pale grey with a dark outline
@@ -108,8 +156,9 @@ PmFrame pmDrawFrame(Canvas& c, PmRect r, const std::u32string& title, bool activ
 int PmMenuBar::height(Canvas& c) { return c.fontHeight(PMF_SYSTEM) + c.S(6); }
 
 void PmMenuBar::draw(Canvas& c, PmRect bar) {
-    c.fill(bar.x, bar.y, bar.w, bar.h, PM_MENU);
-    c.fill(bar.x, bar.y + bar.h - 1, bar.w, 1, PM_GRAY);
+    bool win = pmStyle == PMS_WIN31;
+    c.fill(bar.x, bar.y, bar.w, bar.h, win ? PM_WHITE : PM_MENU);
+    c.fill(bar.x, bar.y + bar.h - 1, bar.w, 1, win ? PM_BLACK : PM_GRAY);
     barRects.clear();
     int x = bar.x + c.S(6), ty = bar.y + (bar.h - c.fontHeight(PMF_SYSTEM)) / 2;
     for (int i = 0; i < (int)menus.size(); ++i) {
@@ -135,16 +184,22 @@ void PmMenuBar::draw(Canvas& c, PmRect bar) {
     for (const PmMenuItem& it : m.items) ph += it.sep ? sh : lh;
     pull = {barRects[open].x, bar.y + bar.h, pw, ph};
     if (pull.x + pull.w > c.w) pull.x = std::max(0, c.w - pull.w);
-    c.fill(pull.x + c.S(3), pull.y + c.S(3), pull.w, pull.h, PM_DARKGRAY);  // shadow
-    c.fill(pull.x, pull.y, pull.w, pull.h, PM_MENU);
-    c.frame(pull.x, pull.y, pull.w, pull.h, PM_BLACK);
-    c.bevel(pull.x + 1, pull.y + 1, pull.w - 2, pull.h - 2, true, 1);
+    if (win) {  // Windows 3.1: a white menu, a black line round it, a thin shadow
+        c.fill(pull.x + c.S(2), pull.y + c.S(2), pull.w, pull.h, PM_BLACK);
+        c.fill(pull.x, pull.y, pull.w, pull.h, PM_WHITE);
+        c.frame(pull.x, pull.y, pull.w, pull.h, PM_BLACK);
+    } else {
+        c.fill(pull.x + c.S(3), pull.y + c.S(3), pull.w, pull.h, PM_DARKGRAY);  // shadow
+        c.fill(pull.x, pull.y, pull.w, pull.h, PM_MENU);
+        c.frame(pull.x, pull.y, pull.w, pull.h, PM_BLACK);
+        c.bevel(pull.x + 1, pull.y + 1, pull.w - 2, pull.h - 2, true, 1);
+    }
     int y = pull.y + c.S(2);
     for (int i = 0; i < (int)m.items.size(); ++i) {
         const PmMenuItem& it = m.items[i];
         if (it.sep) {
-            c.fill(pull.x + c.S(4), y + sh / 2, pull.w - c.S(8), 1, PM_GRAY);
-            c.fill(pull.x + c.S(4), y + sh / 2 + 1, pull.w - c.S(8), 1, PM_WHITE);
+            c.fill(pull.x + c.S(1), y + sh / 2, pull.w - c.S(2), 1, win ? PM_BLACK : PM_GRAY);
+            if (!win) c.fill(pull.x + c.S(4), y + sh / 2 + 1, pull.w - c.S(8), 1, PM_WHITE);
             itemRects.push_back({0, 0, 0, 0});
             y += sh;
             continue;
@@ -392,10 +447,13 @@ void PmDialog::draw(Canvas& c) {
     int th = std::max(c.S(20), c.fontHeight(PMF_SYSTEM) + c.S(6)), b = c.S(3);
     int W = c.S(w) + 2 * b, H = c.S(h) + th + 2 * b;
     int X = std::max(0, (c.w - W) / 2), Y = std::max(0, (c.h - H) / 2);
-    c.fill(X + c.S(4), Y + c.S(4), W, H, PM_DARKGRAY);  // shadow
-    c.fill(X, Y, W, H, PM_PALEGRAY);
+    bool win = pmStyle == PMS_WIN31;
+    if (!win) c.fill(X + c.S(4), Y + c.S(4), W, H, PM_DARKGRAY);  // shadow
+    c.fill(X, Y, W, H, win ? 0xC0C0C0 : PM_PALEGRAY);
     c.frame(X, Y, W, H, PM_BLACK);
-    c.bevel(X + 1, Y + 1, W - 2, H - 2, true, 1);
+    if (win) {  // Windows 3.1's dialog frame: a dark blue band inside the black line
+        for (int i = 1; i < b; ++i) c.frame(X + i, Y + i, W - 2 * i, H - 2 * i, i == b - 1 ? PM_BLACK : 0x000080);
+    } else c.bevel(X + 1, Y + 1, W - 2, H - 2, true, 1);
     c.fill(X + b, Y + b, W - 2 * b, th, PM_ACTIVETITLE);
     c.textCentered(X + b, Y + b + (th - c.fontHeight(PMF_SYSTEM)) / 2, W - 2 * b, title, PMF_SYSTEM, PM_WHITE);
     ox = X + b;

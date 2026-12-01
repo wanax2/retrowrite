@@ -41,6 +41,7 @@ enum Cmd {
     C_NEXTDOC, C_DOC0 = 200,   // Window menu: the open documents
     C_KEYS = 300, C_ABOUT,
     C_WPINDENT = 400, C_JUSTCYCLE, C_BUTTONBAR,
+    C_GOTOPAGE = 500, C_SMALLER, C_BIGGER,
 };
 
 // widths in points from the canvas's fonts, measured large for precision
@@ -65,15 +66,15 @@ const char* kFaces[] = {"Times New Roman", "Arial", "Courier New"};
 
 class DescribeTheme : public Theme {
 public:
-    explicit DescribeTheme(App& a, bool wp_ = false) : A(a), wp(wp_) {
+    explicit DescribeTheme(App& a, bool wp_ = false, bool w31_ = false) : A(a), wp(wp_), w31(w31_) {
         faceIdx = std::clamp(A.opt(O("face").c_str(), 0), 0, 2);
         fontSize = std::clamp(A.opt(O("size").c_str(), 12), 6, 72);
         zoom = std::clamp(A.opt(O("zoom").c_str(), 100), 50, 300);
-        ruler = A.opt(O("ruler").c_str(), 1) != 0;
-        styleBar = A.opt(O("stylebar").c_str(), 1) != 0;
+        ruler = A.opt(O("ruler").c_str(), w31 ? 0 : 1) != 0;
+        styleBar = !w31 && A.opt(O("stylebar").c_str(), 1) != 0;
         buildMenus();
     }
-    const wchar_t* name() const override { return wp ? L"WordPerfect for OS/2" : L"DeScribe"; }
+    const wchar_t* name() const override { return w31 ? L"Write" : wp ? L"WordPerfect for OS/2" : L"DeScribe"; }
     bool idle() const override { return !dlg && !mb.isActive(); }
     bool requestClose() override {
         askSave([this] { A.quit(); });
@@ -83,8 +84,9 @@ public:
 private:
     App& A;
     bool wp = false;   // WordPerfect 5.2 for OS/2
-    std::string O(const char* k) const { return std::string(wp ? "wpo." : "dsc.") + k; }
-    const char32_t* app() const { return wp ? U"WordPerfect" : U"DeScribe"; }
+    bool w31 = false;  // Write, from Windows 3.1
+    std::string O(const char* k) const { return std::string(w31 ? "w31." : wp ? "wpo." : "dsc.") + k; }
+    const char32_t* app() const { return w31 ? U"Write" : wp ? U"WordPerfect" : U"DeScribe"; }
     PmMenuBar mb;
     std::unique_ptr<PmDialog> dlg, pending;
     CanvasMetrics cm;
@@ -117,6 +119,10 @@ private:
     void buildMenus() {
         if (wp) {
             buildWpMenus();
+            return;
+        }
+        if (w31) {
+            buildW31Menus();
             return;
         }
         auto it = [](const char32_t* l, int id, const char32_t* acc = U"") {
@@ -171,6 +177,7 @@ private:
                     if (i.id == C_JUSTIFY) i.checked = al == AL_JUSTIFY;
                 }
             // the Window menu: the open documents
+            if (winMenu < 0) return;
             PmMenu& w = mb.menus[winMenu];
             w.items.clear();
             PmMenuItem nx;
@@ -190,6 +197,37 @@ private:
             }
             (void)m;
         };
+    }
+    // Write 3.1: File Edit Find Character Paragraph Document Help, and no Window menu
+    void buildW31Menus() {
+        auto it = [](const char32_t* l, int id, const char32_t* acc = U"") {
+            PmMenuItem m;
+            m.label = l;
+            m.id = id;
+            m.accel = acc;
+            return m;
+        };
+        PmMenuItem sep;
+        sep.sep = true;
+        mb.menus = {
+            {U"~File", {it(U"~New", C_NEW), it(U"~Open...", C_OPEN), it(U"~Save", C_SAVE), it(U"Save ~As...", C_SAVEAS), sep,
+                        it(U"~Print...", C_PRINT), sep, it(U"E~xit", C_EXIT)}},
+            {U"~Edit", {it(U"~Undo", C_UNDO, U"Ctrl+Z"), sep, it(U"Cu~t", C_CUT, U"Ctrl+X"), it(U"~Copy", C_COPY, U"Ctrl+C"),
+                        it(U"~Paste", C_PASTE, U"Ctrl+V"), sep, it(U"Select ~All", C_SELALL)}},
+            {U"F~ind", {it(U"~Find...", C_FIND), it(U"~Repeat Last Find", C_FINDNEXT, U"F3"), it(U"R~eplace...", C_REPLACE), sep,
+                        it(U"~Go To Page...", C_GOTOPAGE, U"F4")}},
+            {U"~Character", {it(U"~Regular", C_NORMAL, U"F5"), sep, it(U"~Bold", C_BOLD, U"Ctrl+B"), it(U"~Italic", C_ITALIC, U"Ctrl+I"),
+                             it(U"~Underline", C_UNDER, U"Ctrl+U"), sep, it(U"Reduce Fo~nt", C_SMALLER), it(U"~Enlarge Font", C_BIGGER), sep,
+                             it(U"~Fonts...", C_FONT)}},
+            {U"~Paragraph", {it(U"~Left", C_LEFT), it(U"~Centered", C_CENTER), it(U"~Right", C_RIGHT), it(U"~Justified", C_JUSTIFY), sep,
+                             it(U"~Indents...", C_INDENT)}},
+            {U"~Document", {it(U"~Header...", C_HEADER), it(U"~Footer...", C_FOOTER), it(U"~Ruler On", C_RULER), sep,
+                            it(U"Insert ~Page Break", C_PAGEBREAK, U"Ctrl+Enter"), it(U"~Word Count", C_WORDS)}},
+            {U"~Help", {it(U"~Contents", C_KEYS, U"F1"), sep, it(U"RetroWrite ~looks...", C_LOOK, U"Ctrl+Shift+L"),
+                        it(U"RetroWrite ~settings...", C_SETTINGS), sep, it(U"~About Write...", C_ABOUT)}},
+        };
+        winMenu = -1;
+        buildChecks();
     }
     void buildWpMenus() {
         auto it = [](const char32_t* l, int id, const char32_t* acc = U"") {
@@ -373,9 +411,15 @@ public:
         Editor& e = A.ed();
         ensureLayout(c);
         btns.clear();
-        c.fill(0, 0, c.w, c.h, PM_DESKTOP);
+        if (w31) pmStyle = PMS_WIN31;
+        c.fill(0, 0, c.w, c.h, w31 ? 0x008080 : PM_DESKTOP);
         std::u32string title = U"DeScribe Word Publisher - " + docName(e) + (e.doc->dirty ? U" *" : U"");
         if (wp) title = U"WordPerfect - [" + (e.doc->path.empty() ? docName(e) : fromW(e.doc->path)) + (e.doc->dirty ? U"" : U" - unmodified") + U"]";
+        if (w31) {
+            std::u32string nm = e.doc->path.empty() ? U"(Untitled)" : fromW(fileNameOf(e.doc->path));
+            for (auto& q : nm) q = (q >= U'a' && q <= U'z') ? q - 32 : q;
+            title = U"Write - " + nm;
+        }
         frame = pmDrawFrame(c, {0, 0, c.w, c.h}, title, true);
         PmRect cl = frame.client;
         int mh = mb.height(c);
@@ -403,7 +447,7 @@ public:
         if (follow) keepCaretVisible();
         follow = false;
         scrollY = std::clamp(scrollY, 0, std::max(0, totalH - viewR.h));
-        c.fill(viewR.x, viewR.y, viewR.w, viewR.h, 0x808080);
+        c.fill(viewR.x, viewR.y, viewR.w, viewR.h, w31 ? PM_WHITE : 0x808080);
         c.clip(viewR.x, viewR.y, viewR.w, viewR.h);
         for (int pg = 0; pg < pageCount(); ++pg) {
             int py = pageTop(pg);
@@ -562,6 +606,17 @@ private:
         int pg = 0;
         lineOf(e.cur, pg);
         std::u32string s;
+        if (w31) {
+            // Write's page box at the left, the rest of the line white
+            c.fill(r.x, r.y, r.w, r.h, PM_WHITE);
+            c.fill(r.x, r.y, r.w, 1, PM_BLACK);
+            std::u32string pgs = msg.empty() ? U"Page " + itou(ch.firstPage + pg) : msg;
+            int bw = msg.empty() ? c.textWidth(U"Page 0000", PMF_SYSTEM) + c.S(8) : r.w - c.S(4);
+            c.fill(r.x, r.y + 1, bw, r.h - 1, PM_PALEGRAY);
+            c.fill(r.x + bw, r.y, 1, r.h, PM_BLACK);
+            c.text(r.x + c.S(4), r.y + (r.h - c.fontHeight(PMF_SYSTEM)) / 2, pgs, PMF_SYSTEM, PM_BLACK, bw - c.S(6));
+            return;
+        }
         if (!msg.empty()) s = msg;
         else if (wp) {
             const vp::Line* cl = lineOf(e.cur, pg);
@@ -594,9 +649,17 @@ private:
         int pw = (int)std::lround(s.pageW * kk), ph = (int)std::lround(s.pageH * kk);
         auto X = [&](double v) { return ox + (int)std::lround(v * kk); };
         auto Y = [&](double v) { return oy + (int)std::lround(v * kk); };
-        if (!print) c.fill(ox + 4, oy + 4, pw, ph, 0x404040);
+        if (!print && !w31) c.fill(ox + 4, oy + 4, pw, ph, 0x404040);
         c.fill(ox, oy, pw, ph, PM_WHITE);
-        if (!print) {
+        if (!print && w31 && pg > 0) {
+            // Write marks where a page starts with >> in the left margin
+            vp::FontKey fk;
+            fk.face = kFaces[faceIdx];
+            fk.size = 10;
+            int f = drawFont(c, fk, kk);
+            c.text(ox + std::max(2, (int)(10 * kk)), Y(s.marginT), U">>", f, PM_BLACK);
+        }
+        if (!print && !w31) {
             c.frame(ox, oy, pw, ph, PM_BLACK);
             // the text area's corners, as DeScribe marked them
             int l = X(s.marginL), r = X(s.pageW - s.marginR), t = Y(s.marginT), b = Y(s.pageH - s.marginB), m = std::max(4, (int)(6 * kk));
@@ -834,6 +897,28 @@ private:
         };
         show(std::move(d));
     }
+    void goToPageDialog() {
+        auto d = std::make_unique<PmDialog>();
+        d->title = U"Go To";
+        d->w = 220;
+        d->add(ctl(PmCtl::STATIC, 0, {12, 16, 60, 16}, U"Page:"));
+        d->add(ctl(PmCtl::ENTRY, 1, {70, 12, 60, 22}, U"1"));
+        okCancel(*d, 46);
+        d->h = 86;
+        d->onCommand = [this](PmDialog& dd, int id) {
+            dd.done = true;
+            if (id != 10 && id != 1) return;
+            int pg = std::atoi(toUtf8(dd.byId(1)->text).c_str()) - ch.firstPage;
+            pg = std::clamp(pg, 0, std::max(0, pageCount() - 1));
+            if (pg < (int)L.pages.size() && !L.pages[pg].lines.empty()) {
+                Editor& e = A.ed();
+                e.selOn = false;
+                e.cur = Pos{L.pages[pg].lines.front().para, L.pages[pg].lines.front().a};
+            }
+            follow = true;
+        };
+        show(std::move(d));
+    }
     void fontDialog() {
         auto d = std::make_unique<PmDialog>();
         d->title = U"Font";
@@ -1065,6 +1150,18 @@ private:
             case C_STYLE: styleDialog(); return;
             case C_PAGEBREAK: e.hardPage(); break;
             case C_HEADER: hfDialog(true); return;
+            case C_GOTOPAGE: goToPageDialog(); return;
+            case C_SMALLER:
+            case C_BIGGER: {
+                static const int sizes[] = {8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 36, 48, 72};
+                int i = 0;
+                while (i < 13 && sizes[i] < fontSize) ++i;
+                if (cmd == C_BIGGER) fontSize = sizes[std::min(13, sizes[i] == fontSize ? i + 1 : i)];
+                else fontSize = sizes[std::max(0, i - 1)];
+                A.setOpt(O("size").c_str(), fontSize);
+                msg = U"Font size " + itou(fontSize) + U" pt";
+                break;
+            }
             case C_FOOTER: hfDialog(false); return;
             case C_WORDS: {
                 long long words = 0, chars = 0;
@@ -1089,6 +1186,14 @@ private:
                 follow = true;
                 return;
             case C_KEYS:
+                if (w31) {
+                    message(U"Ctrl+B / I / U   bold, italic, underline    F5  regular\n"
+                            U"F3   repeat last find      F4   go to page\n"
+                            U"Ctrl+Enter   page break     Ctrl+Z  undo\n"
+                            U"Ctrl+X / C / V   cut, copy, paste      Alt+letter  the menus\n"
+                            U"Alt+F4  exit       Ctrl+Shift+L  other RetroWrite looks");
+                    return;
+                }
                 if (wp) {
                     message(U"F2 search   Shift+F2 search next   Ctrl+F2 replace\n"
                             U"F3 save as   Shift+F3 save   F4 open   Ctrl+F4 close   F5 print\n"
@@ -1105,6 +1210,11 @@ private:
                         U"Ctrl+N / O / S / P   new, open, save, print      F3  exit");
                 return;
             case C_ABOUT:
+                if (w31) {
+                    message(U"Write\n\nA RetroWrite look after Write from Windows 3.1 (1992).\n"
+                            U"The document is the one every other look edits.\nNot affiliated with Microsoft.");
+                    return;
+                }
                 if (wp) {
                     message(U"WordPerfect 5.2 for OS/2\n\nA RetroWrite look: the document is the one every other look\nedits, "
                             U"shown on real pages in proportional type.");
@@ -1215,6 +1325,19 @@ public:
         Editor& e = A.ed();
         bool sh = kk.shift;
         msg.clear();
+        if (w31 && !kk.alt && !kk.ctrl) {
+            int cmd = kk.vk == VK_F3 ? C_FINDNEXT : kk.vk == VK_F4 ? C_GOTOPAGE : kk.vk == VK_F5 ? C_NORMAL : 0;
+            if (cmd) {
+                eat = true;
+                command(cmd);
+                settle();
+                return;
+            }
+        }
+        if (w31 && kk.alt && kk.vk == VK_F4) {
+            command(C_EXIT);
+            return;
+        }
         if (wp && !kk.alt) {
             int cmd = 0;
             switch (kk.vk) {
@@ -1433,3 +1556,4 @@ private:
 
 Theme* makeDescribeTheme(App& a) { return new DescribeTheme(a); }
 Theme* makeWPOS2Theme(App& a) { return new DescribeTheme(a, true); }
+Theme* makeWrite31Theme(App& a) { return new DescribeTheme(a, false, true); }

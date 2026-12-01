@@ -149,7 +149,7 @@ bool isMailLook(int id) {
     const LookInfo* l = lookById(id);
     return l && l->family != LF_EXTERNAL &&
            (std::string(l->group).find("word processors") != std::string::npos || std::string(l->group).find("editors") != std::string::npos ||
-            l->id == TH_OS2E || l->id == TH_EPM || l->id == TH_DESCRIBEN || l->id == TH_WPOS2);
+            l->id == TH_OS2E || l->id == TH_EPM || l->id == TH_DESCRIBEN || l->id == TH_WPOS2 || l->id == TH_NOTEPAD || l->id == TH_WRITE31);
 }
 
 // a look was chosen (here or in the main RetroWrite): mail is written in it from now on

@@ -83,6 +83,12 @@ enum ThemeId {
                                                      //       Volkswriter 3, Leading Edge Word Processor
     TH_MULTIEDIT, TH_KEDIT, TH_SPF, TH_TBASIC, TH_CLIPPER,  // 1.55: Multi-Edit, KEDIT, SPF/PC, Turbo Basic, Clipper
     TH_SUPERCALC, TH_CROSSTALK, TH_VISIONX, TH_TELEGARD, TH_RENEGADE, TH_WILDCAT, TH_SHEZ, TH_FASTBACK,  // 1.56
+    TH_WIN31, TH_NOTEPAD, TH_WRITE31,                // 1.58: Windows 3.1 Program Manager / File Manager, Notepad, Write
+    TH_GEMDRAW, TH_FIRSTWORD,                        // 1.59: GEM Draw, 1st Word Plus
+    TH_WORD55, TH_EXCELOS2,                          // 1.60: Microsoft Word 5.5, Excel for OS/2
+    TH_MULTIPLAN, TH_SPRINT,                         // 1.61: Multiplan, Sprint
+    TH_WS2000, TH_PCFILE,                            // 1.62: WordStar 2000, PC-File
+    TH_OUTLINE, TH_ICONEDIT,                         // 1.63: PC-Outline, the OS/2 Icon Editor
     TH_COUNT                                         // ids are stable; see looks.cpp for the order shown
 };
 

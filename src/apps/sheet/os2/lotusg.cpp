@@ -81,9 +81,9 @@ struct State {
     int untitled = 0;
     std::wstring dir;
 };
-State& ST(bool mesa) {
-    static State s, m;  // 1-2-3/G's desktop and Mesa 2's are separate
-    return mesa ? m : s;
+State& ST(bool mesa, bool excel = false) {
+    static State s, m, x;  // 1-2-3/G's desktop, Mesa 2's and Excel's are separate
+    return excel ? x : mesa ? m : s;
 }
 
 bool readAll(const std::wstring& p, std::string& out) {
@@ -127,7 +127,8 @@ void setClipboardText(const std::u32string& t) {
 
 class LotusG : public Theme {
 public:
-    explicit LotusG(App& a, bool mesa_ = false) : A(a), S(ST(mesa_)), mesa(mesa_) {
+    // excel: Microsoft Excel 2.2 for OS/2 - Mesa's way of typing formulas (=SUM(A1:A9)), Excel's menus, no tool bar
+    explicit LotusG(App& a, bool mesa_ = false, bool excel_ = false) : A(a), S(ST(mesa_ || excel_, excel_)), mesa(mesa_ || excel_), excel(excel_) {
         if (!S.init) {
             S.init = true;
             S.dir = A.cwd();
@@ -135,7 +136,7 @@ public:
         }
         buildMenus();
     }
-    const wchar_t* name() const override { return mesa ? L"Mesa 2" : L"1-2-3/G"; }
+    const wchar_t* name() const override { return excel ? L"Microsoft Excel" : mesa ? L"Mesa 2" : L"1-2-3/G"; }
     void onActivate() override {
         mb.close();
         dlg.reset();
@@ -158,7 +159,7 @@ public:
         std::u32string ttl = U"1-2-3/G";
         if (mesa) {
             File* f = curFile();
-            ttl = U"Mesa 2" + (f ? U" - " + fileName(*f) : U"");
+            ttl = (excel ? U"Microsoft Excel" : U"Mesa 2") + (f && !excel ? U" - " + fileName(*f) : U"");
         }
         frame = pmDrawFrame(c, {0, 0, c.w, c.h}, ttl);
         PmRect cl = frame.client;
@@ -166,7 +167,7 @@ public:
         menuBar = {cl.x, cl.y, cl.w, mh};
         int top = cl.y + mh;
         tools.clear();
-        if (mesa) {
+        if (mesa && !excel) {
             toolBar = {cl.x, top, cl.w, c.S(30)};
             drawToolBar(c);
             top += toolBar.h;
@@ -191,7 +192,8 @@ private:
     App& A;
     State& S;
     bool mesa = false;
-    const char32_t* app() const { return mesa ? U"Mesa 2" : U"1-2-3/G"; }
+    bool excel = false;
+    const char32_t* app() const { return excel ? U"Microsoft Excel" : mesa ? U"Mesa 2" : U"1-2-3/G"; }
     PmRect toolBar, xBtn, okBtn;
     struct Tool {
         PmRect r;
@@ -229,6 +231,7 @@ private:
     }
     std::u32string fileName(const File& f) {
         if (!f.path.empty()) return fromW(fileNameOf(f.path));
+        if (excel) return U"Sheet" + itou(f.number);
         if (mesa) return U"UNTITLED" + itou(f.number) + U".WK1";
         return U"UNTITLD" + itou(f.number) + U".WG1";
     }
@@ -250,7 +253,7 @@ private:
         w.fy = 0.02 + 0.05 * (n % 6);
         w.fw = 0.74;
         w.fh = 0.70;
-        w.max = mesa;  // Mesa's workbooks fill the window
+        w.max = mesa && !excel;  // Mesa's workbooks fill the window; Excel's sheets are windows in its workspace
     }
     void activate(int i) {
         if (i < 0 || i >= (int)S.wins.size() || i == (int)S.wins.size() - 1) return;
@@ -532,7 +535,13 @@ public:
                         if (k.shift) command(C_CLIPPASTE);
                         return;
                     case VK_F1: command(C_KEYS); return;
-                    case VK_F3: command(mesa ? C_EXIT : C_NAME); return;
+                    case VK_F3: command(mesa && !excel ? C_EXIT : C_NAME); return;
+                    case VK_F12:
+                        if (excel) {
+                            command(k.shift ? C_SAVE : C_SAVEAS);
+                            return;
+                        }
+                        break;
                     case VK_F5: command(C_GOTO); return;
                     case VK_F11: command(C_GVIEW); return;
                 }
@@ -657,6 +666,10 @@ public:
 private:
     // ================================================================ menus
     void buildMenus() {
+        if (excel) {
+            buildExcelMenus();
+            return;
+        }
         if (mesa) {
             buildMesaMenus();
             return;
@@ -705,6 +718,48 @@ private:
         mb.menus[10].items = {{U"~Tile", C_TILE}};
     }
 
+    // Excel 2.2's menus: File Edit Formula Format Data Options Macro Window Help
+    void buildExcelMenus() {
+        PmMenuItem sep{U"", 0, U"", true};
+        mb.menus = {
+            {U"~File",
+             {{U"~New...", C_NEW, U"Ctrl+N"}, {U"~Open...", C_OPEN, U"Ctrl+F12"}, {U"~Close", C_CLOSE}, sep, {U"~Save", C_SAVE, U"Shift+F12"},
+              {U"Save ~As...", C_SAVEAS, U"F12"}, sep, {U"~Import Text...", C_IMPORT}, {U"E~xport Text...", C_EXPORT}, sep,
+              {U"~Print...", C_PRINTER, U"Ctrl+Shift+F12"}, {U"Print to F~ile...", C_PRINTFILE}, sep, {U"E~xit", C_EXIT, U"Alt+F4"}}},
+            {U"~Edit",
+             {{U"Cu~t", C_CLIPCUT, U"Shift+Del"}, {U"~Copy", C_CLIPCOPY, U"Ctrl+Ins"}, {U"~Paste", C_CLIPPASTE, U"Shift+Ins"},
+              {U"Cl~ear...", C_ERASE, U"Del"}, {U"Paste ~Special...", C_VALUE}, sep, {U"~Delete...", C_DELETE}, {U"~Insert...", C_INSERT},
+              sep, {U"Copy ~To...", C_COPY}, {U"~Move To...", C_MOVE}, {U"T~ranspose...", C_TRANSPOSE}}},
+            {U"Fo~rmula",
+             {{U"~Define Name...", C_NAME}, {U"~Goto...", C_GOTO, U"F5"}, sep, {U"Calculate ~Now", C_CALC, U"F9"}}},
+            {U"F~ormat",
+             {{U"~Number...", C_FORMAT}, {U"~Alignment...", C_LABEL}, {U"~Column Width...", C_COLWIDTH}, sep, {U"~Hide Columns", C_HIDECOL},
+              {U"~Unhide Columns", C_SHOWCOL}, sep, {U"Cell ~Protection: Locked", C_PROTECT}, {U"Cell Protection: Un~locked", C_UNPROTECT}}},
+            {U"~Data", {{U"~Sort...", C_SORT}, {U"S~eries...", C_DFILL}}},
+            {U"~Chart",
+             {{U"~New Chart", C_GVIEW, U"F11"}, sep, {U"~Gallery...", C_GTYPE}, {U"~Ranges...", C_GRANGES}, {U"~Titles...", C_GTITLES},
+              {U"~Legend and Axes...", C_GOPTIONS}, {U"~Clear Chart", C_GRESET}}},
+            {U"O~ptions",
+             {{U"~Calculation...", C_RECALC}, {U"~Workspace...", C_GLOBAL}, {U"Sheet ~Status...", C_STATUS}, {U"~Erase Sheet...", C_ERASEWS},
+              sep, {U"RetroWrite ~looks...", C_LOOKS, U"Ctrl+Shift+L"}, {U"RetroWrite ~settings...", C_SETTINGS, U"Ctrl+Shift+O"}}},
+            {U"~Window", {}},
+            {U"~Help", {{U"~Keyboard...", C_KEYS, U"F1"}, sep, {U"~About Microsoft Excel...", C_ABOUT}}},
+        };
+        mb.onOpen = [this](int m) {
+            if (mb.menus[m].label != U"~Window") return;
+            auto& it = mb.menus[m].items;
+            it = {{U"~Arrange All", C_TILE}, {U"~Cascade", C_CASCADE}, {U"~Next Window", C_NEXTWIN, U"Ctrl+F6"}, {U"C~lose Window", C_CLOSEWIN},
+                  {U"", 0, U"", true}};
+            for (int i = 0; i < (int)S.wins.size(); ++i) {
+                File* f = fileOf(S.wins[i]);
+                if (!f) continue;
+                PmMenuItem mi{itou(i + 1) + U" " + fileName(*f) + (S.wins[i].kind ? U" - Chart" : U""), C_WINLIST + i};
+                mi.checked = i == (int)S.wins.size() - 1;
+                it.push_back(mi);
+            }
+        };
+        mb.menus[7].items = {{U"~Arrange All", C_TILE}};
+    }
     void buildMesaMenus() {
         PmMenuItem sep{U"", 0, U"", true};
         mb.menus = {
@@ -1646,6 +1701,18 @@ private:
                 return;
             // ---- Help
             case C_KEYS:
+                if (excel) {
+                    message(U"Microsoft Excel Keyboard",
+                            U"F10 or Alt  the menus        Alt+letter  a menu\n"
+                            U"Arrows, PgUp/PgDn, Tab, Ctrl+arrows, Ctrl+Home   move\n"
+                            U"Shift+arrows or drag   select a range\n"
+                            U"Type a number, text or a formula: =SUM(A1:A9)*2  (Enter or an arrow)\n"
+                            U"In a formula, arrows point at cells; : anchors a range; F4 makes $ references\n"
+                            U"F2 edit   F5 goto   F9 calculate now   F11 new chart   F12 save as\n"
+                            U"Del clear   Ctrl+Ins / Shift+Del / Shift+Ins  the clipboard   Ctrl+F6 next window\n"
+                            U"Ctrl+N new  Ctrl+O open  Ctrl+S save  Ctrl+P print   Alt+F4 exit");
+                    return;
+                }
                 if (mesa) {
                     message(U"Mesa 2 Keys",
                             U"F10 or Alt  the menus        Alt+letter  a menu\n"
@@ -1671,6 +1738,11 @@ private:
                         U"Ctrl+N new  Ctrl+O open  Ctrl+S save  Ctrl+P print");
                 return;
             case C_ABOUT:
+                if (excel) {
+                    message(U"About Microsoft Excel", U"Microsoft Excel look for RetroWrite\nModelled on Microsoft Excel 2.2 for OS/2 (1989).\n"
+                                                      U"Its sheets are the spreadsheet app's: .WK1 and .CSV files.\nNot affiliated with Microsoft.");
+                    return;
+                }
                 if (mesa) {
                     message(U"About Mesa 2", U"Mesa 2 look for RetroWrite\nModelled on Mesa 2 for OS/2 by Athena Design (1994).\n"
                                              U"Its workbooks are the spreadsheet app's sheets: .WK1 and .CSV files.");
@@ -1783,3 +1855,4 @@ private:
 
 Theme* makeLotusGTheme(App& a) { return new LotusG(a); }
 Theme* makeMesaTheme(App& a) { return new LotusG(a, true); }
+Theme* makeExcelOS2Theme(App& a) { return new LotusG(a, false, true); }

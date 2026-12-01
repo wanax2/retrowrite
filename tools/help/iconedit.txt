@@ -1,0 +1,18 @@
+TITLE: OS/2 Icon Editor (1992)
+F1: yes
+
+The Icon Editor came with OS/2 2.x in the System Setup folder. It drew the icons of the Workplace Shell a pixel at a time in sixteen colours, plus two special ones: Screen, where the desktop shows through the icon, and Inverse screen, where the desktop shows with its colours inverted. The icon was shown enlarged to edit and at its real size beside it.
+
+## In RetroWrite
+The palette is on the left - the sixteen colours, then Screen (S) and Inverse screen (I) - with the tools under it: pencil, line, rectangle, filled rectangle and fill. The icon fills the middle, enlarged with a grid, and on the right it is shown at its real size and twice that, on the desktop's teal and on white. Click a colour and paint with the left button; the right button paints Screen (rubs out). Edit has Undo, Clear, flips and shifts; Options switches between 32 x 32 and 16 x 16 and turns the grid off.
+Icons are saved as Windows .ICO files (sixteen colours, Screen kept as the transparent part), which Windows uses for shortcuts and folders, and File > Save as bitmap writes a .BMP. Open reads .ICO files (16 x 16 or 32 x 32, from 2 to 16 million colours, the 32 x 32 image if there are several) and .BMP pictures of those sizes; colours are matched to the sixteen.
+
+## Keys
+Ctrl+N new   Ctrl+O open   Ctrl+S save   Ctrl+Z undo
+Arrows  a cursor in the grid   Space  paint there
+0 to 9  the first ten colours
+F3  exit   F1  the keys
+Alt+letter  a menu (F10 the menu bar)
+
+## Its own help
+F1 (or Help > Keys help) lists the keys; Help > Product information names the look. Ctrl+Shift+F1 shows this RetroWrite help.

@@ -1,0 +1,20 @@
+TITLE: PC-File (1983-91)
+F1: yes
+
+PC-File was Jim Button's database for the IBM PC and one of the three programs that started "shareware" (with PC-Talk and PC-Write): copy it, try it, and pay ButtonWare if you kept using it. It kept names and addresses, inventories and club lists for hundreds of thousands of people, with a menu of function keys, a fill-in form for each record, searches typed into a blank form, sorting, and reports and mailing labels. PC-File 5 worked directly on dBASE .DBF files.
+
+## In RetroWrite
+This look is a small PC-File on dBASE .DBF tables (the database app's): the main menu of function keys, each record as a form of its fields, the table view, and searches typed into a blank form. Its files are in %APPDATA%\RetroWrite\PC-File, where ADDRESS.DBF is waiting; the dBASE looks open the same files. Every change is saved at once.
+F2 adds records (F10 saves one and starts the next). F3 finds: type into any fields of the blank form - "wa" in State finds every Washington record - and F10 shows the matches, PgDn / PgUp through them; F4 there marks a record deleted. F4 on the main menu browses the table: arrows, Enter to edit, Del to mark. F5 sorts on a field, F6 puts a list of the records into a new RetroWrite document (edit or print it in any word processor look), F7 opens another database and F8 defines a new one (fields typed as NAME C 20, AMOUNT N 8 2, WHEN D, PAID L).
+
+## Keys
+F1  help   F2  add   F3  find   F4  browse
+F5  sort   F6  report   F7  open   F8  define   F10  quit
+(or the highlighted letter of each choice)
+On a form: Up / Down / Tab / Enter  fields   F10  save
+PgDn / PgUp  next / previous record   F4  delete / undelete
+Ctrl+Y  clear the field   Esc  back to the menu
+In the table: arrows move, Enter edit, Del mark deleted, Esc menu
+
+## Its own help
+F1 on the main menu lists the choices; the bottom line always shows the keys of the screen you are in. Ctrl+Shift+F1 shows this RetroWrite help.

@@ -15,6 +15,10 @@ endforeach()
 list(REMOVE_DUPLICATES RW_INCLUDES)
 
 add_executable(RetroWrite WIN32 ${RW_SOURCES} src/third_party/miniz.c res/retrowrite.rc)
+# Amber Pro (the Ami Pro / Word Pro / DeScribe 5 looks) rides inside the exe when res/amberpro.zip is there
+if(EXISTS ${CMAKE_SOURCE_DIR}/res/amberpro.zip)
+    set_source_files_properties(res/retrowrite.rc PROPERTIES COMPILE_DEFINITIONS RW_AMBERPRO)
+endif()
 target_include_directories(RetroWrite PRIVATE ${RW_INCLUDES})
 
 target_compile_definitions(RetroWrite PRIVATE UNICODE _UNICODE _WIN32_WINNT=0x0A00 _CRT_SECURE_NO_WARNINGS)

@@ -1447,7 +1447,7 @@ private:
         std::wstring err;
         switch (c) {
             case CM_ABOUT:
-                messageBox("About", {U(""), U("RetroWrite"), U(""), U("Version 1.56"), U(""),
+                messageBox("About", {U(""), U("RetroWrite"), U(""), U("Version 1.63"), U(""),
                                      U("A word processor with twelve 1980s looks."), U("Ctrl-Shift-L chooses one."), U(""),
                                      U("Thesaurus: WordNet 3.0 (c) 2006 Princeton University"), U("")},
                            {"O~K~"}, nullptr);

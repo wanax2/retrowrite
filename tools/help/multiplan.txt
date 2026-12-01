@@ -1,0 +1,23 @@
+TITLE: Microsoft Multiplan (1982)
+F1: yes
+
+Multiplan was Microsoft's first spreadsheet, written to run on almost every computer of its day (CP/M, MS-DOS, Apple II, Xenix, the Commodore 64). It numbered both rows and columns, so a cell was R3C2 and a formula could point at "the cell above" as R[-1]C; its commands were words on a menu at the bottom of the screen, chosen by their first letter; and it saved in SYLK, the symbolic link format other programs could read. Lotus 1-2-3 beat it on the PC, and Excel replaced it.
+
+## In RetroWrite
+This look is RetroWrite's worksheet (the one behind the VisiCalc, SuperCalc and 1-2-3 looks) in Multiplan's screen: column numbers across the top and row numbers down the side, then the command menu (COMMAND: Alpha Blank Copy Delete Edit Format Goto Help Insert Lock Move Name Options Print Quit Sort Transfer Value Window Xternal), the message line, and the status line with the cell, its contents, the free memory and the sheet's name.
+A letter runs a command: A types text, V (or =, or a digit) a value or formula, E edits the cell, B blanks it, C copies, D / I delete and insert rows or columns, F formats cells or sets the column width, G goes to a cell (R12C3), M moves a row or column, P prints, T is Transfer (Load, Save, Clear, Delete), W splits the window, Q quits. Formulas are written Multiplan's way - SUM(R1C2:R5C2), R1C1+R2C1, R[-1]C*2 - and while one is typed the arrow keys point at cells. Sheets are saved as SYLK (.SLK) files in %APPDATA%\RetroWrite\Multiplan; a BUDGET.SLK is there to start with.
+
+## Keys
+A  Alpha: type text
+V or =  Value: a number or formula (a digit starts one too)
+" (quote)  text that begins with a digit
+Arrows  move; while a formula is typed, point at cells (: makes a range)
+Enter  put the entry in the cell   Esc  cancel
+E  Edit   B  Blank   C  Copy   D  Delete   I  Insert
+F  Format (Cells, Width)   G  Goto   M  Move   O  Options (recalc)
+P  Print   T  Transfer (Load Save Clear Delete)   W  Window   Q  Quit
+!  recalculate   ;  the other window
+F1 or H  the command letters
+
+## Its own help
+H (or F1) puts the command letters on the message line. Ctrl+Shift+F1 shows this RetroWrite help.

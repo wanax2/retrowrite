@@ -1,0 +1,23 @@
+TITLE: PC-Outline (1986)
+F1: yes
+
+PC-Outline, from Brown Bag Software, was an outliner for DOS: headlines indented under one another to any depth, a + in front of a headline whose children were folded out of sight, and single keys to promote and demote a headline, move it with everything under it, or fold and unfold whole branches. It could also stay resident and pop up over another program, which made it a favourite for notes, plans and the skeletons of reports.
+
+## In RetroWrite
+The outline is the open RetroWrite document: every paragraph is a headline, and the tabs at its start are its level. So an outline saves as an indented text file that any editor - and every other RetroWrite look - reads, and any document opens as an outline (its paragraphs all at the top level until you demote them). A - marks a headline whose children are showing, a + one whose children are folded away, a dot one without children.
+Type to edit the headline; Enter starts a new one at the same level (splitting the headline at the cursor). Tab demotes the headline and everything under it, Shift+Tab promotes it; Ctrl+Up and Ctrl+Down move the branch past its neighbour. Gray - (or F4, or Alt+Left) folds a branch, Gray + (F5, Alt+Right) unfolds it, F9 folds or unfolds everything. Ctrl+Y deletes the headline and its branch (Ctrl+Z brings it back). F2 saves, F3 loads, F6 prints.
+
+## Keys
+Up / Down  headlines   PgUp / PgDn  a screen
+Left / Right / Home / End  in the headline   Ctrl+Left / Right  words
+Enter  new headline   Backspace on an empty one  remove it
+Tab / Shift+Tab  demote / promote the branch
+Ctrl+Up / Ctrl+Down  move the branch
+Gray - / Gray +  fold / unfold (also F4 / F5, Alt+Left / Alt+Right)
+F9  fold or unfold everything
+Ctrl+Y  delete the branch   Ctrl+Z  undo
+F2 save   F3 load   F6 print   F10 quit
+F1  the keys
+
+## Its own help
+F1 puts the keys on the bottom line. Ctrl+Shift+F1 shows this RetroWrite help.

@@ -16,7 +16,7 @@ look also keeps its own help: its topic here says which key.
 
 ## Keys in every look
 Ctrl+Shift+F1  RetroWrite help (this window)
-Ctrl+Shift+L  pick a look (a number or letter picks one)
+Ctrl+Shift+L  pick a look (a number or letter picks one; Tab: by year)
 Ctrl+Shift+T  the next look
 Ctrl+Shift+O  RetroWrite settings: text size, font, colours, Windows
 Ctrl+Shift++ / -  text bigger / smaller (also Ctrl + mouse wheel)
@@ -33,6 +33,7 @@ Ctrl+Shift+W  word count and word goal
 Ctrl+Shift+B  compile or run the file, with its messages
 Ctrl+Shift+K  SideKick (or tap Ctrl+Alt): notepad, calculator, calendar
 Ctrl+Shift+E  E-MAIL: signatures, quick replies, drafts
+Ctrl+Shift+I  RETRO PRINTER: print as an FX-80, LQ-500, LaserJet or daisy wheel
 Alt+Enter  full screen
 
 ## Files

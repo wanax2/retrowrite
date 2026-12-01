@@ -27,6 +27,7 @@ gcc -O1 -c src/third_party/miniz.c -o $T/miniz_native.o
 g++ -std=c++17 -O1 -g -fsanitize=address,undefined -pthread $INC tests/test_wwiv.cpp src/apps/bbs/core/*.cpp src/apps/term/core/xfer.cpp $T/miniz_native.o -o $T/test_wwiv
 g++ -std=c++17 -O1 -g -fsanitize=address,undefined -Isrc/core tests/test_mailedit.cpp src/core/mailedit.cpp -o $T/test_mailedit
 g++ -std=c++17 -O1 -g -fsanitize=address,undefined -Isrc/apps/gem/core -Isrc/render/text tests/test_gpaint.cpp src/apps/gem/core/gpaint.cpp -o $T/test_gpaint
+g++ -std=c++17 -O1 -g -fsanitize=address,undefined -Isrc/apps/gem/core -Isrc/render/text tests/test_gdraw.cpp src/apps/gem/core/gdraw.cpp src/apps/gem/core/gpaint.cpp -o $T/test_gdraw
 g++ -std=c++17 -O1 -g -fsanitize=address,undefined -Isrc/core tests/test_worddoc.cpp src/core/worddoc.cpp -o $T/test_worddoc
 g++ -std=c++17 -O1 -g -fsanitize=address,undefined -pthread -Isrc/apps/qbasic/core -Isrc/render/text tests/test_qb.cpp src/apps/qbasic/core/qbparse.cpp src/apps/qbasic/core/qbrun.cpp -o $T/test_qb
 g++ -std=c++17 -O1 -g -fsanitize=address,undefined $INC tests/test_prod.cpp src/apps/prod/core/*.cpp -o $T/test_prod
@@ -58,6 +59,7 @@ echo "== test_vp"; $T/test_vp | tail -2
 echo "== test_qb"; $T/test_qb /tmp | tail -1
 echo "== test_mailedit"; $T/test_mailedit | tail -1
 echo "== test_gpaint"; $T/test_gpaint tests/data | tail -1
+echo "== test_gdraw"; $T/test_gdraw | tail -1
 echo "== test_worddoc"; $T/test_worddoc tests/data | tail -1
 echo "== test_wwiv"; $T/test_wwiv /tmp | tail -1
 echo "== fuzz"; for s in $(seq 1 ${FUZZ_SEEDS:-12}); do $T/fuzz $s 2>&1 | tail -1; done

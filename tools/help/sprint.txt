@@ -1,0 +1,23 @@
+TITLE: Sprint (1987)
+F1: yes
+
+Sprint, "The Professional Word Processor", was Borland's word processor for DOS. Under it was a programmable editor - its keyboard could be set to work like WordStar, WordPerfect, MultiMate or Emacs - and a typesetting language that produced fine output on laser printers; it had pull-down menus, several files open at once, macros, a speller and a thesaurus, and safe saving that survived power cuts. It sold well with reviewers and less well in stores, and Borland sold it on in 1990.
+
+## In RetroWrite
+This look edits the shared RetroWrite document in Sprint's screen: the menu bar across the top (File, Edit, Insert, Spell, Typeset, Utilities, Window, Customize, Quit), the text full width in white on blue, and the status line at the bottom with the file's name, the line and column, and the Insert / Wrap modes. Bold, italic and underlining show in colour. The keys are a Sprint-style set; the other keyboards Sprint could imitate are RetroWrite's other looks (WordStar, WordPerfect, vi ...).
+
+## Keys
+F10 or Alt  the menus (Alt+letter: a menu)
+F2  save   F3  load a file   Alt-X  quit
+F5 / Shift-F5  search / search again   F7  replace
+F6  mark   Ctrl-Y  delete the line   Ctrl-U  undo
+Shift-Del / Ctrl-Ins / Shift-Ins  cut, copy, paste
+Ctrl-B / Ctrl-I  bold / italic   Ctrl-N  plain text
+Ctrl-Enter  page break
+Alt-S  spelling   Alt-T  thesaurus
+F9  next file   Alt-0  the list of files
+Ctrl-F8  print
+F1  the keys
+
+## Its own help
+F1 shows the box of Sprint's keys; Quit > About Sprint names the look. Ctrl+Shift+F1 shows this RetroWrite help.

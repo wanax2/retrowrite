@@ -1,0 +1,23 @@
+TITLE: WordStar 2000 (1984)
+F1: yes
+
+WordStar 2000 was MicroPro's attempt to replace WordStar with something easier to learn. It dropped the famous Ctrl-key "diamond" (^E ^S ^D ^X) and the ^K block commands for mnemonic keys - Ctrl-C to copy, Ctrl-D to delete, Ctrl-M to move, Ctrl-F to find - each opening a menu of the next letters at the top of the screen, and added windows, an undo and form letters. Faithful WordStar users stayed with WordStar 3.3 and later 4.0, which MicroPro had to bring out in answer.
+
+## In RetroWrite
+This look edits the shared RetroWrite document in WordStar 2000's screen: the menu panel at the top (F2 hides or shows it), the status line with the document, page, line, column and Insert / Typeover, the ruler with its margins and tab stops (!), then the text. A Ctrl key that needs a second letter - ^D delete, ^G go to, ^T text, ^L layout, ^Q quit - puts its own menu in the panel until the letter is typed. WordStar 3.3 and WordStar 7 are RetroWrite's other two WordStars.
+
+## Keys
+^B  mark a block (again: end it)
+^C  copy the block   ^M  move (cut) it   ^V  put it here
+^D W / L / B  delete a word, the line, the block
+^F  find   ^N  find again   ^R  replace
+^G T / E / L  go to the top, the end, a line
+^T B / U / I / N  bold, underline, italic, normal
+^L C / R / L / J  centre, right, left, justify   ^L P  page break
+^U  undo   ^P  print   ^S  spelling   ^K  thesaurus   ^O  open
+^Q S / Q / A  save, save and quit, abandon
+F2  menu panel on / off   F10  save
+F1  the list of commands
+
+## Its own help
+F1 shows the list of commands; the menu panel shows the keys of the menu that is up. Ctrl+Shift+F1 shows this RetroWrite help.

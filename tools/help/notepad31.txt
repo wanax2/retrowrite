@@ -1,0 +1,22 @@
+TITLE: Notepad (Windows 3.1, 1992)
+F1: yes
+
+Notepad was the plain text editor in every copy of Windows: one file at a time, no formatting, a 50 KB limit in Windows 3.1, and Word Wrap off unless you asked for it. Its menus were File, Edit, Search and Help; F5 typed the time and date, and F3 found the next match.
+
+## In RetroWrite
+This look edits the shared RetroWrite document in a Windows 3.1 window titled "Notepad - NAME.TXT", with white menus, the system-menu box and the arrow minimize / maximize buttons. Edit > Word Wrap is remembered between sessions; Edit > Time/Date (F5) types the time and date as Windows 3.1 wrote them (10:42 AM 11/22/2026). Search > Find and Find Next (F3). It is started from the Windows 3.1 look's Accessories group, or opened from its File Manager on a text file.
+
+## Keys
+Alt+letter  a menu (F10 the menu bar)
+Ctrl+N / O / S / P  new, open, save, print
+Ctrl+Z  undo
+Ctrl+X / C / V  cut, copy, paste (Shift+Del, Ctrl+Ins, Shift+Ins also)
+Del  delete
+F5  time and date
+Ctrl+F  find   F3  find next
+Ctrl+A  select all
+Shift+arrows  select text   Ctrl+Left/Right  word left / right
+F1  Notepad's keys
+
+## Its own help
+F1 (or Help > Contents) lists the keys; Help > About Notepad names the look. Ctrl+Shift+F1 shows this RetroWrite help.

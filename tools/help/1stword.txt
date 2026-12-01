@@ -1,0 +1,27 @@
+TITLE: 1st Word Plus (1987-88)
+F1: yes
+
+1st Word Plus was GST Software's word processor for GEM, best known on the Atari ST (where plain 1st Word came free with the machine) and also sold for GEM on the PC. It edited in GEM's system font with a ruler line of margins and tab stops across the top of the window, bold, underlined and italic text on the function keys, and a panel of function-key boxes you could click.
+
+## In RetroWrite
+This look edits the shared RetroWrite document in a full-screen GEM window: the menu bar (Desk, File, Edit, Style, Layout, Options), the info line with the page, line and column, the ruler with its margins and tab stops, and the function key panel along the bottom (Options > Function Keys hides it). The Desk menu has the calculator and clock accessories. Quit goes to the GEM Desktop, as quitting a GEM program did.
+
+## Keys
+F1  bold
+F2  underline
+F3  italic
+F4  normal (plain text)
+F5  find
+F6  find again
+F7  replace
+F8  page break
+F9  save
+F10  quit (to the GEM Desktop)
+Ctrl+X / C / V  cut, copy, paste
+Ctrl+Y  delete the line (Edit > Delete Line)
+Ctrl+Home / Ctrl+End  top / end of the document
+Insert  insert / overwrite
+Alt+letter  a menu
+
+## Its own help
+Desk > 1st Word Plus Info names the look; the function key panel is the key help. Ctrl+Shift+F1 shows this RetroWrite help.

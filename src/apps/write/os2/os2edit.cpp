@@ -18,13 +18,37 @@ enum Cmd {
     C_UNDO, C_REDO, C_CUT, C_COPY, C_PASTE, C_CLEAR, C_FIND, C_FINDNEXT, C_SELALL,
     C_WRAP, C_FONT, C_LOOK, C_SETTINGS,
     C_HELPKEYS, C_ABOUT,
+    C_TIMEDATE, C_DELETE,
 };
 
 class OS2Edit : public Theme {
 public:
-    explicit OS2Edit(App& a) : A(a) {
-        wrap = A.opt("os2e.wrap", 0) != 0;
-        fontPts = A.opt("os2e.font", 10);
+    explicit OS2Edit(App& a, bool notepad = false) : A(a), np(notepad) {
+        wrap = A.opt(np ? "np.wrap" : "os2e.wrap", 0) != 0;
+        fontPts = A.opt(np ? "np.font" : "os2e.font", 10);
+        if (np) {  // Windows 3.1 Notepad: File Edit Search Help
+            mb.menus = {
+                {U"~File",
+                 {{U"~New", C_NEW}, {U"~Open...", C_OPEN}, {U"~Save", C_SAVE}, {U"Save ~As...", C_SAVEAS}, {U"", 0, U"", true},
+                  {U"~Print", C_PRINT}, {U"", 0, U"", true}, {U"E~xit", C_EXIT}}},
+                {U"~Edit",
+                 {{U"~Undo", C_UNDO, U"Ctrl+Z"}, {U"", 0, U"", true}, {U"Cu~t", C_CUT, U"Ctrl+X"}, {U"~Copy", C_COPY, U"Ctrl+C"},
+                  {U"~Paste", C_PASTE, U"Ctrl+V"}, {U"De~lete", C_DELETE, U"Del"}, {U"", 0, U"", true},
+                  {U"Select ~All", C_SELALL}, {U"Time/~Date", C_TIMEDATE, U"F5"}, {U"", 0, U"", true}, {U"~Word Wrap", C_WRAP}}},
+                {U"~Search", {{U"~Find...", C_FIND}, {U"Find ~Next", C_FINDNEXT, U"F3"}}},
+                {U"~Help",
+                 {{U"~Contents", C_HELPKEYS}, {U"", 0, U"", true}, {U"RetroWrite ~looks...", C_LOOK, U"Ctrl+Shift+L"},
+                  {U"RetroWrite ~settings...", C_SETTINGS, U"Ctrl+Shift+O"}, {U"", 0, U"", true}, {U"~About Notepad...", C_ABOUT}}},
+            };
+            mb.onOpen = [this](int m) {
+                if (m == 1) {
+                    Editor& e = A.ed();
+                    mb.menus[1].items[10].checked = wrap;
+                    for (int i : {2, 3, 5}) mb.menus[1].items[i].disabled = !e.hasSel();
+                }
+            };
+            return;
+        }
         mb.menus = {
             {U"~File",
              {{U"~New", C_NEW}, {U"~Open...", C_OPEN}, {U"~Save", C_SAVE}, {U"Save ~as...", C_SAVEAS}, {U"", 0, U"", true},
@@ -48,7 +72,7 @@ public:
         };
     }
 
-    const wchar_t* name() const override { return L"OS/2 System Editor"; }
+    const wchar_t* name() const override { return np ? L"Notepad" : L"OS/2 System Editor"; }
 
     void onActivate() override {
         mb.close();
@@ -60,9 +84,15 @@ public:
     // ---------------------------------------------------------------- drawing
     void paint(Canvas& c) override {
         Editor& e = A.ed();
+        pmStyle = np ? PMS_WIN31 : PMS_OS2;
         mono = fontPts == 10 ? (int)PMF_MONO : c.createFont(L"Courier New", fontPts, true, false, false);
-        c.fill(0, 0, c.w, c.h, PM_DESKTOP);
+        c.fill(0, 0, c.w, c.h, np ? 0x008080 : PM_DESKTOP);
         std::u32string nm = e.doc->path.empty() ? U"Untitled" : fromW(fileNameOf(e.doc->path));
+        if (np) {
+            std::u32string up = nm;
+            for (auto& ch : up) ch = (ch >= U'a' && ch <= U'z') ? ch - 32 : ch;
+            frame = pmDrawFrame(c, {0, 0, c.w, c.h}, U"Notepad - " + (e.doc->path.empty() ? U"(Untitled)" : up));
+        } else
         frame = pmDrawFrame(c, {0, 0, c.w, c.h}, nm + (e.doc->dirty ? U" (modified)" : U"") + U" - System Editor");
         PmRect cl = frame.client;
         int mh = mb.height(c);
@@ -236,8 +266,9 @@ public:
                 else e.overwrite = !e.overwrite;
                 break;
             case VK_F1: command(C_HELPKEYS); break;
-            case VK_F3: command(C_EXIT); break;
-            case VK_F7: command(C_FINDNEXT); break;
+            case VK_F3: command(np ? C_FINDNEXT : C_EXIT); break;
+            case VK_F5: if (np) command(C_TIMEDATE); else return; break;
+            case VK_F7: if (!np) command(C_FINDNEXT); else return; break;
             default: return;
         }
         if (!sh && k.vk != VK_DELETE && k.vk != VK_BACK && k.vk != VK_RETURN && k.vk != VK_TAB && k.vk != VK_INSERT) {
@@ -332,6 +363,7 @@ private:
     PmRect menuBar, text;
     PmScroll vs, hs;
     Canvas* canvas = nullptr;
+    bool np = false;  // the Windows 3.1 Notepad variant
     bool wrap = false, follow = true, dragging = false;
     int fontPts = 10, mono = PMF_MONO;
     int charW = 8, lineH = 16, pad = 4, rows = 20, cols = 80;
@@ -356,7 +388,7 @@ private:
             return;
         }
         std::u32string nm = e.doc->path.empty() ? U"Untitled" : fromW(fileNameOf(e.doc->path));
-        dlg = pmMessageBox(U"System Editor", U"The text in " + nm + U" has changed.\nDo you want to save the changes?",
+        dlg = pmMessageBox(np ? U"Notepad" : U"System Editor", np ? U"The text in the " + nm + U" file has changed.\n\nDo you want to save the changes?" : U"The text in " + nm + U" has changed.\nDo you want to save the changes?",
                            {U"~Yes", U"~No", U"Cancel"}, [this, then](int b) {
                                if (b == 0) {
                                    if (A.ed().doc->path.empty()) saveAsDialog(then);
@@ -368,7 +400,7 @@ private:
     bool saveTo(const std::wstring& path) {
         std::wstring err;
         if (!A.save(A.ed(), path, err)) {
-            message(U"System Editor", U"The file could not be saved.\n" + fromW(err));
+            message(np ? U"Notepad" : U"System Editor", U"The file could not be saved.\n" + fromW(err));
             return false;
         }
         return true;
@@ -571,7 +603,7 @@ private:
             dd.done = true;
             if (id == 11) return;
             fontPts = sizes[std::clamp(dd.byId(1)->sel, 0, 6)];
-            A.setOpt("os2e.font", fontPts);
+            A.setOpt(np ? "np.font" : "os2e.font", fontPts);
         };
         d->focusFirst();
         dlg = std::move(d);
@@ -618,8 +650,23 @@ private:
             case C_FIND: findDialog(); break;
             case C_FINDNEXT:
                 if (e.find.text.empty()) findDialog();
-                else if (!e.findNext()) message(U"Find", U"The text was not found.");
+                else if (!e.findNext()) message(np ? U"Notepad" : U"Find", np ? U"Cannot find \"" + e.find.text + U"\"" : U"The text was not found.");
                 break;
+            case C_DELETE:
+                if (e.hasSel()) e.deleteSel();
+                else e.del();
+                break;
+            case C_TIMEDATE: {
+                SYSTEMTIME st;
+                GetLocalTime(&st);
+                int h = st.wHour % 12 == 0 ? 12 : st.wHour % 12;
+                char buf[64];
+                snprintf(buf, sizeof buf, "%d:%02d %s %d/%d/%d", h, st.wMinute, st.wHour < 12 ? "AM" : "PM", st.wMonth, st.wDay,
+                         st.wYear);
+                if (e.hasSel()) e.deleteSel();
+                for (const char* q = buf; *q; ++q) e.typeChar((char32_t)*q);
+                break;
+            }
             case C_SELALL:
                 e.docHome(false);
                 e.startSel(false);
@@ -627,13 +674,21 @@ private:
                 break;
             case C_WRAP:
                 wrap = !wrap;
-                A.setOpt("os2e.wrap", wrap);
+                A.setOpt(np ? "np.wrap" : "os2e.wrap", wrap);
                 e.leftCol = 0;
                 break;
             case C_FONT: fontDialog(); break;
             case C_LOOK: A.openLookPicker(); break;
             case C_SETTINGS: A.openSettings(); break;
             case C_HELPKEYS:
+                if (np) {
+                    message(U"Notepad Help",
+                            U"Shift+arrows select text          Ctrl+Left/Right  word left/right\n"
+                            U"Ctrl+Home/End  start/end of file   F5  insert the time and date\n"
+                            U"Ctrl+X  cut   Ctrl+C  copy   Ctrl+V  paste   Ctrl+Z  undo\n"
+                            U"F3  find next   Alt+letter  menus   Ctrl+Shift+L  other looks");
+                    break;
+                }
                 message(U"System Editor - Keys help",
                         U"Shift+arrows select text          Ctrl+Left/Right  word left/right\n"
                         U"Ctrl+Home/End  start/end of file   Insert  insert/overtype\n"
@@ -642,6 +697,11 @@ private:
                         U"F10 or Alt+letter  menus          Ctrl+Shift+L  other looks");
                 break;
             case C_ABOUT:
+                if (np) {
+                    message(U"About Notepad", U"Notepad look for RetroWrite\nModelled on Notepad from Windows 3.1 (1992).\n"
+                                              U"Not affiliated with Microsoft.");
+                    break;
+                }
                 message(U"Product information",
                         U"System Editor look for RetroWrite\nModelled on the OS/2 2.x System Editor (E.EXE).\n"
                         U"RetroWrite 1.8");
@@ -654,3 +714,4 @@ private:
 }  // namespace
 
 Theme* makeOS2EditTheme(App& a) { return new OS2Edit(a); }
+Theme* makeNotepadTheme(App& a) { return new OS2Edit(a, true); }
